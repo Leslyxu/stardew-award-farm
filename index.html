@@ -387,6 +387,37 @@ ul.no li::before{content:"—";position:absolute;left:2px;color:#a08c6c;font-wei
 .ftag.t4{background:var(--yellow);color:#6b4b00}
 .cd{font-variant-numeric:tabular-nums;font-weight:800;color:#b23a1f}
 
+
+.ofb{display:inline-block;font-size:9px;font-weight:900;line-height:1.5;padding:0 4px;border-radius:4px;margin-right:3px;vertical-align:1px;border:1px solid transparent}
+.of2{color:#1c5c2e;background:#d9f0c4;border-color:#6ba53c}
+.of1{color:#1b4e6b;background:#dcefff;border-color:#5a91b5}
+
+
+/* ===== 职称材料对照面板 ===== */
+.zcbar{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 12px}
+.zcbar button{font:inherit;font-size:12.5px;font-weight:800;padding:8px 13px;border:2px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink2);cursor:pointer;box-shadow:2px 2px 0 rgba(74,47,24,.12)}
+.zcbar button.on{background:var(--yellow);color:var(--ink)}
+.zchd{border:2.5px solid var(--line);border-radius:13px;background:#fff6d9;box-shadow:3px 3px 0 rgba(74,47,24,.12);padding:12px 14px;margin-bottom:14px}
+.zchd h3{margin:0 0 6px;font-size:15px}
+.zchd p{margin:4px 0;font-size:12.5px;line-height:1.65;color:var(--ink2)}
+.zchd b{color:#a2543f}
+.zcsrc{font-size:11px;color:var(--ink3);margin-top:7px}
+.zccard{border:2px solid var(--line);border-radius:13px;background:var(--card);box-shadow:3px 3px 0 rgba(74,47,24,.10);padding:12px 14px;margin-bottom:11px}
+.zccard .zcno{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:7px;background:var(--blue);color:#1b4e6b;font-weight:900;font-size:13px;margin-right:7px;vertical-align:middle}
+.zccard h4{margin:0 0 7px;font-size:14.5px;display:inline;vertical-align:middle}
+.zccard .cond{font-size:12.5px;color:var(--ink2);line-height:1.65;margin:7px 0;padding:8px 10px;background:rgba(255,217,100,.16);border-radius:8px}
+.zccard .cond b{color:#a2543f}
+.zcmat{font-size:12.5px;line-height:1.7;margin:7px 0}
+.zcmat b{display:block;font-size:12px;color:#2f7d4f;margin-bottom:3px}
+.zcmat ul{margin:3px 0;padding-left:19px}
+.zcmat li{margin:2px 0}
+.zclinks{border-top:1px dashed rgba(74,47,24,.25);padding-top:8px;margin-top:8px;font-size:12px;line-height:1.7}
+.zclinks b{color:#3f5b77}
+.zclinks a{display:inline-block;background:#eef4fb;border:1px solid #b9d2e8;border-radius:6px;padding:2px 8px;margin:3px 5px 0 0;font-size:11.5px;color:#1b4e6b;text-decoration:none}
+.zccard .zccp{display:inline-block;margin-top:9px;font-size:11.5px;font-weight:800;color:#2f7d4f;background:#e8f6dc;border:1px solid #8fbe63;border-radius:7px;padding:5px 11px;cursor:pointer}
+.zccard .zccp:active{transform:translate(1px,1px)}
+.zctip{border-left:3px solid var(--yellow);padding:6px 10px;margin:8px 0;font-size:12px;color:var(--ink2);background:rgba(255,217,100,.10)}
+
 </style>
 </head>
 <body>
@@ -411,6 +442,7 @@ ul.no li::before{content:"—";position:absolute;left:2px;color:#a08c6c;font-wei
  <button class="pk" data-g="stu">发家长群<b>--</b></button>
  <button class="pk" data-g="lg">台账<b>0</b></button>
  <button class="pk" data-g="kn">科研<b>3</b></button>
+ <button class="pk" data-g="zc">职称材料<b>7选2</b></button>
 </nav>
 <p class="hint" id="hint"></p>
 <div class="fseg" id="fseg" hidden></div>
@@ -554,7 +586,7 @@ function linkify(t){
    var u=st[+i];return '<a href="'+u+'" target="_blank" rel="noopener">'+u+'</a>'});
  return s
 }
-var GT={me:'我要投',art:'投作品',stu:'发家长群',lg:'投稿台账',kn:'科研'};
+var GT={me:'我要投',art:'投作品',stu:'发家长群',lg:'投稿台账',kn:'科研',zc:'职称材料'};
 var _me=Object.keys(D).filter(function(k){return D[k].grp!=='stu'&&D[k].grp!=='art'&&!D[k].na});
 var _na=Object.keys(D).filter(function(k){return D[k].grp!=='stu'&&D[k].grp!=='art'&&D[k].na});
 var _cnt=function(h){return _me.filter(function(k){return (D[k].hand||'sch')===h}).length};
@@ -565,7 +597,7 @@ var GH={me:_cnt('self')+' 条自己报 · '+_cnt('sch')+' 条学校代报'+(_cnt
         art:'只发图片 '+_ez('pure')+' 项 · 终评寄原件 '+_ez('final')+' 项 · 现场交 '+_ez('site')+' 项',
         stu:'7 项白名单 · 5 项可投书法 · 按三步报名',
         lg:'想投/已投/获奖都记在这，多电脑同步',kn:'硬数据 · 往哪发 · 怎么报，拿来就能用'};
-var LEAD={me:['第一项','其余项目'],art:['第一项','其余展览'],stu:['直接转发家长群','赛事明细'],lg:['我的投稿进度','台账明细'],kn:['研究数据速览','论文·课题·名家']};
+var LEAD={me:['第一项','其余项目'],art:['第一项','其余展览'],stu:['直接转发家长群','赛事明细'],lg:['我的投稿进度','台账明细'],kn:['研究数据速览','论文·课题·名家'],zc:['评审条件对照','选好材料直接复制']};
 
 /* 老师档合并：art + self + sch 一起，有确切日期的按天数排，没日期的按季节排 */
 var SEA={'sz-mrpc-art':1,'sz-xsds-art':2,'kt-ba':3,'kt-sz':4,'ba-jzg-art':5,
@@ -676,6 +708,24 @@ var STUX={
  'gd-yjhk':{type:'广东省白名单 · 美育成果（含书法）',entry:'主办方「广东省青少年宫协会」官方渠道（当年公告）',steps:['关注广东省青少年宫协会公告','提交作品照片或视频+报名信息','美术、书法、手工、表演类均可']},
  'cn-meiyu-workshop':{type:'教育部白名单 · 学校组队（家长个人不能报，老师牵头 · 含书法）',entry:'人美艺教云平台 renmeijiaoyu.com/pages/art-submission-detail.html?id=16（学校统一报名）',steps:['这项要学校/美术老师牵头组队，家长个人报不了','老师组一个 8—12 人工作坊、本人作指导教师（每校限 1 个）','学校在平台填报名表+传作品，报名即参赛']}
 };
+
+/* 官方分级：2=教育系统直属(最硬,学校必认) 1=白名单/国家级官方协会(学校认) 0=其他(媒体/企业/普通协会,弱) */
+var OFF_EDU=/教育部|教育厅|教育局|教育科学|教育研究院|教科院|教育学会|电化教育馆|教育技术与资源|教育办|美育|教研室/;
+var OFF_GOV=/中国美术家协会|中国书法家协会|中国摄影家协会|文联|总工会|文化和旅游|中宣部|中央军委|美术家协会|书法家协会|摄影家协会|中国儿童中心|青少年宫|艺术发展中心|中央美术学院|人民美术出版社|共青团|关工委/;
+function offLevel(it){
+ var o=it.org||'';
+ if(OFF_EDU.test(o)) return 2;
+ if(it.bl) return 1;                 // 教育部门白名单
+ if(OFF_GOV.test(o)) return 1;       // 官方协会/政府口
+ return 0;
+}
+function offBadge(it){
+ var lv=offLevel(it);
+ if(lv===2) return '<span class="ofb of2">官方直属</span>';
+ if(lv===1) return '<span class="ofb of1">'+(it.bl?'白名单':'官方主办')+'</span>';
+ return '';
+}
+
 function stuText(){
  var list=stuF==='sf'?STU.filter(function(x){return !!x.sf}):STU;
  var L=['各位家长：',''];
@@ -878,7 +928,7 @@ function cardHTML(it,i){
  else d='<span class="d cd-live" data-due="'+it.due+'">'+n+'<small>天</small></span>';
  return '<button class="card js-tog '+(i%2?'b':'g')+'" data-id="'+it.id+'">'+
   '<span class="e">'+ico(it.id)+'</span>'+d+
-  '<span class="t">'+(cur!=='stu'?'<span class="lvb lv-'+it.lv+'">'+it.lv+'</span>':'')+blTag(it)+esc(SN[it.id]||it.nm)+stBadge(it.id)+watchBadge(it)+'</span>'+
+  '<span class="t">'+(cur!=='stu'?'<span class="lvb lv-'+it.lv+'">'+it.lv+'</span>':'')+blTag(it)+esc(SN[it.id]||it.nm)+offBadge(it)+stBadge(it.id)+watchBadge(it)+'</span>'+
   (cur==='art'&&it.aw?'<span class="ezb awd">有奖次</span>':'')+
   (cur==='art'&&it.ez&&!it.aw?ezBadge(it):'')+
   '<span class="s">'+HAND[handOf(it)]+' · '+esc(it.ch)+'</span></button>'
@@ -886,7 +936,7 @@ function cardHTML(it,i){
 var LANE={'cn-gz-metro':'art','cn-gz-zhc':'art','gd-msj':'art','gd-lncs':'art','sz-sx-2026':'art','wq-taoyi-2027':'art','sz-yinxiang-2027':'art','sz-pcjq-24':'art','cn-szwater':'art','sz-zgsc':'art','sz-jyxh-2026':'lw','gd-jyxh-essay':'lw','ba-ai-art':'bs','ba-meiyu-school':'bs','ba-bjt-case':'bs','ba-res-2026':'bs','kt-gd':'kt','kt-sz':'kt','kt-ba':'kt','cn-paint-31':'stu','cn-xws':'stu','cn-haiyang':'stu','cn-aiart':'stu','gd-hmqc':'stu','gd-yjhk':'stu','sz-mrpc-art':'art','sz-xsds-art':'art','ba-jzg-art':'art','gd-szhmy-art':'art','gd-wqamz-art':'art','sz-photo':'art','sz-photo-intl':'art','gd-apv':'art','cn-jpk':'bs','cn-zhigan':'art','cn-caanet':'art','gd-hmrj':'art','kt-gj':'kt','cn-zxxms':'lw','sz-pcjz':'bs','cn-yyqy':'art','cn-xfmy':'art','cn-hkms':'art','gd-hmxc':'art','cn-photo-theme':'art','gd-zgsy':'art','gd-lhz':'art','cn-jxh-ms':'lw','gd-myjb':'bs','cn-szsy':'bs','sz-myjb':'bs','cn-dafen':'art','sz-zxw':'art','gd-nyj':'art','cn-jianjun100':'art','cn-shanshui-fj':'art','gd-lingnanyixiang':'art','gd-changzheng90':'art','cn-xingcao4':'art','cn-lintie4':'art'};
 function ico(id){return ICON[LANE[id]||'bs']}
 
-var cur='me',artF='dir',stuF='all',lgF='all';
+var cur='me',artF='dir',stuF='all',lgF='all',ZCtype='fg';
 
 /* ===== 投稿台账：GitHub raw 只读 + localStorage 即时标记 ===== */
 var RAW_LEDGER='https://raw.githubusercontent.com/Leslyxu/stardew-award-farm/main/ledger.json';
@@ -926,6 +976,128 @@ function loadLedger(){
 }
 
 
+
+/* ============ 职称材料对照：广东中小学教师 副高/正高 业绩7选2 ============ */
+/* 依据：粤人社规〔2022〕30号《广东省中小学教师职称评价标准条件》 */
+var ZCDATA={
+ fg:{
+  title:'高级教师（副高）· 业绩成果 7 选 2',
+  intro:'任现职（一级教师）以来，下面 7 项里<b>任选 2 项</b>达标即可。不用全做，挑最容易拿到的两项，把材料备齐。',
+  items:[
+   {n:1,t:'课题',cond:'主持或作为主要成员（<b>排名前 6</b>）完成<b>县级以上</b>课题并<b>结题</b>。',
+    mat:['立项通知书（盖章）','课题申请书/论证活页','结题证书或结题验收意见','课题组排名页（证明你排前6）'],
+    links:[['区级·宝安教科院课题','kt-ba'],['市级·深圳教科院课题','kt-sz'],['省级·广东省教育科学规划','kt-gd'],['国家级·全国教育科学规划','kt-gj']],
+    tip:'最容易起步的是区级课题（宝安教科院），半年到一年结题；拿到区级成果再冲市级。'},
+   {n:2,t:'教学成果奖',cond:'主持或参与（<b>排名前 6</b>）获<b>县级以上</b>教学成果奖。',
+    mat:['获奖证书/表彰文件（盖章）','成果申报书','成果简介与佐证材料','排名证明'],
+    links:[['省教育厅·数字化美育资源征集','gd-szhmy-art'],['省教育厅·粤港澳大湾区美术展','gd-wqamz-art'],['市教育局·美润鹏城成果展','sz-mrpc-art']],
+    tip:'教学成果奖不等于论文比赛——要的是"教学改革方案+实践成效"，把平时的公开课、课程成果系统整理申报。'},
+   {n:3,t:'学术著作',cond:'正式出版教育教学专著，本人撰写：高中≥5万、初中≥4万、小学≥3万字（"翰墨薪传"类不计）。',
+    mat:['出版物原件（ISBN 书号）','版权页+目录复印件','本人撰写字数证明（出版社出具）'],
+    links:[['人民美术出版社投稿','cn-zxxms']],
+    tip:'专著门槛较高，一般不是首选。若已有书稿资源再考虑，否则优先选课题+论文/获奖。'},
+   {n:4,t:'学术论文',cond:'独立或第一作者发表<b>2 篇</b>论文（校外教育机构需 3 篇），至少 1 篇为近 3 年。',
+    mat:['论文原件/录用通知','期刊封面+目录+正文页（含 CN/ISSN 号）','知网/万方检索页截图','本人为独立或第一作者的证明'],
+    links:[['中国中小学美术（人美社·月刊）','cn-zxxms'],['美术教育论文征稿汇总','gd-jyxh-essay'],['论文与课题库（83条）','PAPERS'],['理论前沿·刊文趋势','THEORY']],
+    tip:'这是最稳的一项。看板"科研"页有 83 条论文/课题入口和中文译名，按栏目字数改写一节课的案例即可。'},
+   {n:5,t:'正式教材',cond:'主编或<b>排名前 6</b>参编公开出版的教学用书 1 部（经审定）。',
+    mat:['教材原件（ISBN）','编委名单页（证明排名）','本人编写章节字数证明','审定通过的证明'],
+    links:[['人民美术出版社投稿','cn-zxxms']],
+    tip:'通常需要出版社约稿或教研牵头，单独难达成；若学校参与编写校本教材可留意。'},
+   {n:6,t:'教研资源/采纳',cond:'参与省级教研基地项目，或原创教学资源被<b>市、区级教研部门</b>正式采纳。',
+    mat:['教研基地项目文件/聘书','资源被采纳的证明（教研部门盖章）','资源原件（课例/微课/课件）','采用通知或应用证明'],
+    links:[['省教育厅·数字化美育资源','gd-szhmy-art'],['中央电教馆·数字素养实践','cn-szsy'],['市教育局·美育基本功','gd-myjb']],
+    tip:'把平时做的微课、课件、教学设计整理成资源包，请教研员出具采纳证明——这项对一线老师很实在。'},
+   {n:7,t:'政策转化成果',cond:'个人教研成果转化为<b>市级及以上</b>教育行政部门的政策文件或决策参考。',
+    mat:['政策文件原件（含采纳说明）','成果被采纳的证明（盖章）','决策参考采用函','成果原文'],
+    links:[['省教育厅·教育政策类','KTGD'],['广东教育学会·政策研究','GDJYXH']],
+    tip:'门槛高、周期长，一般不作为首选；有参与政策调研机会再留材料。'}
+  ]
+ },
+ zg:{
+  title:'正高级教师 · 业绩成果 7 选 2',
+  intro:'任现职（高级教师）以来，下面 7 项里<b>任选 2 项</b>达标即可，门槛高于副高。城镇教师还须有 1 年以上农村/薄弱学校任教经历。',
+  items:[
+   {n:1,t:'课题',cond:'<b>主持 1 项市级及以上</b>课题并结题。',
+    mat:['立项通知书（盖章）','课题申请书/论证活页','结题证书','主持人证明'],
+    links:[['市级·深圳教科院课题','kt-sz'],['省级·广东省教育科学规划','kt-gd'],['国家级·全国教育科学规划','kt-gj']],
+    tip:'正高要求"主持"，副高的"参与前6"不算——必须是课题负责人。'},
+   {n:2,t:'教学成果奖',cond:'主持或<b>排名前 3</b>获<b>省级教学成果二等奖及以上</b>。',
+    mat:['获奖证书/表彰文件（省级以上）','成果申报书','排名证明','成果成效佐证'],
+    links:[['省教育厅·数字化美育资源','gd-szhmy-art'],['省教育厅·大湾区美术展','gd-wqamz-art']],
+    tip:'注意是"省级二等奖以上"且"前3名"，比副高的"县级以上前6"高一档。'},
+   {n:3,t:'学术著作',cond:'独立撰写教育教学专著：高中≥10万、初中≥8万、小学≥6万字。',
+    mat:['出版物原件（ISBN）','版权页+目录','本人撰写字数证明（出版社出具）'],
+    links:[['人民美术出版社投稿','cn-zxxms']],
+    tip:'字数要求是副高的两倍，需长期积累，非首选。'},
+   {n:4,t:'学术论文',cond:'独立或第一作者发表<b>3 篇</b>论文（校外机构 4 篇），<b>半数近 3 年</b>。',
+    mat:['3 篇论文原件/检索页','期刊封面+目录+正文（含刊号）','知网/万方检索截图','第一作者证明'],
+    links:[['中国中小学美术（月刊）','cn-zxxms'],['论文与课题库（83条）','PAPERS'],['国际权威论文·中文译名','PAPERS']],
+    tip:'从副高到正高，论文从 2 篇增到 3 篇且要"半数近三年"——注意别让论文都过期。'},
+   {n:5,t:'正式教材',cond:'主编或<b>排名前 3</b>参编公开出版教材/审定教学用书 1 部。',
+    mat:['教材原件（ISBN）','编委名单页（前3名）','编写字数证明','审定证明'],
+    links:[['人民美术出版社投稿','cn-zxxms']],
+    tip:'要求"前3名"，副高是"前6名"，排名要更靠前。'},
+   {n:6,t:'教研资源/采纳',cond:'教研成果被<b>省级</b>教育行政部门或教研部门采纳使用。',
+    mat:['省级采纳证明（盖章）','成果原件','采用通知','应用效果佐证'],
+    links:[['省教育厅·数字化美育资源','gd-szhmy-art'],['中央电教馆·数字素养实践','cn-szsy']],
+    tip:'副高是"市区级采纳"，正高要"省级采纳"——尽量把资源推到省级平台。'},
+   {n:7,t:'政策转化成果',cond:'研究成果转化为<b>省级及以上</b>教育行政部门政策文件或决策参考。',
+    mat:['省级政策文件原件','采纳说明（盖章）','决策参考采用函','成果原文'],
+    links:[['省教育厅·教育政策类','KTGD'],['广东教育学会·政策研究','GDJYXH']],
+    tip:'周期长、门槛高，一般不作为首选。'}
+  ]
+ }
+};
+var ZCLINK={PAPERS:'papers.html',THEORY:'theory.html',KTGD:'index.html',GDJYXH:'index.html'};
+function ZCrender(){
+ var d=ZCDATA[ZCtype]||ZCDATA.fg;
+ var h='<div class="zcbar">'+
+   '<button class="'+(ZCtype==='fg'?'on':'')+'" data-zct="fg">高级教师（副高）</button>'+
+   '<button class="'+(ZCtype==='zg'?'on':'')+'" data-zct="zg">正高级教师</button></div>';
+ h+='<div class="zchd"><h3>'+d.title+'</h3><p>'+d.intro+'</p>'+
+   '<p class="zcsrc">依据：粤人社规〔2022〕30号《广东省中小学教师职称评价标准条件》· 具体以当年本地教育局通知为准</p></div>';
+ h+=d.items.map(function(x){
+   var mat='<div class="zcmat"><b>要交的材料</b><ul>'+x.mat.map(function(m){return '<li>'+m+'</li>'}).join('')+'</ul></div>';
+   var lk='<div class="zclinks"><b>看板里能用上的</b><br>'+x.links.map(function(a){
+     var href=ZCLINK[a[1]]||('index.html');
+     return '<a href="'+href+'" data-zclink="'+a[1]+'">'+a[0]+'</a>';
+   }).join('')+'</div>';
+   return '<div class="zccard"><span class="zcno">'+x.n+'</span><h4>'+x.t+'</h4>'+
+    '<div class="cond"><b>评审条件：</b>'+x.cond+'</div>'+mat+lk+
+    '<div class="zctip">'+x.tip+'</div>'+
+    '<span class="zccp" data-zccp="'+ZCtype+'-'+x.n+'">复制这一项材料</span></div>';
+ }).join('');
+ h+='<div class="zchd" style="background:#fff"><h3>先决条件（硬门槛，另备）</h3>'+
+   '<p>① 学历资历：副高——本科/硕士受聘一级教师满 5 年，博士满 2 年；正高——本科及以上受聘高级教师满 5 年。</p>'+
+   '<p>② 班主任：副高累计 8 年（任一级期间不少于 3 年）；正高累计 10 年。</p>'+
+   '<p>③ 循环教学：副高/正高均需完整一轮循环教学，或毕业班把关累计 3 年。</p>'+
+   '<p>④ 继续教育：当年不少于 90 学时（公需 30 + 专业 42 + 选修 18）。</p>'+
+   '<p>⑤ 师德：近 2 年考核合格以上，无有偿补课/体罚/造假（一票否决）。</p></div>';
+ h+='<button class="copyall" id="zcCopyAll" style="display:block">一键复制全部 7 项材料清单</button>';
+ return h;
+}
+function zcCopyOne(key){
+ var p=key.split('-'), d=ZCDATA[p[0]], x=d.items[(+p[1])-1];
+ var txt='【'+d.title+' · 第'+x.n+'项 '+x.t+'】\n评审条件：'+x.cond.replace(/<[^>]+>/g,'')+'\n\n要交的材料：\n'+x.mat.map(function(m,i){return (i+1)+'. '+m}).join('\n')+'\n\n提醒：'+x.tip;
+ zcClip(txt);
+}
+function zcCopyAll(){
+ var d=ZCDATA[ZCtype];
+ var txt='【'+d.title+' · 材料清单】\n'+d.intro.replace(/<[^>]+>/g,'')+'\n\n';
+ d.items.forEach(function(x){
+  txt+='—— 第'+x.n+'项 '+x.t+' ——\n条件：'+x.cond.replace(/<[^>]+>/g,'')+'\n材料：\n'+x.mat.map(function(m,i){return '  '+(i+1)+'. '+m}).join('\n')+'\n\n';
+ });
+ txt+='（依据：粤人社规〔2022〕30号，以当年本地教育局通知为准）';
+ zcClip(txt);
+}
+function zcClip(txt){
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).catch(function(){zcClipFb(txt)})}
+ else zcClipFb(txt);
+ toast('✓ 材料清单已复制，可直接粘贴');
+}
+function zcClipFb(txt){var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(ta)}
+
 function render(g){
  var fb=document.getElementById('fallback'); if(fb) fb.parentNode.removeChild(fb);
  cur=g||'self';
@@ -934,6 +1106,7 @@ function render(g){
 if(cur==='art'&&artF==='sf'){a=a.filter(function(x){return !!x.sf})}
 if(cur==='art'&&artF==='pure'){a=a.filter(function(x){return x.ez==='pure'})}
  if(cur==='art'&&artF==='aw'){a=a.filter(function(x){return !!x.aw}).sort(function(x,y){return (y.aw?1:0)-(x.aw?1:0)})}
+ if(cur==='art'&&artF==='off'){a=a.filter(function(x){return offLevel(x)>=1}).sort(function(x,y){return offLevel(y)-offLevel(x)})}
  if(cur==='art'&&artF==='gov'){a=a.filter(function(x){return ['国','省','市'].indexOf(x.lv)>=0})}
  var fs=$('#fseg');
  if(fs){
@@ -943,6 +1116,7 @@ if(cur==='art'&&artF==='pure'){a=a.filter(function(x){return x.ez==='pure'})}
     '<button class="fs'+(artF==='sf'?' on':'')+'" data-f="sf">书法 <b>'+_art.filter(function(k){return D[k].sf}).length+'</b></button>'+
     '<button class="fs'+(artF==='pure'?' on':'')+'" data-f="pure">只发图片 <b>'+_ez('pure')+'</b></button>'+
     '<button class="fs'+(artF==='aw'?' on':'')+'" data-f="aw">有奖次 <b>'+_art.filter(function(k){return D[k].aw}).length+'</b></button>'+
+    '<button class="fs'+(artF==='off'?' on':'')+'" data-f="off">只看官方 <b>'+_art.filter(function(k){return offLevel(D[k])>=1}).length+'</b></button>'+
     '<button class="fs'+(artF==='gov'?' on':'')+'" data-f="gov">市级及以上 <b>'+_art.filter(function(k){return ['国','省','市'].indexOf(D[k].lv)>=0}).length+'</b></button>'+
     '<button class="fs'+(artF==='all'?' on':'')+'" data-f="all">全部 <b>'+_art.length+'</b></button>';
   }else{fs.hidden=true;fs.innerHTML=''}
@@ -958,6 +1132,16 @@ if(cur==='art'&&artF==='pure'){a=a.filter(function(x){return x.ez==='pure'})}
  $('#lead1').textContent=LEAD[cur][0];
  $('#lead2').textContent=LEAD[cur][1];
 
+ if(cur==='zc'){
+  var nbz=$('#naBox'); if(nbz){nbz.hidden=true;nbz.innerHTML=''}
+  $('#hero').innerHTML=ZCrender();
+  $('#duo').innerHTML=''; $('#duoDet').innerHTML='';
+  $('#duo').hidden=true; $('#rest').innerHTML=''; $('#rest').hidden=true;
+  $('#moreBtn').hidden=true; $('#lead2').hidden=true;
+  var calz=$('#cal'); if(calz){calz.hidden=true;calz.innerHTML=''}
+  var caz=$('#copyAll'); if(caz) caz.hidden=true;
+  return;
+ }
  if(cur==='kn'){
   var nbk=$('#naBox'); if(nbk){nbk.hidden=true;nbk.innerHTML=''}
   $('#hero').innerHTML=KN;
@@ -1126,6 +1310,13 @@ document.addEventListener('click',function(e){
  if(sv){stuF=sv.getAttribute('data-v');render('stu');return}
  var f=e.target.closest('.fs');
  if(f){artF=f.getAttribute('data-f');render('art');return}
+ var zt=e.target.closest('[data-zct]');
+ if(zt){ZCtype=zt.getAttribute('data-zct');render('zc');return}
+ var zcp=e.target.closest('[data-zccp]');
+ if(zcp){zcCopyOne(zcp.getAttribute('data-zccp'));return}
+ if(e.target.closest('#zcCopyAll')){zcCopyAll();return}
+ var zl=e.target.closest('[data-zclink]');
+ if(zl){var lk=zl.getAttribute('data-zclink');if(lk==='PAPERS'||lk==='THEORY'){location.href=ZCLINK[lk]}else{render('art');artF='off';render('art')}return}
  var g=e.target.closest('.pk');
  if(g){render(g.getAttribute('data-g'));return}
  var t=e.target.closest('.js-tog');
@@ -1150,7 +1341,7 @@ document.addEventListener('click',function(e){
    if(t){var d=t.closest('details'); if(d)d.open=true; t.scrollIntoView({behavior:'smooth',block:'start'});}}
  if(e.target.id==='cpPk')cpText(window.__pkBody||'','已复制，粘到 Word 里改校名');
 });
-var BUILD='2026-12-01 07:05',VER='133';
+var BUILD='2026-12-01 07:20',VER='134';
 $('#dt').textContent=BUILD.slice(5)+' 更新 · v'+VER;
 
 /* ============ 真刷新系统：云端动态流 + 实时时钟 + 真对比 ============ */
