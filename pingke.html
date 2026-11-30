@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>美术评课手册 · 拿来就能用</title>
+<style>
+:root{--ink:#3a2a18;--ink2:#6b5638;--ink3:#a08c6c;--line:#4a2f18;
+--paper:#fdf6e5;--card:#fffdf6;--yellow:#ffd964;--green:#cdeaa5;--blue:#c3e2f7;--red:#e05a3a;--pink:#f7d6de}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);
+ font:15px/1.62 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+ background-image:radial-gradient(rgba(74,47,24,.045) 1px,transparent 1px);background-size:14px 14px;
+ padding:0 0 46px;-webkit-font-smoothing:antialiased}
+main,header{max-width:620px;margin:0 auto;padding:0 16px}
+header{padding-top:14px}
+.back{display:inline-block;font-size:12.5px;font-weight:800;color:var(--ink2);text-decoration:none;
+ border:2px solid rgba(74,47,24,.3);border-radius:999px;padding:3px 11px;background:var(--card)}
+h1{font-size:23px;font-weight:900;margin:9px 0 3px;letter-spacing:-.01em}
+.sub{margin:0 0 12px;font-size:12.5px;color:var(--ink3);line-height:1.5}
+.nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin:0 0 14px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:0 0 auto;font-size:12.5px;font-weight:800;color:var(--ink2);background:var(--card);
+ border:2px solid rgba(74,47,24,.26);border-radius:999px;padding:5px 12px;text-decoration:none}
+
+.lead{background:var(--yellow);border:2.5px solid var(--line);border-radius:14px;
+ box-shadow:4px 4px 0 rgba(74,47,24,.85);padding:13px 15px;margin:0 0 22px}
+.lead p{margin:0 0 7px;font-size:13.5px;line-height:1.6}
+.lead p:last-child{margin:0}
+.lead b{font-weight:900}
+
+h2{font-size:16.5px;font-weight:900;margin:30px 0 4px;padding-left:9px;
+ border-left:5px solid var(--line);line-height:1.35}
+h2 span{display:block;font-size:11.5px;font-weight:700;color:var(--ink3);margin-top:3px;padding-left:0}
+
+.card{background:var(--card);border:2.5px solid var(--line);border-radius:13px;
+ box-shadow:3px 3px 0 rgba(74,47,24,.15);padding:13px 14px 12px;margin:0 0 11px;position:relative}
+.card.star{box-shadow:3px 3px 0 var(--red);border-color:var(--line)}
+.card h3{margin:0 0 2px;font-size:15px;font-weight:900;line-height:1.45;padding-right:56px}
+.badge{display:inline-block;font-size:10.5px;font-weight:800;color:var(--ink);
+ background:var(--green);border:1.5px solid var(--line);border-radius:999px;
+ padding:1px 8px;margin:0 0 8px;line-height:1.5}
+.card.star .badge{background:var(--pink)}
+.card p{margin:0 0 8px;font-size:13.5px;line-height:1.62}
+.card p:last-of-type{margin-bottom:0}
+.card p b.k{display:inline-block;font-size:11px;font-weight:900;background:var(--blue);
+ border:1.5px solid var(--line);border-radius:5px;padding:0 5px;margin-right:5px;vertical-align:1.5px}
+.card p b.k.y{background:var(--yellow)}
+.card p b.k.r{background:var(--pink)}
+.card p b.k.g{background:var(--green)}
+.src{font-size:11.5px;color:var(--ink2);line-height:1.55;margin:9px 0 0;
+ border-top:1.5px dashed rgba(74,47,24,.2);padding-top:8px;word-break:break-word}
+.src a{color:#22688f;font-weight:800;text-decoration:none}
+.cp{position:absolute;top:10px;right:10px;font:inherit;font-size:10.5px;font-weight:800;color:var(--ink2);
+ background:var(--card);border:1.8px solid rgba(74,47,24,.3);border-radius:999px;padding:2px 8px;cursor:pointer}
+.cp:active{background:var(--yellow)}
+
+/* 折叠维度 */
+.sect{background:var(--card);border:2.5px solid var(--line);border-radius:12px;margin:0 0 9px;overflow:hidden;position:relative}
+.sect>summary{list-style:none;cursor:pointer;padding:11px 13px;font-size:14px;font-weight:900;position:relative;padding-right:60px}
+.sect>summary::-webkit-details-marker{display:none}
+.sect>summary::after{content:'⌄';position:absolute;right:13px;top:9px;font-size:18px;color:var(--ink3);transition:.2s}
+.sect[open]>summary::after{transform:rotate(180deg)}
+.sect>summary .no{display:inline-flex;width:22px;height:22px;align-items:center;justify-content:center;
+ background:var(--line);color:var(--card);border-radius:6px;font-size:12px;margin-right:7px;vertical-align:-3px}
+.sect>summary .mini{font-size:11px;font-weight:700;color:var(--ink3);display:block;margin:2px 0 0 29px}
+.sect .body{padding:0 13px 12px;border-top:1.5px dashed rgba(74,47,24,.2)}
+.sect .cp{top:9px}
+
+.obs{padding:8px 0;border-bottom:1px dashed rgba(74,47,24,.16)}
+.obs:last-of-type{border-bottom:none}
+.obs b{font-size:12.5px;font-weight:900;display:block;margin-bottom:2px}
+.obs span{font-size:12.5px;color:var(--ink2);line-height:1.6}
+.obs i{font-style:normal;background:var(--green);border:1px solid var(--line);border-radius:4px;
+ font-size:10px;font-weight:900;padding:0 5px;margin-left:6px;vertical-align:1px}
+.keypoint{background:#f7f0dd;border-left:3px solid var(--ink3);border-radius:0 7px 7px 0;
+ padding:8px 10px;margin:9px 0 2px;font-size:12.5px;line-height:1.6}
+
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0 12px;
+ background:var(--card);border:2.5px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{padding:8px 9px;text-align:left;border-bottom:1.5px solid rgba(74,47,24,.16);vertical-align:top;line-height:1.5}
+th{background:#f2e8cf;font-weight:900;font-size:11.5px}
+tr:last-child td{border-bottom:none}
+td b{font-weight:900}
+
+.talk{background:var(--card);border:2px solid var(--line);border-radius:11px;padding:11px 12px;margin:0 0 9px;position:relative}
+.talk .lbl{display:inline-block;font-size:10.5px;font-weight:900;color:#fff;background:var(--line);
+ border-radius:5px;padding:1px 7px;margin-bottom:6px}
+.talk.good .lbl{background:#1a7f4b}
+.talk.bad .lbl{background:#a83318}
+.talk.fix .lbl{background:#22688f}
+.talk .cp{top:8px;right:8px}
+.talk p{font-size:13px;line-height:1.65;margin:0}
+.talk q{quotes:none}
+.talk q::before{content:'“'}.talk q::after{content:'”'}
+
+.quote{background:#f7f0dd;border:2px solid var(--line);border-left:6px solid var(--red);
+ border-radius:10px;padding:11px 13px;margin:0 0 10px;position:relative}
+.quote h4{margin:0 0 5px;font-size:13.5px;font-weight:900}
+.quote .who{font-size:11px;font-weight:800;color:var(--ink3);display:block;margin-bottom:6px}
+.quote p{font-size:13px;line-height:1.65;margin:0 0 6px}
+.quote .cp{top:9px;right:9px}
+
+ol.traps{padding-left:0;list-style:none;counter-reset:t;margin:0 0 10px}
+ol.traps li{counter-increment:t;position:relative;background:var(--card);border:2.5px solid var(--line);
+ border-radius:12px;padding:12px 14px 12px 42px;margin:0 0 10px;font-size:13.2px;line-height:1.62}
+ol.traps li::before{content:counter(t);position:absolute;left:12px;top:11px;width:21px;height:21px;
+ background:var(--red);color:#fff;font-size:12px;font-weight:900;border-radius:50%;display:flex;align-items:center;justify-content:center}
+ol.traps li b{display:block;font-weight:900;margin-bottom:2px}
+
+.foot{margin:26px 0 0;display:flex;gap:8px;flex-wrap:wrap}
+.foot a{font-size:12.5px;font-weight:800;color:var(--ink);text-decoration:none;background:var(--card);
+ border:2.5px solid var(--line);border-radius:11px;padding:9px 13px;box-shadow:3px 3px 0 rgba(74,47,24,.15)}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(10px);
+ background:var(--line);color:#fffdf6;font-size:12.5px;font-weight:700;padding:9px 16px;
+ border-radius:999px;opacity:0;pointer-events:none;transition:.2s;z-index:99}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.rfbar{display:flex;align-items:center;justify-content:space-between;margin:10px 0 0;
+ padding:7px 10px;background:var(--card);border:2px solid rgba(74,47,24,.22);border-radius:11px}
+.rfbar .bv{font-size:11.5px;color:var(--ink3);font-variant-numeric:tabular-nums}
+#rf{font:inherit;font-size:11.5px;font-weight:800;color:var(--ink2);background:var(--paper);
+ border:2px solid rgba(74,47,24,.28);border-radius:999px;padding:1px 10px 2px;cursor:pointer;line-height:1.6}
+#rf.stale{background:var(--yellow);border-color:var(--line);color:var(--ink)}
+#rf[disabled]{opacity:.6}
+
+@media(min-width:640px){
+ main,header,.wrap{max-width:min(1180px,calc(100% - 40px))!important;margin-left:auto!important;margin-right:auto!important;padding-left:20px;padding-right:20px}
+ table{width:100%}
+}
+</style>
+</head>
+<body>
+<header>
+ <a class="back" href="index.html">‹ 返回这周投什么</a>
+ <h1>美术评课手册</h1>
+ <p class="sub">不写"讲得很好、很投入"这类空话。只记学生说了什么、做了什么、改了什么——拿证据说话。每条可复制。</p>
+ <div class="nav">
+  <a href="#dim">① 六维度</a>
+  <a href="#align">② 教学评一致</a>
+  <a href="#talk">③ 评课话术</a>
+  <a href="#master">④ 大咖怎么评</a>
+  <a href="#demo">⑤ 整节示范</a>
+  <a href="#intl">⑥ 国外互评法</a>
+ </div>
+<div class="rfbar"><span class="bv" id="dt">构建中…</span><button id="rf" type="button" aria-label="重新拉取最新版本">↻ 刷新</button></div>
+</header>
+
+<main>
+<div class="lead">
+ <p><b>一句话标准：看学生有没有经历"判断—尝试—修正"的完整过程。</b></p>
+ <p>不看老师讲得顺不顺、学生画得像不像。一张全班都一样的"干净作品"，往往说明学生没做过一个自己的判断；有改动痕迹、有"我原来想错了"的课，才是素养在发生。</p>
+</div>
+
+<h2 id="dim">① 六维度观察表<span>2026 听评课核心 · 点开看每维度观察点，右上角复制整段</span></h2>
+
+<details class="sect" open>
+ <summary><span class="no">1</span>审美感知<span class="mini">学生是否真的"看到了美"，而不是记住"这画是谁画的"</span></summary>
+ <button class="cp">复制本维度</button>
+ <div class="body">
+  <div class="obs"><b>素材选择<i>看</i></b><span>图片、作品、实物是否有审美价值、适合该学段。</span></div>
+  <div class="obs"><b>感知引导<i>看</i></b><span>有没有引导从色彩、线条、构图、细节多角度感受，而不是只给结论。</span></div>
+  <div class="obs"><b>学生反应<i>看</i></b><span>是否感叹、追问、专注观察、主动比较——记下学生的原话。</span></div>
+  <div class="obs"><b>审美判断<i>看</i></b><span>能否用自己的话说出"为什么觉得美／不美"，而不是只说"好看"。</span></div>
+  <div class="keypoint"><b>评课要点：</b>关注有没有给够感知时间、有没有教"怎么看"的方法，而不是用讲解替代感受。</div>
+ </div>
+</details>
+
+<details class="sect">
+ <summary><span class="no">2</span>艺术表现<span class="mini">是否"表达出来了"——不等于"画得像"</span></summary>
+ <button class="cp">复制本维度</button>
+ <div class="body">
+  <div class="obs"><b>技法指导<i>看</i></b><span>示范是否清晰有启发；对不同水平学生有无差异化支持。</span></div>
+  <div class="obs"><b>表现过程<i>看</i></b><span>学生是否敢动手；遇到困难时教师怎么介入——直接代做／追问引导／给支架？</span></div>
+  <div class="obs"><b>材料运用<i>看</i></b><span>是否尝试多种材料；是否鼓励个性化表达而非统一模仿。</span></div>
+  <div class="obs"><b>作品呈现<i>看</i></b><span>作品是否有个人想法，而不只是照着范画复制。</span></div>
+  <div class="keypoint"><b>评课要点：</b>看教师有没有在技法指导与自由表达之间找到平衡，是否尊重"不一样"的做法。</div>
+ </div>
+</details>
+
+<details class="sect">
+ <summary><span class="no">3</span>创意实践<span class="mini">是否"想出了新东西"——警惕"老师一笔、学生一笔"</span></summary>
+ <button class="cp">复制本维度</button>
+ <div class="body">
+  <div class="obs"><b>问题设计<i>看</i></b><span>关键提问是否开放，记下教师的核心提问原话。</span></div>
+  <div class="obs"><b>思维过程<i>看</i></b><span>构思阶段是否独立思考、自主探索，还是直接被告知"怎么做"。</span></div>
+  <div class="obs"><b>创新表现<i>看</i></b><span>作品里有没有"意料之外"的想法——记下具体例子。</span></div>
+  <div class="obs"><b>试错空间<i>看</i></b><span>是否允许画错做错、鼓励换方法，学生敢不敢改。</span></div>
+  <div class="keypoint"><b>评课要点：</b>好课让学生有"我想试试"的冲动，不是"我怕画错"的紧张。机械模仿不是创意实践。</div>
+ </div>
+</details>
+
+<details class="sect">
+ <summary><span class="no">4</span>文化理解<span class="mini">不背"体现了传统文化"，看是否真理解背后的生活</span></summary>
+ <button class="cp">复制本维度</button>
+ <div class="body">
+  <div class="obs"><b>文化情境<i>看</i></b><span>作品是否放在文化背景里理解，而非孤立分析技法。</span></div>
+  <div class="obs"><b>传统与当代<i>看</i></b><span>传统文化是否和学生当下生活建立了真实联系。</span></div>
+  <div class="obs"><b>价值引导<i>看</i></b><span>文化自信是否自然融入，而不是空洞说教、贴标签。</span></div>
+  <div class="keypoint"><b>评课要点：</b>不是让学生背"这幅画体现了中华优秀传统文化"，而是问"古人为什么这样画？跟他们的生活有什么关系？今天还能学到什么？"看深度，不看口号。</div>
+ </div>
+</details>
+
+<details class="sect">
+ <summary><span class="no">5</span>教学实施<span class="mini">大单元、情境、跨学科、评价嵌入——看是否自然生长而非硬凑</span></summary>
+ <button class="cp">复制本维度</button>
+ <div class="body">
+  <div class="obs"><b>大单元逻辑<i>看</i></b><span>本课在单元中的位置是否清晰、与前后课时递进，而非孤立课。</span></div>
+  <div class="obs"><b>情境化<i>看</i></b><span>有没有真实或模拟情境，让学生在"需要做"的语境中学。</span></div>
+  <div class="obs"><b>跨学科<i>看</i></b><span>是否有机融入且不喧宾夺主——记下融合的比重与方式。</span></div>
+  <div class="obs"><b>评价嵌入<i>看</i></b><span>评价是否贯穿全程；量规是否前置，学生知不知道"做到什么程度算好"。</span></div>
+  <div class="obs"><b>时间分配<i>看</i></b><span>大致记录各环节时长，看教师讲授与学生实践的比例。</span></div>
+  <div class="keypoint"><b>评课要点：</b>大单元不是几节课硬凑，跨学科不是"加一点历史知识"。看这些方法是否自然长在课堂逻辑里。</div>
+ </div>
+</details>
+
+<details class="sect">
+ <summary><span class="no">6</span>学生学习状态<span class="mini">贯穿全课的"人的状态"——最容易被"热闹"掩盖</span></summary>
+ <button class="cp">复制本维度</button>
+ <div class="body">
+  <div class="obs"><b>参与度<i>看</i></b><span>主动参与还是被动执行；有没有学生游离于任务之外。</span></div>
+  <div class="obs"><b>专注时长<i>看</i></b><span>在核心任务上持续投入多久，有没有被打断的痕迹。</span></div>
+  <div class="obs"><b>提问与表达<i>看</i></b><span>学生是否提出自己的问题，敢不敢说"我不同意／我有另一种想法"。</span></div>
+  <div class="obs"><b>合作交流<i>看</i></b><span>小组里是否有真实协商分工，而非"一人做、其他人看"。</span></div>
+  <div class="keypoint"><b>评课要点：</b>学生跑来跑去不等于在学习；安安静静专注创作也可能是好课。关键是学生有没有自己的思考。</div>
+ </div>
+</details>
+
+<h2 id="align">② 教学评一致性三角核查<span>2026 从加分项变硬门槛 · 一条目标找不到证据就改或删</span></h2>
+<div class="card">
+ <button class="cp">复制</button>
+ <h3>用同一节课的目标—活动—评价做三角对照</h3>
+ <table>
+  <tr><th style="width:32%">对照项</th><th>记录什么</th></tr>
+  <tr><td><b>目标可检测</b></td><td>摘录一条目标，判断是不是写成"学生能说出／做出／写出什么"，而非"培养／了解／掌握"。</td></tr>
+  <tr><td><b>活动支撑目标</b></td><td>支撑这条目标的核心学习活动是什么？两者是不是"两张皮"。</td></tr>
+  <tr><td><b>评价收得到证据</b></td><td>用什么收集"目标是否达成"——任务单／量规／口头追问／作品／互评记录？</td></tr>
+  <tr><td><b>表现性评价</b></td><td>学生是否在完成真实任务的过程中被观察反馈，而非只凭最后作品打分。</td></tr>
+  <tr><td><b>标准前置</b></td><td>量规／标准是否在创作前让学生看到，有没有用它做过自评互评。</td></tr>
+ </table>
+ <p><b class="k r">真实教训</b>试上扎染课，目标写"能推测扎法并给出依据"，活动却是老师讲"捆扎、夹扎、打结"三个名称——听课老师一句话点破："你这目标和活动是两张皮。"后来改成发纹样图、小组匹配、写一条依据，才对上。</p>
+</div>
+
+<h2 id="talk">③ 拿来就用的评课话术<span>亮点／问题／建议三套句式 · 写"证据+判断"，不写空话</span></h2>
+
+<div class="talk good">
+ <button class="cp">复制</button>
+ <span class="lbl">亮点话术 · 证据+判断</span>
+ <p><q>这个环节的设计很好，学生在这个活动里自然地用了____的方法。</q></p>
+ <p><q>这个提问很开放，学生给出了多种不同的回应，说明思维被激活了。</q></p>
+ <p><q>学生把作品改了三次，每次都说得出为什么改——这就是判断在发生。</q></p>
+</div>
+
+<div class="talk bad">
+ <button class="cp">复制</button>
+ <span class="lbl">问题话术 · 现象+可能原因</span>
+ <p><q>这个环节学生参与度比较高，但我注意到有一部分学生在____的时候有些困惑，是不是可以考虑____？</q></p>
+ <p><q>技法示范很清晰，但如果示范之后先让学生自己试一笔，可能更能发现学生的问题。</q></p>
+ <p><q>导入花了6分钟，学生只摸了8分钟泥——素养的证据在学生做的时间里，不在我讲的时间里。</q></p>
+</div>
+
+<div class="talk fix">
+ <button class="cp">复制</button>
+ <span class="lbl">建议话术 · 具体可操作</span>
+ <p><q>如果在这个环节加一个____的步骤，学生可能会____，下次可以试试。</q></p>
+ <p><q>这节课容量比较大，如果要留出更多创作时间，可以考虑把____部分精简一下。</q></p>
+ <p><q>重上的话我会把导入砍到4分钟，省出的2分钟加到学生尝试上。</q></p>
+</div>
+
+<div class="card">
+ <button class="cp">复制</button>
+ <h3>评课四条底线（2026 导向）</h3>
+ <ol class="traps">
+  <li><b>第一句话不评教师，先评学生</b>开场不是"老师讲得好不好"，而是"学生这节课有没有动起来、想问题、做出来、说出来"。</li>
+  <li><b>不看表面热闹，看素养落地</b>学生跑来跑去不等于学习；安静专注也可能是好课。关键是学生有没有自己的思考。</li>
+  <li><b>重过程支持，不重终结判断</b>看教师有没有及时反馈、根据学生表现调整、给试错和改进的机会，而不只看最后交上来的作品。</li>
+  <li><b>尊重学段差异，不搞一刀切</b>第一学段重感受体验、第二学段重观察评述、第三学段重理解分析、第四学段重思辨批判。不用高学段标准评低学段。</li>
+ </ol>
+</div>
+
+<h2 id="master">④ 大咖怎么评课<span>只用有出处的真观点 · 那些把道理讲活的比喻</span></h2>
+
+<div class="quote">
+ <button class="cp">复制</button>
+ <h4>好课的标志，就是落实教学目标</h4>
+ <span class="who">李力加 · 浙江师范大学教授、课标研制组核心成员</span>
+ <p>判断一节课顺不顺，先看教学目标落实得怎么样。"课能够嵌进学生内心深处的感悟，能有一二，就当之无愧为一节好课。"他反对三维目标流于形式、过于宏大——落在"无法成为课堂行动的方向"上，直接影响成效。</p>
+ <p><b>火车头比喻：</b>"美术课是一列火车，火车头就是大观念。火车头是朝向核心素养目标开进的动力源，而不是学科知识技能的源头。如果把火车头理解成知识技能的车头，就还在旧轨道上。"</p>
+ <p class="src">出处：《美术课为什么要这样上？——指向核心素养本位的美术单元教学设计与实践》读书分享（中山华侨中学）；浙江日报《美术报》课堂研讨</p>
+</div>
+
+<div class="quote">
+ <button class="cp">复制</button>
+ <h4>跨学科不是加法，是换脑子；大单元要有"一以贯之的味道"</h4>
+ <span class="who">尹少淳 · 首都师范大学教授、美术课程标准研制课题组组长</span>
+ <p><b>石榴籽比喻：</b>跨学科不是不同学科混成一锅粥、没有边界，而要"像石榴籽一样紧紧抱在一起，但每颗都保持清晰的颗粒感"。</p>
+ <p><b>坛子比喻：</b>"单课像小坛子，装一碟剁辣椒；大单元像大坛子，能装泡菜豇豆蒜子。但如果只是把东西胡乱塞进去，没有统一的盐水、没有贯穿的大单元，那就是一坛烂菜。"判断大单元是否合格只看一条：有没有把一个观念像一根线，每节课串起来。这根线就是大观念／大任务／驱动性问题。</p>
+ <p><b>美术不是背景音乐：</b>"美术属糯米的，跟谁都能黏——但正因如此，最容易被人当背景音乐。任何工程设计都要做模型、画效果图，你离开美术试试？"跨学科课里美术老师要主动加料（线条、色彩、构图、审美判断），不做嫁衣。</p>
+ <p class="src">出处："湘澳四室联盟"研修演讲整理（微信公众号，2026）；尹少淳《跨学科大实话》</p>
+</div>
+
+<div class="quote">
+ <button class="cp">复制</button>
+ <h4>少一点形式主义，多一点视觉因素和美术本体</h4>
+ <span class="who">侯令、胡知凡等 · 全国美术现场课评委发言（李力加整理）</span>
+ <p><b>侯令：</b>评优课"形式主义的东西少了，教师对美术本体的东西加强了——切入主题时间缩短、围绕主题自发补充的图片多了、对视觉因素的强调更加突出、更讲究方法与步骤、更注重过程"。希望备课紧扣教材主题的视觉因素，"对人物表情、发型、服装一步步深入引导，对作品视觉因素作比较深刻的分析"。</p>
+ <p><b>胡知凡：</b>印象最深的是"精心设计、多媒体恰当运用、启发与引导"——评课落在学生是否被真正帮助，而非教师展示了什么。</p>
+ <p class="src">出处：全国美术现场课评委发言，李力加整理（szteacher.net；罗湖区师生学习空间转载）</p>
+</div>
+
+<div class="quote">
+ <button class="cp">复制</button>
+ <h4>"神秘感"这类词，是怎么评出来的</h4>
+ <span class="who">大咖评课里的"专业判断词"怎么用</span>
+ <p>听公开课常听到"这节课有神秘感""有静穆感"——这类词不是玄学，是对<b>学生心理被牵动的状态</b>的描述，评课时要把它还原成可观察的事实，不能只丢一个形容词。</p>
+ <p>以"神秘"为例：它的反面是把结论一次讲完。可观察的动作是——教师有没有留悬念、先不揭晓，让学生"猜一猜、找一找、猜错了再验证"；学生有没有表现出追问、惊叹、"为什么会这样"。李力加讲"这样上是陌生，是逆水行舟"——陌生的、打破惯性的设计，才会生出这种吸引。胡知凡说的"启发与引导"、尹少淳的驱动性问题，本质都是同一件事：<b>先让学生产生问题，再让问题带着探究走。</b></p>
+ <p><b>评课写法：</b>不要写"这节课很有神秘感"，要写"教师用____制造悬念，学生出现____的反应，说明注意力被真正牵住了"——把感受词翻译成证据。</p>
+ <p class="src">出处：综合李力加《美术课为什么要这样上》、尹少淳研修演讲、全国评优课评委发言中的相关表述；"神秘感/静穆感"为美术鉴赏常用审美心理描述词</p>
+</div>
+
+<h2 id="demo">⑤ 一节课的完整评课示范<span>真实答辩话术改写 · 看高手怎么把"好课"讲成证据</span></h2>
+<div class="card star">
+ <button class="cp">复制</button>
+ <h3>题：你怎么评价一节美术课是否"好"？举一个反例</h3>
+ <p><b class="k y">判断标准</b>不看"教师讲得顺不顺、学生画得像不像"，看学生有没有经历"判断—尝试—修正"的完整过程。</p>
+ <p><b class="k r">反例</b>见过一节课，教师示范很漂亮，学生跟着一笔一笔画，最后全班作品几乎一样。课堂很安静、很"顺"，但学生没做过一个自己的判断——不知道为什么要这样画，换个主题就不会了。</p>
+ <p><b class="k g">正面</b>好课应该有"不完美的痕迹"：学生改过、推翻过、说出过"我原来想错了"。这些痕迹比一张干净的作品更能说明素养在发生。</p>
+ <p><b class="k">落到自己</b>反思要具体到动作，别说"时间把控不够"——要说"我把导入砍掉一分钟，加到了学生尝试上"。具体到动作的反思，才像真上过课的人说的。</p>
+ <p class="src">改写自：2026 年职称评审讲课答辩题及参考答案（微信公众号）</p>
+</div>
+<div class="card">
+ <button class="cp">复制</button>
+ <h3>用一节课串起四大核心素养（示范怎么"落到具体"）</h3>
+ <p>学生先看虎头鞋帽的圆眼、阔嘴、"王"字和红黄配色，说"这老虎凶是凶，但看着不吓人"——<b>审美感知</b>；用超轻黏土把虎头提取出来做胸针挂件——<b>艺术表现</b>；追问"别在书包上还是手机壳上，它还在保护谁"，学生自己选载体——<b>创意实践</b>；最后他说"虎头鞋帽是姥姥那辈护佑小孩的，我做的挂件每天陪我上学，也算一种保护"——<b>文化理解</b>。</p>
+ <p><b class="k y">关键</b>四个素养不是四段，是在同一个任务里依次发生的。评课时看教师有没有把素养"串"进一个真实任务，而不是贴四个标签。</p>
+ <p class="src">改写自：2026 年职称评审讲课答辩题及参考答案（微信公众号）</p>
+</div>
+
+<h2 id="intl">⑥ 国外结构互评法<span>全部中文翻译 · 拿来就能用在"学生互评"环节</span></h2>
+
+<div class="card">
+ <button class="cp">复制</button>
+ <h3>同伴互评四步法（结构化的反馈，才不会变成"我觉得很好"）</h3>
+ <p><b class="k">① 描述</b>说出你看到的具体事实："我注意到你用了深浅两种蓝色叠涂。"</p>
+ <p><b class="k">② 解读</b>说出它可能的意思："这让人感觉画面有远近。"</p>
+ <p><b class="k">③ 评价</b>对照标准判断："这一点符合我们说的'用明暗表现空间'。"</p>
+ <p><b class="k">④ 建议</b>提一条可操作的："右上角如果也加一层浅色，空间会更完整。"</p>
+ <p><b class="k r">要点</b>无结构的互评会变成清一色"很好看"。四步法配"句子开头"（我注意到……／我看到你用了……／这部分符合标准因为……）逼出证据。</p>
+ <p class="src">译自：Teach Maverick《Structured Peer Critique》(Grade 7 Art)；LessonDraft《7th Grade Visual Art Grading & Feedback》</p>
+</div>
+
+<div class="card">
+ <button class="cp">复制</button>
+ <h3>三句话自评（10 分钟收一次，比打分更有用）</h3>
+ <p>让每个学生写三句：<b>我尝试了什么／什么有效／我要改什么</b>。老师读完，每人划一句准备写进评语——评语用学生自己的话，显得真诚，写起来也快。</p>
+ <p><b>配套：画廊漫步</b>每阶段把作品挂起来，2 分钟走一圈，每人 3 张便利贴，只写一条规则：<b>说出具体哪个地方做得好</b>。"光影跟着光源走"可以，"好看"不行。这些便利贴也成了评价证据。</p>
+ <p class="src">译自：TeachLessons《Grading Middle School Art Without Taking Projects Home》</p>
+</div>
+
+<div class="card">
+ <button class="cp">复制</button>
+ <h3>两条评分原则（解决"怎么客观评创意"）</h3>
+ <p><b class="k g">量规前置</b>学生第一次见到量规应该是项目开始前——那时的量规是"说明书"，不是"判决书"。三条标准就够：工艺、本单元要素的运用、过程（用了草图、至少改过一次）。</p>
+ <p><b class="k g">评标准不评天赋</b>按你教过的标准打分，不按"像不像范例"或个人喜好。过程、成长、试错都算分—— beginners 也能靠努力拿高分，这才有公平。</p>
+ <p class="src">译自：TeachLessons《Assessment and Rubrics in Middle School Art》；Clarketastic Art《Grading in the Art Room》</p>
+</div>
+
+<div class="foot">
+ <a href="papers.html">去论文课题库（34 条）</a>
+ <a href="theory.html">看理论前沿</a>
+ <a href="index.html">回这周能投的</a>
+</div>
+</main>
+
+<div id="toast"></div>
+<script>
+function toast(t){var e=document.getElementById('toast');e.textContent=t;e.classList.add('on');
+ setTimeout(function(){e.classList.remove('on')},1400)}
+document.addEventListener('click',function(e){
+ var b=e.target.closest('.cp');if(!b)return;
+ var box=b.closest('.sect')||b.closest('.card')||b.closest('.talk')||b.closest('.quote');
+ var t='';
+ if(b.closest('.sect')){
+  var s=b.closest('.sect');
+  t=s.querySelector('summary').innerText+'\n'+s.querySelector('.body').innerText;
+ }else{
+  t=(box?box.innerText:'').replace(/^\s*复制\s*/,'');
+ }
+ t=t.replace(/^\s*复制\s*/,'').replace(/\n{2,}/g,'\n').trim();
+ var done=function(){toast('已复制，可直接粘进听课本')};
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(t).then(done,function(){toast('复制失败，长按选中手动复制')});
+ }else{
+  var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');done()}catch(err){toast('复制失败，长按选中手动复制')}
+  ta.remove();
+ }
+});
+</script>
+
+<script>
+var BUILD='2026-12-01 06:29',VER='129';
+document.getElementById('dt').textContent='v'+VER+' · '+BUILD.slice(5)+' 构建';
+(function(){
+ var b=document.getElementById('rf'); if(!b) return;
+ function t(x){b.textContent=x}
+ fetch('version.json?r='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()})
+  .then(function(j){ if(String(j.v)!==VER){ b.classList.add('stale'); t('↻ 新版 v'+j.v); } })
+  .catch(function(){});
+ b.onclick=function(){ b.disabled=true; t('重新拉取…'); location.replace(location.pathname+'?r='+Date.now()); };
+})();
+</script>
+</body>
+</html>
