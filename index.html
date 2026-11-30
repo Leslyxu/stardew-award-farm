@@ -336,6 +336,27 @@ ul.no li::before{content:"—";position:absolute;left:2px;color:#a08c6c;font-wei
 .det-acts>span{font-size:11px;color:var(--ink3);width:100%;margin-bottom:2px}
 .det-acts .markbtn{font-size:12px;padding:5px 10px}
 
+/* 台账 · 打勾清单 */
+.lg-prog{height:18px;background:rgba(74,47,24,.1);border-radius:99px;overflow:hidden;margin:9px 0 3px;border:2px solid var(--line)}
+.lg-prog i{display:block;height:100%;background:#1a7f4b;width:0;transition:width .35s}
+.lg-filter{display:flex;gap:7px;margin:11px 0 5px}
+.lg-filter button{flex:1;font:inherit;font-size:13px;font-weight:800;padding:8px 4px;border:2px solid var(--line);
+ border-radius:9px;background:var(--card);color:var(--ink);cursor:pointer}
+.lg-filter button.on{background:#ffd964;border-color:#a9761b}
+.ck-row{display:flex;align-items:center;gap:9px;padding:10px 10px;border-bottom:1.5px dashed rgba(74,47,24,.16);cursor:pointer}
+.ck-row:last-child{border-bottom:none}
+.ck-box{flex:0 0 27px;width:27px;height:27px;border:2.5px solid var(--line);border-radius:7px;background:#fff;
+ display:flex;align-items:center;justify-content:center;transition:background .15s}
+.ck-row.done .ck-box{background:#1a7f4b;border-color:#135f39}
+.ck-row.done .ck-box::after{content:'✓';color:#fff;font-size:18px;font-weight:900;line-height:1}
+.ck-name{flex:1;font-size:13.5px;font-weight:800;line-height:1.35}
+.ck-row.done .ck-name{text-decoration:line-through;color:var(--ink3);font-weight:600}
+.ck-meta{font-size:11px;color:var(--ink3);white-space:nowrap;text-align:right;line-height:1.3}
+.ck-mini{flex:0 0 auto;font:inherit;font-size:11px;font-weight:800;padding:5px 7px;border:2px solid var(--line);
+ border-radius:8px;background:var(--card);color:var(--ink3);cursor:pointer}
+.ck-mini.win{background:#ffd964;border-color:#a9761b;color:#5a3a00}
+.lg-tip{font-size:12px;color:var(--ink2);line-height:1.6;margin:9px 0 2px}
+
 </style>
 </head>
 <body>
@@ -721,31 +742,54 @@ function renderStu(){
 }
 
 function renderLedger(){
- var all=Object.keys(D).map(function(k){return D[k]});
+ var all=[].concat(byGroup('me'),byGroup('art'),byGroup('stu'));
  var done=all.filter(function(x){return stOf(x.id)==='done'});
  var win=all.filter(function(x){return stOf(x.id)==='win'});
  var want=all.filter(function(x){return stOf(x.id)==='want'});
- var marked=done.length+win.length+want.length;
+ var touched=done.length+win.length+want.length;
+ var pct=all.length?Math.round((done.length+win.length)/all.length*100):0;
  var sum='<div class="ledger-sum"><span><b>'+done.length+'</b><i>已投</i></span>'+
    '<span><b>'+win.length+'</b><i>获奖</i></span>'+
    '<span><b>'+want.length+'</b><i>想投</i></span>'+
-   '<span><b>'+(all.length-marked)+'</b><i>未投</i></span></div>';
- var tip='<div class="ledger-tip">点比赛卡片的「看要求」，展开后能标「想投 / 已投 / 获奖」。'+
-   '标记先存在本机；要同步到其它电脑，点下面的「复制回报文本」发给 WorkBuddy，它写进云端台账，所有设备刷新即可见。</div>';
- function grp(title,arr,st){
-  if(!arr.length) return '';
-  return '<p class="sh">'+title+'（'+arr.length+'）</p>'+arr.map(function(x){
-   return '<div class="srow"><b>'+esc(SN[x.id]||x.nm)+'</b>'+
-    '<span><i>级别</i>'+esc(x.lv||'')+'</span>'+
-    '<span><i>截止</i>'+esc(x.due?mmdd(x.due):(x.next||'待定'))+'</span>'+stBadge(x.id)+'</div>'
+   '<span><b>'+(all.length-done.length-win.length-want.length)+'</b><i>未投</i></span></div>'+
+   '<div class="lg-prog"><i style="width:'+pct+'%"></i></div>'+
+   '<p class="lg-tip">已处理 '+(done.length+win.length)+' / '+all.length+' 项（'+pct+'%）。投完一项，在下面它名字上点一下打勾 ✓；打错了再点一下取消。</p>';
+ var filt='<div class="lg-filter">'+
+   '<button class="'+(lgF==='all'?'on':'')+'" data-lgf="all">全部 '+all.length+'</button>'+
+   '<button class="'+(lgF==='todo'?'on':'')+'" data-lgf="todo">没投的 '+(all.length-done.length-win.length)+'</button>'+
+   '<button class="'+(lgF==='done'?'on':'')+'" data-lgf="done">已投/获奖 '+(done.length+win.length)+'</button></div>';
+ // 分组：我要投 / 投作品 / 学生
+ var groups=[['me','我要投',byGroup('me')],['art','投作品',byGroup('art')],['stu','学生赛事',byGroup('stu')]];
+ var body='';
+ groups.forEach(function(g){
+  var arr=g[2].filter(function(x){
+   var st=stOf(x.id),hit=(st==='done'||st==='win');
+   if(lgF==='todo') return !hit&&st!=='want';
+   if(lgF==='done') return hit;
+   return true;
+  });
+  if(!arr.length) return;
+  var dc=arr.filter(function(x){var st=stOf(x.id);return st==='done'||st==='win'}).length;
+  var rows=arr.map(function(x){
+   var st=stOf(x.id),hit=(st==='done'||st==='win');
+   var due=x.due?mmdd(x.due):(x.next||'常年');
+   return '<div class="ck-row'+(hit?' done':'')+'" data-ck="'+x.id+'">'+
+    '<span class="ck-box"></span>'+
+    '<span class="ck-name">'+esc(SN[x.id]||x.nm)+(st==='win'?' 🏆':'')+'</span>'+
+    '<span class="ck-meta">'+esc(x.lv||x.bl||'')+'<br>'+esc(String(due).slice(0,12))+'</span>'+
+    '<button class="ck-mini'+(st==='win'?' win':'')+'" data-mk="win" data-id="'+x.id+'" title="标记获奖">奖</button>'+
+   '</div>';
   }).join('');
- }
- var body=grp('已获奖',win)+grp('已投',done)+grp('想投',want);
- if(!marked) body='<p class="snote">还没标记任何比赛。点上方其它页签，展开比赛详情就能标记想投 / 已投 / 获奖。</p>';
+  body+='<details class="sect" open><summary>'+g[1]+'（'+arr.length+'） · 已处理 '+dc+'</summary>'+rows+'</details>';
+ });
+ if(!body) body='<p class="snote">这个筛选下暂时没有比赛。切到「全部」看看。</p>';
+ var tip='<div class="ledger-tip">勾上的（✓）就是投过的，下次打开一眼就能看出别重复投。'+
+   '本机先记住；要同步到其它电脑，点下面「复制回报文本」发给 WorkBuddy 写进云端台账，所有设备刷新即可见。</div>';
  return '<div class="sbox"><div class="sk">投稿台账 · 更新 '+(LG.updated||'本机')+'</div>'+
-  '<h2>我投过哪些 · 别重复投</h2>'+sum+tip+
-  '<button class="go" id="cpLg">复制回报文本 · 让 WorkBuddy 同步</button></div>'+
-  body;
+  '<h2>投过的，打个勾 ✓</h2>'+sum+filt+'</div>'+
+  body+
+  '<div class="sbox" style="margin-top:12px">'+tip+
+  '<button class="go" id="cpLg">复制回报文本 · 让 WorkBuddy 同步</button></div>';
 }
 function ledgerReport(){
  var ids=Object.keys(LG.items).filter(function(k){return LG.items[k]});
@@ -791,7 +835,7 @@ function cardHTML(it,i){
 var LANE={'cn-gz-metro':'art','cn-gz-zhc':'art','gd-msj':'art','gd-lncs':'art','sz-sx-2026':'art','wq-taoyi-2027':'art','sz-yinxiang-2027':'art','sz-pcjq-24':'art','cn-szwater':'art','sz-zgsc':'art','sz-jyxh-2026':'lw','gd-jyxh-essay':'lw','ba-ai-art':'bs','ba-meiyu-school':'bs','ba-bjt-case':'bs','ba-res-2026':'bs','kt-gd':'kt','kt-sz':'kt','kt-ba':'kt','cn-paint-31':'stu','cn-xws':'stu','cn-haiyang':'stu','cn-aiart':'stu','gd-hmqc':'stu','gd-yjhk':'stu','sz-mrpc-art':'art','sz-xsds-art':'art','ba-jzg-art':'art','gd-szhmy-art':'art','gd-wqamz-art':'art','sz-photo':'art','sz-photo-intl':'art','gd-apv':'art','cn-jpk':'bs','cn-zhigan':'art','cn-caanet':'art','gd-hmrj':'art','kt-gj':'kt','cn-zxxms':'lw','sz-pcjz':'bs','cn-yyqy':'art','cn-xfmy':'art','cn-hkms':'art','gd-hmxc':'art','cn-photo-theme':'art','gd-zgsy':'art','gd-lhz':'art','cn-jxh-ms':'lw','gd-myjb':'bs','cn-szsy':'bs','sz-myjb':'bs','cn-dafen':'art','sz-zxw':'art','gd-nyj':'art','cn-jianjun100':'art','cn-shanshui-fj':'art'};
 function ico(id){return ICON[LANE[id]||'bs']}
 
-var cur='me',artF='dir',stuF='all';
+var cur='me',artF='dir',stuF='all',lgF='all';
 
 /* ===== 投稿台账：GitHub raw 只读 + localStorage 即时标记 ===== */
 var RAW_LEDGER='https://raw.githubusercontent.com/Leslyxu/stardew-award-farm/main/ledger.json';
@@ -1015,6 +1059,14 @@ document.addEventListener('click',function(e){
   if(v){LG.items[id]=v;LGdirty[id]=1}else{delete LG.items[id];LGdirty[id]=1}
   saveLocal(); render(cur); toast(v?('已标记'+({want:'想投',done:'已投',win:'获奖'}[v])+'（本机）'):'已清除'); return;
  }
+ var lf=e.target.closest('[data-lgf]');
+ if(lf){lgF=lf.getAttribute('data-lgf');render('lg');return}
+ var row=e.target.closest('[data-ck]');
+ if(row){
+  var rid=row.getAttribute('data-ck'),had=!!stOf(rid);
+  if(had){delete LG.items[rid];LGdirty[rid]=1}else{LG.items[rid]='done';LGdirty[rid]=1}
+  saveLocal();render('lg');toast(had?'已取消打勾':'✓ 已打勾 · 投过了');return;
+ }
  var sv=e.target.closest('.sf-stu');
  if(sv){stuF=sv.getAttribute('data-v');render('stu');return}
  var f=e.target.closest('.fs');
@@ -1043,7 +1095,7 @@ document.addEventListener('click',function(e){
    if(t){var d=t.closest('details'); if(d)d.open=true; t.scrollIntoView({behavior:'smooth',block:'start'});}}
  if(e.target.id==='cpPk')cpText(window.__pkBody||'','已复制，粘到 Word 里改校名');
 });
-var BUILD='2026-12-01 06:29',VER='129';
+var BUILD='2026-12-01 06:37',VER='130';
 $('#dt').textContent=BUILD.slice(5)+' 更新 · v'+VER;
 /* 真刷新：比对远端 version.json，确认有新版才重载（带随机参数绕过缓存） */
 (function(){
