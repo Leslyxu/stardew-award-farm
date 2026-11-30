@@ -145,6 +145,23 @@ ol.traps li b{display:block;font-weight:900;margin-bottom:2px}
 .today .tn{position:absolute;right:8px;bottom:-6px;font-size:52px;font-weight:900;color:rgba(122,90,0,.10);line-height:1}
 .today .cp{position:absolute;right:10px;top:9px}
 
+
+/* ===== 专家金句实时面板 ===== */
+.qfeed{border:2.5px solid var(--line);border-radius:14px;background:linear-gradient(135deg,#eaf5ff,#d6ebfb);
+ box-shadow:3px 3px 0 rgba(74,47,24,.12);padding:13px 14px 14px;margin:0 0 18px;position:relative}
+.qfeed .qh{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;color:#1b4e6b;letter-spacing:.03em}
+.qfeed .qmeta{margin-left:auto;font-size:10.5px;color:#4a6f88;font-variant-numeric:tabular-nums}
+.qfeed .qwho{font-size:13px;font-weight:800;color:#123a52;margin:10px 0 2px}
+.qfeed .qtitle{font-size:10.8px;color:#5a7c92;margin-bottom:7px}
+.qfeed .qq{font-size:14px;line-height:1.6;font-weight:700;color:#1a3140;background:rgba(255,255,255,.72);border-left:3px solid #4a90bf;padding:8px 10px;border-radius:0 8px 8px 0}
+.qfeed .qd{font-size:11.7px;line-height:1.6;color:#3d5c70;margin:8px 0 4px}
+.qfeed .qsrc{font-size:10.5px;color:#7d97a8;line-height:1.5;margin-top:6px}
+.qfeed .qbar{display:flex;gap:7px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.qfeed .qbar button{font:inherit;font-size:11.5px;font-weight:800;padding:5px 11px;border-radius:7px;border:1.5px solid #5a91b5;background:#fff;color:#1b4e6b;cursor:pointer}
+.qfeed .qbar .qcp{background:#dcefff}
+.qfeed .qbar span{font-size:10.8px;color:#6a8ba1}
+.qtag{display:inline-block;font-size:10px;font-weight:800;padding:1px 6px;border-radius:5px;background:#4a90bf;color:#fff;margin-right:5px}
+
 </style>
 </head>
 <body>
@@ -156,9 +173,10 @@ ol.traps li b{display:block;font-weight:900;margin-bottom:2px}
   <a href="#dim">① 六维度</a>
   <a href="#align">② 教学评一致</a>
   <a href="#talk">③ 评课话术</a>
-  <a href="#master">④ 大咖怎么评</a>
-  <a href="#demo">⑤ 整节示范</a>
-  <a href="#intl">⑥ 国外互评法</a>
+  <a href="#quote">④ 实时金句</a>
+  <a href="#master">⑤ 大咖怎么评</a>
+  <a href="#demo">⑥ 整节示范</a>
+  <a href="#intl">⑦ 国外互评法</a>
  </div>
 <div class="rfbar"><span class="bv"><span class="livedot pulse" id="ldot"></span><span class="liveclock" id="lclock">--:--:--</span> · <span id="dt">构建中…</span></span><span class="livemsg" id="lmsg">连接云端…</span><button id="rf" type="button" aria-label="重新拉取最新版本">↻ 刷新</button></div>
 </header>
@@ -176,6 +194,21 @@ ol.traps li b{display:block;font-weight:900;margin-bottom:2px}
  <div class="tx" id="tx"></div>
  <span class="tn" id="tnum"></span>
 </div>
+
+
+<section class="qfeed" id="quote">
+ <div class="qh">◉ 专家金句 · 实时更新 <span class="qmeta" id="qmeta">连接云端…</span></div>
+ <div class="qwho" id="qwho">加载中…</div>
+ <div class="qtitle" id="qtitle"></div>
+ <div class="qq" id="qq"></div>
+ <div class="qd" id="qd"></div>
+ <div class="qsrc" id="qsrc"></div>
+ <div class="qbar">
+  <button class="qcp" id="qcp">复制这条金句</button>
+  <button id="qnext">换一条 ▸</button>
+  <span id="qcount"></span>
+ </div>
+</section>
 
 <h2 id="dim">① 六维度观察表<span>2026 听评课核心 · 点开看每维度观察点，右上角复制整段</span></h2>
 
@@ -303,44 +336,94 @@ ol.traps li b{display:block;font-weight:900;margin-bottom:2px}
  </ol>
 </div>
 
-<h2 id="master">④ 大咖怎么评课<span>只用有出处的真观点 · 那些把道理讲活的比喻</span></h2>
+<h2 id="master">⑤ 大咖怎么评<span>2025—2026 最新版 · 权威出处 · 带数据</span></h2>
 
 <div class="quote">
  <button class="cp">复制</button>
- <h4>好课的标志，就是落实教学目标</h4>
- <span class="who">李力加 · 浙江师范大学教授、课标研制组核心成员</span>
- <p>判断一节课顺不顺，先看教学目标落实得怎么样。"课能够嵌进学生内心深处的感悟，能有一二，就当之无愧为一节好课。"他反对三维目标流于形式、过于宏大——落在"无法成为课堂行动的方向"上，直接影响成效。</p>
- <p><b>火车头比喻：</b>"美术课是一列火车，火车头就是大观念。火车头是朝向核心素养目标开进的动力源，而不是学科知识技能的源头。如果把火车头理解成知识技能的车头，就还在旧轨道上。"</p>
- <p class="src">出处：《美术课为什么要这样上？——指向核心素养本位的美术单元教学设计与实践》读书分享（中山华侨中学）；浙江日报《美术报》课堂研讨</p>
+ <h4>AI时代：技法教学价值弱化，回到"AI替代不了的东西"</h4>
+ <span class="who">钱初熹 · 华东师大教授、教育部义教艺术(美术)课标实验研究负责人 · 2026年第3期</span>
+ <p><b>原话：</b>"AI时代，传统技法教学的价值大幅弱化，美术教育必须回归育人本质——把创造力、想象力与批判性思维放在教学首位，培育审美素养、文化自信、共情能力等AI无法替代的人类素养。"</p>
+ <p><b>硬数据：</b>2025年5—6月对北京通州、郑州高新、成都锦江等实验区 <b>831份问卷</b>显示：学生创作积极性高、原创性强，但作品展示与交流能力不足，评价缺乏深度与全面性；初中生"用美术语言分析作品""读懂作品寓意"得分偏低。</p>
+ <p><b>评课怎么用：</b>别再夸"画得细、技法熟"——按这个标准，技法已不是稀缺品。改问：学生有没有提出新想法、有没有为自己的判断辩护、有没有在展示交流中说清自己为什么这么做。这三样才是AI替不了的。</p>
+ <p class="src">出处：钱初熹《AI时代培养学生创造力与批判性思维的学校美术教育研究》2026年第3期《Journal of Aesthetic Education》；2026-06 南通大学研讨会主旨报告</p>
 </div>
 
 <div class="quote">
  <button class="cp">复制</button>
- <h4>跨学科不是加法，是换脑子；大单元要有"一以贯之的味道"</h4>
- <span class="who">尹少淳 · 首都师范大学教授、美术课程标准研制课题组组长</span>
- <p><b>石榴籽比喻：</b>跨学科不是不同学科混成一锅粥、没有边界，而要"像石榴籽一样紧紧抱在一起，但每颗都保持清晰的颗粒感"。</p>
- <p><b>坛子比喻：</b>"单课像小坛子，装一碟剁辣椒；大单元像大坛子，能装泡菜豇豆蒜子。但如果只是把东西胡乱塞进去，没有统一的盐水、没有贯穿的大单元，那就是一坛烂菜。"判断大单元是否合格只看一条：有没有把一个观念像一根线，每节课串起来。这根线就是大观念／大任务／驱动性问题。</p>
- <p><b>美术不是背景音乐：</b>"美术属糯米的，跟谁都能黏——但正因如此，最容易被人当背景音乐。任何工程设计都要做模型、画效果图，你离开美术试试？"跨学科课里美术老师要主动加料（线条、色彩、构图、审美判断），不做嫁衣。</p>
- <p class="src">出处："湘澳四室联盟"研修演讲整理（微信公众号，2026）；尹少淳《跨学科大实话》</p>
+ <h4>用什么问题把学生"问住"：元认知问题，不是事实性问题</h4>
+ <span class="who">钱初熹 · 华东师大教授 · 2026 专题讲座</span>
+ <p><b>原话：</b>"提出一个与美术相关的、能够引发学生争论、推理和判断的元认知问题，而不仅仅是事实性问题。"AI只是辅助创作的工具，核心永远是保护学生独特的创造力，建立独立、理性的批判性审美思维。</p>
+ <p><b>对比：</b>事实性问题="这幅画用了什么颜色？"（答完就停）；元认知问题="同样是表现悲伤，你觉得哪种颜色更合适？为什么？"（要推理、要争论、要给理由）。评课时数一数：老师问的是哪一类。</p>
+ <p><b>评课怎么写：</b>"教师在第__分钟抛出'____'这一元认知问题，学生出现__种不同回答并互相质疑，说明判断在发生"——把金句落成证据。</p>
+ <p class="src">出处：浙江外国语学院艺术学院讲座《AI时代培养学生创造力与批判性思维的学校美术教育研究》；案例：《太空歌剧院》AI获奖作品、AIGC复活织锦非遗</p>
 </div>
 
 <div class="quote">
  <button class="cp">复制</button>
- <h4>少一点形式主义，多一点视觉因素和美术本体</h4>
- <span class="who">侯令、胡知凡等 · 全国美术现场课评委发言（李力加整理）</span>
- <p><b>侯令：</b>评优课"形式主义的东西少了，教师对美术本体的东西加强了——切入主题时间缩短、围绕主题自发补充的图片多了、对视觉因素的强调更加突出、更讲究方法与步骤、更注重过程"。希望备课紧扣教材主题的视觉因素，"对人物表情、发型、服装一步步深入引导，对作品视觉因素作比较深刻的分析"。</p>
- <p><b>胡知凡：</b>印象最深的是"精心设计、多媒体恰当运用、启发与引导"——评课落在学生是否被真正帮助，而非教师展示了什么。</p>
- <p class="src">出处：全国美术现场课评委发言，李力加整理（szteacher.net；罗湖区师生学习空间转载）</p>
+ <h4>2026最新：用"山峦式课程"评大单元，别评成"平原"</h4>
+ <span class="who">尹少淳 · 首都师大教授、教育部美术课标研制组组长 · 2026-05-08</span>
+ <p><b>原话：</b>"用'山峦式课程'替代'平原式课程'：山顶是大观念，山腰是基本问题，山脚是小问题。归纳是从事实提炼观念，演绎是用观念检验事实——两种思维协同，才不会知识碎片化或观念空洞化。"</p>
+ <p><b>衡量一节课：</b>有没有从"平原"（一堆平等排列的知识点）变成"山峦"（大观念统领、基本问题居中、小问题落脚）。看教案三件事：大观念是什么、基本问题有没有探究欲、小问题是否串在上面。</p>
+ <p><b>基本问题四重属性：</b>①生活中重复出现的重要问题 ②学科核心思想的载体 ③学习核心内容的关键 ④能吸引不同学习者探究欲。"大概念"早期由韦钰译出，学界现更倾向"大观念"(big idea)。</p>
+ <p class="src">出处：华中师大美育大讲堂 尹少淳《基于理解的美术教学——兼谈大概念和大观念》2026-05-08；海南师大"扬帆行动"《美术跨学科与单元课程教学》2026-05</p>
 </div>
 
 <div class="quote">
  <button class="cp">复制</button>
- <h4>"神秘感"这类词，是怎么评出来的</h4>
- <span class="who">大咖评课里的"专业判断词"怎么用</span>
- <p>听公开课常听到"这节课有神秘感""有静穆感"——这类词不是玄学，是对<b>学生心理被牵动的状态</b>的描述，评课时要把它还原成可观察的事实，不能只丢一个形容词。</p>
- <p>以"神秘"为例：它的反面是把结论一次讲完。可观察的动作是——教师有没有留悬念、先不揭晓，让学生"猜一猜、找一找、猜错了再验证"；学生有没有表现出追问、惊叹、"为什么会这样"。李力加讲"这样上是陌生，是逆水行舟"——陌生的、打破惯性的设计，才会生出这种吸引。胡知凡说的"启发与引导"、尹少淳的驱动性问题，本质都是同一件事：<b>先让学生产生问题，再让问题带着探究走。</b></p>
- <p><b>评课写法：</b>不要写"这节课很有神秘感"，要写"教师用____制造悬念，学生出现____的反应，说明注意力被真正牵住了"——把感受词翻译成证据。</p>
- <p class="src">出处：综合李力加《美术课为什么要这样上》、尹少淳研修演讲、全国评优课评委发言中的相关表述；"神秘感/静穆感"为美术鉴赏常用审美心理描述词</p>
+ <h4>2025修订版课标："变与不变"怎么评进课堂</h4>
+ <span class="who">尹少淳 / 课标修订组 · 《普通高中美术课程标准(2017年版2025年修订)》解读 · 2026-04</span>
+ <p><b>变：</b>新增人工智能、数字化要求，探索数字技术进美术课的路径；强化十二年一体化的连贯性与进阶性。</p>
+ <p><b>不变：</b>图像识读、美术表现、审美判断、创意实践、文化理解五大核心素养；以美育人、立德树人的根本。</p>
+ <p><b>评课口径：</b>看数字技术是不是"用了就高级"——关键是它有没有服务于五大素养。AI生成图如果只是替代学生动脑，恰恰违背不变的那部分；如果用来做对比、判断、迭代，才是真融合。</p>
+ <p class="src">出处：尹少淳《变与不变：普通高中美术课程标准修订概况》2026-04 浙江新课标研训；课标修订组《普通高中美术课程标准(2017年版2025年修订)》解读</p>
+</div>
+
+<div class="quote">
+ <button class="cp">复制</button>
+ <h4>深圳经验：四全美育 + 项目式学习六步法</h4>
+ <span class="who">黄宏武 · 深圳市教科院德体艺教学研究中心主任、特级/正高级教师 · 2026-04</span>
+ <p><b>原话：</b>"美育具备基础性、超越性、实践性、浸润性四重价值；真正的美术教育不是专业教育或职业教育，基本目标是育人。美育应面向全体，注重审美感知与创造力培养，而非仅限于技能训练。"</p>
+ <p><b>四全美育：</b>全员参与、全科融合、全域覆盖、全社会协同。<b>四维范式：</b>大观念·真情感·新方式·全历程（其主持成果获2022国家级基础教育教学成果奖一等奖）。</p>
+ <p><b>项目式六步法（评一节项目课照这个数）：</b>①提炼课标核心大概念 ②创设真实驱动问题 ③构建阶梯任务链 ④整合校内外多元资源 ⑤实施过程性与发展性多元评价 ⑥复盘会与案例集沉淀。</p>
+ <p class="src">出处：海南师大《大美育背景下的深圳中小学美术教与研》2026-04-29；南方+《以美育美，以雅育雅》2025-11-18；读特新闻罗湖美育专家论坛 2026</p>
+</div>
+
+<div class="quote">
+ <button class="cp">复制</button>
+ <h4>影视/剧场结合：评"作品—观众—场景"的多元对话</h4>
+ <span class="who">尹少淳 · 教育部《艺术》课标组组长 · 2026 罗湖美育项目式实践展示专家论坛</span>
+ <p><b>原话：</b>"剧场性展示打破了传统艺术边界，通过互动场景推动'作品—观众—场景'的多元对话，是未来美育实践的重要方向。"</p>
+ <p><b>真实课例：</b>罗湖实验学校《华裳盛宴》舞台剧复刻《韩熙载夜宴图》，不只呈现画作，更深入挖掘画中服装制式与中华礼仪；北斗小学《雨的颜色》用AI解析自然现象，展现科技与艺术融合。</p>
+ <p><b>评课要点：</b>看学生有没有从"画的人"变成"用艺术表达思想的人"——剧场/影视结合不是加个表演壳子，是要让作品走进场景、和观众发生关系。看互动场景里学生的解释与反思，比看舞台效果重要。</p>
+ <p class="src">出处：读特新闻《罗湖这群"10后"集体开挂！大咖连连称赞》2026 专家论坛（尹少淳、李力加、黄宏武等）</p>
+</div>
+
+<div class="quote">
+ <button class="cp">复制</button>
+ <h4>AI结合：生成式课堂"教师—学生—AI"三方协同</h4>
+ <span class="who">徐韧刚 · AI赋能艺术教育 · 2026-09 国培计划(海南)美术培训</span>
+ <p><b>原话：</b>"生成式课堂由教师、学生、AI三方协同：教师是引导者，学生是探索者，AI承担陪练、镜子、辩手的角色。教案从固定的'剧本式'转为'任务+路径+小任务'，学习成果多轮迭代优化。"</p>
+ <p><b>评AI课三看：</b>① AI是陪练还是代笔——成品必须学生自己完成（呼应2025国内指南红线）；② 有没有师生、生生、人机多维度互动；③ 作品是否经过多轮迭代，而非一键出图。</p>
+ <p><b>反面：</b>老师投影AI大片、学生照着临摹——这是AI当主角，学生退场。按钱初熹的标准，这节课没保住"AI替代不了的创造力"。</p>
+ <p class="src">出处：琼台师范学院《国培计划(2026)》第三天 徐韧刚《AI赋能艺术教育：从工具应用到教学范式变革》2026-09-15</p>
+</div>
+
+<div class="quote">
+ <button class="cp">复制</button>
+ <h4>审美三性：好课要成为学生"终身心灵印记"</h4>
+ <span class="who">李力加 · 浙江师大教授、教育部《艺术》课标组核心成员 · 2026 罗湖论坛</span>
+ <p><b>原话：</b>"学生审美特质体现为直观性、创造性与生命独特性，需要通过项目式活动转化为终身的心灵印记。"</p>
+ <p><b>评课落点：</b>问一句"这节课学生带走了什么"——是一张交上去就没关系的作业，还是成了他看世界的一副新眼镜？判断一节项目课成不成立，看它有没有从"做作品"走到"改变看事物的方式"。</p>
+ <p class="src">出处：读特新闻 2026 罗湖美育项目式艺术实践展示专家论坛；李力加《美术课为什么要这样上？——指向核心素养本位的美术单元教学设计与实践》</p>
+</div>
+
+<div class="quote">
+ <button class="cp">复制</button>
+ <h4>审美品格：把"涵养美感"落到可观察的行为</h4>
+ <span class="who">高洪 · 教育部全国高校美育教指委主任委员、中央美院原党委书记 · 2026-06</span>
+ <p><b>原话：</b>"美育教学的核心在于培育学生感知美、发现美、理解美、创造美的能力，引导从自然、生活与艺术作品中汲取美感，涵养积极细腻的审美品格。"</p>
+ <p><b>评课转化：</b>把"审美品格"翻成可观察——学生能否说出自己为什么选这个颜色/构图，能否从生活里举出美的例子，而不是只会说"好看"。说得出理由，说明美感在被建构。</p>
+ <p class="src">出处：南通大学艺术学院《AI时代美术教育的价值重构与未来展望》2026-06-03 主旨报告</p>
 </div>
 
 <h2 id="demo">⑤ 一节课的完整评课示范<span>真实答辩话术改写 · 看高手怎么把"好课"讲成证据</span></h2>
@@ -425,7 +508,7 @@ document.addEventListener('click',function(e){
 </script>
 
 <script>
-var BUILD='2026-12-01 07:20',VER='134';
+var BUILD='2026-12-01 07:30',VER='135';
 document.getElementById('dt').textContent='v'+VER+' · '+BUILD.slice(5);
 
 /* 评课每日一招：按日期自动轮换，隔天真会变；同一天固定（不会乱跳） */
@@ -441,7 +524,13 @@ var TIPS=[
  ['评课先说学生，再说教师','开场第一句永远不是"老师讲得怎样"，而是"学生这节课经历了什么"。顺序错了，整段话就虚了。'],
  ['安静未必差，热闹未必好','别用举手率和笑声判断课。学生专注地做一件事、偶尔皱眉，可能正是深度思考的样子。'],
  ['给试错留位置','好课允许学生做错、改、再来一次。教师如果只夸"对"，不接住"错"，创造力就被按住了。'],
- ['学段不同，尺子不同','低段看感受与表达，高段才看分析与思辨。拿高中标准评小学，是最常见的误判。']
+ ['学段不同，尺子不同','低段看感受与表达，高段才看分析与思辨。拿高中标准评小学，是最常见的误判。'],
+ ['AI时代别再夸技法熟','钱初熹2026：传统技法教学价值大幅弱化。改问学生有没有提出新想法、为自己的判断辩护、说清为什么这么做——这些AI替不了。'],
+ ['问元认知问题，不问事实问题','钱初熹：把"这幅画用了什么颜色"换成"表现悲伤你觉得哪种颜色更合适、为什么"。前者答完就停，后者要推理和争论。'],
+ ['评大单元看"山峦"不看"平原"','尹少淳2026：山顶大观念、山腰基本问题、山脚小问题。一节课有没有山形，看大观念是否统领、基本问题是否有探究欲。'],
+ ['数一数项目课的六个步骤','黄宏武六步法：提炼大概念→真实驱动问题→阶梯任务链→整合资源→多元评价→复盘沉淀。少一步就断链。'],
+ ['AI课看是陪练还是代笔','徐韧刚2026：AI当陪练/镜子/辩手，成品必须学生自己完成。一键出图、照着临摹，学生就退场了。'],
+ ['影视结合看"作品—观众—场景"','尹少淳2026：剧场性展示打破艺术边界。评这类课看学生有没有从"画的人"变成"用艺术表达思想的人"。']
 ];
 (function(){
  var d=new Date(), key=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
@@ -459,6 +548,52 @@ var TIPS=[
   if(cp){cp.textContent='✓已复制';setTimeout(function(){cp.textContent='复制'},1500)}}
  if(cp) cp.addEventListener('click',doCopy);
 })();
+
+/* ===== 专家金句实时面板：从 pingke-feed.json 拉取，真对比真更新 ===== */
+var QFEED_URL='pingke-feed.json';
+var QFEED_CLOUD='https://raw.githubusercontent.com/Leslyxu/stardew-award-farm/main/pingke-feed.json';
+var QDATA=null, QIDX=0, QSEQ=null;
+function fetchQ(){
+ return fetch(QFEED_URL+'?r='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()})
+  .catch(function(){return fetch(QFEED_CLOUD+'?r='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()})});
+}
+function qEsc(x){return String(x==null?'':x).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function renderQ(isUser){
+ if(!QDATA||!QDATA.quotes||!QDATA.quotes.length) return;
+ var qs=QDATA.quotes, q=qs[QIDX%qs.length];
+ function set(id,v){var e=document.getElementById(id);if(e)e.innerHTML=v}
+ set('qwho',qEsc(q.who));
+ set('qtitle',qEsc(q.title||'')+' · '+qEsc(q.date||''));
+ set('qq','<span class="qtag">'+qEsc(q.tag||'观点')+'</span>'+qEsc(q.q));
+ set('qd',q.data?'<b>数据/要点：</b>'+qEsc(q.data):'');
+ set('qsrc','出处：'+qEsc(q.src||''));
+ set('qmeta','云端 #'+(QDATA._seq||'?')+' · '+(QDATA._updated||'')+' · 共 '+qs.length+' 条');
+ var c=document.getElementById('qcount'); if(c)c.textContent='第 '+(QIDX%qs.length+1)+' / '+qs.length+' 条';
+ var cp=document.getElementById('qcp');
+ if(cp) cp.onclick=function(){
+  var txt='【'+q.who+' · '+qEsc(q.tag||'评课观点')+'】\n'+q.q+(q.data?'\n\n数据/要点：'+q.data:'')+'\n\n出处：'+(q.src||'');
+  if(navigator.clipboard)navigator.clipboard.writeText(txt).catch(function(){});
+  else{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta)}
+  toast('金句已复制，可直接粘进听课本');
+ };
+ var nx=document.getElementById('qnext');
+ if(nx) nx.onclick=function(){QIDX=(QIDX+1)%qs.length;renderQ(false)};
+ var lm=document.getElementById('lmsg');
+ if(isUser && lm){ var chg=(QSEQ!==null&&String(QDATA._seq)!==QSEQ); lm.textContent=(chg?'金句已更新 #'+QDATA._seq:'金句已同步 #'+QDATA._seq); }
+}
+function pullQ(isUser){
+ return fetchQ().then(function(j){
+  if(!j||!j.quotes) return;
+  var chg=(QSEQ!==null&&String(j._seq)!==QSEQ);
+  QDATA=j; QSEQ=String(j._seq);
+  // 按日期取模定起始条，同一天固定；用户点"换一条"再手动切
+  var d=new Date(),key=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),k=0;
+  for(var i=0;i<key.length;i++)k+=key.charCodeAt(i);
+  QIDX=k%j.quotes.length;
+  renderQ(isUser);
+ }).catch(function(){});
+}
+pullQ(false); setInterval(function(){pullQ(false)},30000);
 
 /* 实时时钟 */
 function clk(){var d=new Date(),z=function(n){return n<10?'0'+n:''+n},e=document.getElementById('lclock');
@@ -484,7 +619,7 @@ var LASTSEQ=null,RN=0;
    else { msg.textContent='云端 #'+j._seq+' · 每30秒自动同步'; }
   }).catch(function(){var m=document.getElementById('lmsg');if(m&&isUser)m.textContent='拉取失败，稍后再试'});
  }
- b.onclick=function(){b.disabled=true;var o=b.textContent;b.textContent='拉取中…';pull(true).then(function(){b.textContent='✓已同步';setTimeout(function(){b.disabled=false;b.textContent=o},1300)})};
+ b.onclick=function(){b.disabled=true;var o=b.textContent;b.textContent='拉取中…';Promise.all([pull(true),pullQ(true)]).then(function(){b.textContent='✓已同步';setTimeout(function(){b.disabled=false;b.textContent=o},1300)})};
  pull(false);setInterval(function(){pull(false)},30000);
 })();
 </script>
