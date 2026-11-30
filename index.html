@@ -360,6 +360,33 @@ ul.no li::before{content:"—";position:absolute;left:2px;color:#a08c6c;font-wei
 .ck-mini.win{background:#ffd964;border-color:#a9761b;color:#5a3a00}
 .lg-tip{font-size:12px;color:var(--ink2);line-height:1.6;margin:9px 0 2px}
 
+
+/* ===== 实时动态条：真刷新 / 真变化 ===== */
+.livebar{margin:10px 0 0;border:2px solid var(--line);border-radius:13px;background:var(--card);
+ box-shadow:3px 3px 0 rgba(74,47,24,.10);overflow:hidden}
+.livebar .lbtop{display:flex;align-items:center;gap:8px;padding:8px 11px;flex-wrap:wrap}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--green);border:1.5px solid rgba(74,47,24,.35);flex:0 0 auto}
+.live-dot.pulse{animation:lpulse 1.1s ease-in-out infinite}
+@keyframes lpulse{0%,100%{box-shadow:0 0 0 0 rgba(120,180,60,.0)}50%{box-shadow:0 0 0 5px rgba(120,180,60,.28)}}
+.live-clock{font-variant-numeric:tabular-nums;font-weight:800;font-size:13.5px;color:var(--ink);letter-spacing:.02em}
+.live-meta{font-size:11px;color:var(--ink3);margin-left:auto;font-variant-numeric:tabular-nums}
+.live-msg{font-size:11.5px;color:var(--ink2);padding:0 11px 8px;line-height:1.5;min-height:1em}
+.live-msg b{color:#1f7a1f}
+.feedwrap{border-top:1.5px dashed rgba(74,47,24,.22)}
+.feedhd{display:flex;align-items:center;justify-content:space-between;padding:7px 11px;cursor:pointer;user-select:none}
+.feedhd b{font-size:12.5px}
+.feedhd .fmore{font-size:11px;color:var(--ink3)}
+.feedlist{list-style:none;margin:0;padding:0 11px 9px;max-height:260px;overflow:auto}
+.feedlist[hidden]{display:none}
+.feedlist li{position:relative;padding:6px 0 6px 11px;border-top:1px dotted rgba(74,47,24,.18);font-size:11.8px;line-height:1.5;color:var(--ink2)}
+.feedlist li:first-child{border-top:0}
+.feedlist li:before{content:"";position:absolute;left:0;top:12px;width:5px;height:5px;border-radius:50%;background:var(--yellow);border:1px solid rgba(74,47,24,.4)}
+.feedlist li .ft{font-variant-numeric:tabular-nums;color:var(--ink3);font-size:10.5px;margin-right:5px}
+.ftag{display:inline-block;font-size:10px;font-weight:800;padding:0 5px;border-radius:6px;margin-right:5px;background:var(--blue);color:#1b4e6b}
+.ftag.t2{background:var(--green);color:#2d5b14}.ftag.t3{background:var(--pink,#f7d6de);color:#7a2b40}
+.ftag.t4{background:var(--yellow);color:#6b4b00}
+.cd{font-variant-numeric:tabular-nums;font-weight:800;color:#b23a1f}
+
 </style>
 </head>
 <body>
@@ -367,6 +394,16 @@ ul.no li::before{content:"—";position:absolute;left:2px;color:#a08c6c;font-wei
 <div class="banner"><img src="banner.jpg" width="720" height="208" alt="奖杯农场" decoding="sync" fetchpriority="high"></div>
 <div class="bar"><span class="who">宝安区 · 美术老师</span>
 <span class="rgt"><span class="date" id="dt"></span><button id="rf" type="button" aria-label="重新拉取最新版本">↻ 刷新</button></span></div>
+
+
+<div class="livebar" id="livebar">
+ <div class="lbtop"><span class="live-dot pulse" id="livedot"></span>
+  <span class="live-clock" id="liveclock">--:--:--</span>
+  <span class="live-meta" id="livemeta">连接中…</span></div>
+ <div class="live-msg" id="livemsg">正在读取云端动态…</div>
+ <div class="feedwrap"><div class="feedhd" id="feedhd"><b>动态速递 · 云端更新流</b><span class="fmore" id="fmore">展开 ▾</span></div>
+  <ul class="feedlist" id="feedlist" hidden></ul></div>
+</div>
 
 <nav class="picks" id="picks">
  <button class="pk on" data-g="me">我要投<b>--</b></button>
@@ -495,6 +532,16 @@ function days(d){if(!d)return null;var p=String(d).split('-');if(p.length<3)retu
  var t=new Date();t.setHours(0,0,0,0);var e=new Date(+p[0],+p[1]-1,+p[2]);
  return Math.round((e-t)/86400000)}
 function mmdd(d){var p=String(d).split('-');return p[1]+'-'+p[2]}
+
+function cdText(due){
+ var n=days(due); if(n==null) return '';
+ if(n<0) return '已结束';
+ var p=String(due).split('-'), e=new Date(+p[0],+p[1]-1,+p[2],23,59,59);
+ var diff=Math.max(0,e-new Date());
+ var dd=Math.floor(diff/86400000), hh=Math.floor(diff%86400000/3600000), mm=Math.floor(diff%3600000/60000);
+ if(dd>0) return '还有 <span class="cd">'+dd+' 天 '+hh+' 时</span>';
+ return '还有 <span class="cd">'+hh+' 时 '+mm+' 分</span>';
+}
 var H2=['aimatch.org.cn','gdjyxh.org.cn','www.gdjyxh.org.cn','szjky.edu.cn','www.szjky.edu.cn'];
 function linkify(t){
  var s=esc(t),st=[];
@@ -828,7 +875,7 @@ function cardHTML(it,i){
  var n=days(it.due), d;
  if(n==null) d='<span class="d rz">'+esc(it.next||'待定')+'</span>';
  else if(n===0) d='<span class="d rz">今天截止</span>';
- else d='<span class="d">'+n+'<small>天</small></span>';
+ else d='<span class="d cd-live" data-due="'+it.due+'">'+n+'<small>天</small></span>';
  return '<button class="card js-tog '+(i%2?'b':'g')+'" data-id="'+it.id+'">'+
   '<span class="e">'+ico(it.id)+'</span>'+d+
   '<span class="t">'+(cur!=='stu'?'<span class="lvb lv-'+it.lv+'">'+it.lv+'</span>':'')+blTag(it)+esc(SN[it.id]||it.nm)+stBadge(it.id)+watchBadge(it)+'</span>'+
@@ -1103,19 +1150,87 @@ document.addEventListener('click',function(e){
    if(t){var d=t.closest('details'); if(d)d.open=true; t.scrollIntoView({behavior:'smooth',block:'start'});}}
  if(e.target.id==='cpPk')cpText(window.__pkBody||'','已复制，粘到 Word 里改校名');
 });
-var BUILD='2026-12-01 06:55',VER='132';
+var BUILD='2026-12-01 07:05',VER='133';
 $('#dt').textContent=BUILD.slice(5)+' 更新 · v'+VER;
-/* 真刷新：比对远端 version.json，确认有新版才重载（带随机参数绕过缓存） */
+
+/* ============ 真刷新系统：云端动态流 + 实时时钟 + 真对比 ============ */
+var FEED_SRC=['feed.json','https://raw.githubusercontent.com/Leslyxu/stardew-award-farm/main/feed.json'];
+function fetchFeedAny(){
+ return fetch(FEED_SRC[0]+'?r='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()})
+  .catch(function(){return fetch(FEED_SRC[1]+'?r='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()})});
+}
+var FEED={seq:-1,updated:'',stream:[]};
+var LASTSEQ=null, REFRESHN=0;
+function clockTick(){
+ var d=new Date(), z=function(n){return n<10?'0'+n:''+n};
+ var el=document.getElementById('liveclock');
+ if(el) el.textContent=z(d.getHours())+':'+z(d.getMinutes())+':'+z(d.getSeconds());
+ // 实时重算卡片倒计时（每 30 秒更新一次分钟级即可）
+ if(!clockTick._t || Date.now()-clockTick._t>30000){
+  clockTick._t=Date.now();
+  var nodes=document.querySelectorAll('.cd-live[data-due]');
+  for(var i=0;i<nodes.length;i++){
+   (function(nd){
+    var due=nd.getAttribute('data-due'); if(!due) return;
+    var p=String(due).split('-'), e=new Date(+p[0],+p[1]-1,+p[2],23,59,59);
+    var diff=e-new Date();
+    if(diff<=0){ nd.innerHTML='已结束'; return; }
+    var dd=Math.floor(diff/86400000), hh=Math.floor(diff%86400000/3600000);
+    nd.innerHTML = dd>0 ? (dd+'<small>天</small>'+hh+'<small>时</small>') : (hh+'<small>时</small>'+Math.floor(diff%3600000/60000)+'<small>分</small>');
+   })(nodes[i]);
+  }
+ }
+}
+clockTick(); setInterval(clockTick,1000);
+
+function feedTagCls(tag){
+ return tag==='新比赛'?'':(tag==='书法'?' t2':(tag==='提醒'?' t3':(tag==='评课'?' t4':' t4')));
+}
+function renderFeed(){
+ var list=document.getElementById('feedlist'); if(!list) return;
+ var arr=(FEED.stream||[]).slice(0,12);
+ list.innerHTML=arr.map(function(x){
+  return '<li><span class="ft">'+esc(x.t||'')+'</span><span class="ftag '+feedTagCls(x.tag)+'">'+esc(x.tag||'动态')+'</span>'+esc(x.txt||'')+'</li>';
+ }).join('') || '<li>暂无动态，点刷新拉取。</li>';
+ var meta=document.getElementById('livemeta');
+ if(meta) meta.textContent='云端 #'+FEED.seq+' · '+(FEED.updated||'—');
+}
+function fetchFeed(isUser){
+ return fetchFeedAny().then(function(j){
+  if(!j) return;
+  var changed=(LASTSEQ!==null && String(j._seq)!==String(LASTSEQ));
+  FEED.seq=j._seq; FEED.updated=j._updated||''; FEED.stream=j.stream||[];
+  renderFeed();
+  var msg=document.getElementById('livemsg'), dot=document.getElementById('livedot');
+  if(isUser){
+   REFRESHN++;
+   if(changed){ msg.innerHTML='已拉到 <b>云端新内容</b>（#'+FEED.seq+'）· 第 '+REFRESHN+' 次刷新 · '+new Date().toLocaleTimeString('zh-CN'); if(dot){dot.classList.remove('pulse');void dot.offsetWidth;dot.classList.add('pulse')} }
+   else { msg.textContent='已是最新（#'+FEED.seq+'）· 第 '+REFRESHN+' 次刷新 · '+new Date().toLocaleTimeString('zh-CN'); }
+  } else {
+   if(changed && LASTSEQ!==null){ msg.innerHTML='云端刚更新到 <b>#'+FEED.seq+'</b> · 动态流已刷新'; if(dot){dot.classList.remove('pulse');void dot.offsetWidth;dot.classList.add('pulse')} }
+   else if(LASTSEQ===null){ msg.textContent='已连接云端动态流 · 每 30 秒自动同步'; }
+  }
+  LASTSEQ=String(j._seq);
+ }).catch(function(){
+  var msg=document.getElementById('livemsg');
+  if(msg && isUser) msg.textContent='拉取失败，稍后再试（可检查网络）';
+ });
+}
 (function(){
  var b=document.getElementById('rf'); if(!b) return;
- function t(x){b.textContent=x}
- fetch('version.json?r='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()})
-  .then(function(j){ if(String(j.v)!==VER){ b.classList.add('stale'); t('↻ 新版 v'+j.v); } })
-  .catch(function(){});
+ // 真正的刷新：拉云端动态 + 台账，不整页重载
  b.onclick=function(){
-  b.disabled=true; t('重新拉取…');
-  location.replace(location.pathname+'?r='+Date.now());
+  b.disabled=true; var old=b.textContent; b.textContent='拉取中…';
+  Promise.all([fetchFeed(true), loadLedger()]).then(function(){
+   try{render(cur)}catch(e){}
+   b.textContent='✓ 已同步'; setTimeout(function(){b.disabled=false;b.textContent=old;clockTick()},1400);
+  }).catch(function(){ b.disabled=false; b.textContent=old; });
  };
+ // 展开/收起动态流
+ var hd=document.getElementById('feedhd'), list=document.getElementById('feedlist'), more=document.getElementById('fmore');
+ if(hd) hd.onclick=function(){ var h=list.hidden; list.hidden=!h; more.textContent=h?'收起 ▴':'展开 ▾'; };
+ // 首拉 + 每 30 秒自动同步（真·会变）
+ fetchFeed(false); setInterval(function(){fetchFeed(false)},30000);
 })();
 
 loadLedger();

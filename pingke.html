@@ -128,6 +128,23 @@ ol.traps li b{display:block;font-weight:900;margin-bottom:2px}
  main,header,.wrap{max-width:min(1180px,calc(100% - 40px))!important;margin-left:auto!important;margin-right:auto!important;padding-left:20px;padding-right:20px}
  table{width:100%}
 }
+
+/* ===== 今日一招 + 真刷新 ===== */
+.rfbar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.livedot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#6ab648;border:1px solid rgba(74,47,24,.4);margin-right:5px;vertical-align:middle}
+.livedot.pulse{animation:ldp 1.1s ease-in-out infinite}
+@keyframes ldp{0%,100%{box-shadow:0 0 0 0 rgba(106,182,72,0)}50%{box-shadow:0 0 0 5px rgba(106,182,72,.3)}}
+.liveclock{font-variant-numeric:tabular-nums;font-weight:800;color:var(--ink)}
+.livemsg{font-size:11px;color:var(--ink3);margin-left:auto;font-variant-numeric:tabular-nums}
+.today{border:2.5px solid var(--line);border-radius:14px;background:linear-gradient(135deg,#fff6cf,#ffe89a);
+ box-shadow:3px 3px 0 rgba(74,47,24,.12);padding:12px 14px 13px;margin:0 0 16px;position:relative;overflow:hidden}
+.today .th{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:#7a5a00;letter-spacing:.03em}
+.today .th .day{margin-left:auto;font-variant-numeric:tabular-nums;color:#a07d13;font-weight:700}
+.today .tq{font-size:15.5px;font-weight:800;line-height:1.5;margin:8px 0 6px;color:#3a2a18}
+.today .tx{font-size:12.8px;line-height:1.6;color:#6b5638}
+.today .tn{position:absolute;right:8px;bottom:-6px;font-size:52px;font-weight:900;color:rgba(122,90,0,.10);line-height:1}
+.today .cp{position:absolute;right:10px;top:9px}
+
 </style>
 </head>
 <body>
@@ -143,13 +160,21 @@ ol.traps li b{display:block;font-weight:900;margin-bottom:2px}
   <a href="#demo">⑤ 整节示范</a>
   <a href="#intl">⑥ 国外互评法</a>
  </div>
-<div class="rfbar"><span class="bv" id="dt">构建中…</span><button id="rf" type="button" aria-label="重新拉取最新版本">↻ 刷新</button></div>
+<div class="rfbar"><span class="bv"><span class="livedot pulse" id="ldot"></span><span class="liveclock" id="lclock">--:--:--</span> · <span id="dt">构建中…</span></span><span class="livemsg" id="lmsg">连接云端…</span><button id="rf" type="button" aria-label="重新拉取最新版本">↻ 刷新</button></div>
 </header>
 
 <main>
 <div class="lead">
  <p><b>一句话标准：看学生有没有经历"判断—尝试—修正"的完整过程。</b></p>
  <p>不看老师讲得顺不顺、学生画得像不像。一张全班都一样的"干净作品"，往往说明学生没做过一个自己的判断；有改动痕迹、有"我原来想错了"的课，才是素养在发生。</p>
+</div>
+
+<div class="today" id="todayBox">
+ <span class="cp" role="button" tabindex="0">复制</span>
+ <div class="th">📌 今日评课一招 <span class="day" id="tday"></span></div>
+ <div class="tq" id="tq"></div>
+ <div class="tx" id="tx"></div>
+ <span class="tn" id="tnum"></span>
 </div>
 
 <h2 id="dim">① 六维度观察表<span>2026 听评课核心 · 点开看每维度观察点，右上角复制整段</span></h2>
@@ -400,15 +425,67 @@ document.addEventListener('click',function(e){
 </script>
 
 <script>
-var BUILD='2026-12-01 06:55',VER='132';
-document.getElementById('dt').textContent='v'+VER+' · '+BUILD.slice(5)+' 构建';
+var BUILD='2026-12-01 07:05',VER='133';
+document.getElementById('dt').textContent='v'+VER+' · '+BUILD.slice(5);
+
+/* 评课每日一招：按日期自动轮换，隔天真会变；同一天固定（不会乱跳） */
+var TIPS=[
+ ['先看学生做了什么，再看老师讲了什么','进教室头 5 分钟，别记老师说了几句，数一数学生自己动手/动嘴/动脑的次数。素养的证据在学生那边。'],
+ ['找一处"改"，比找十处"好"值钱','整节课最该被写进评课记录的，是学生哪里改了、为什么改。改的痕迹就是判断在发生的证据。'],
+ ['把"很好"换成一句证据','不要说"互动很好"，要说"第 12 分钟提问后有 4 种不同回答"——证据+判断，才叫评课。'],
+ ['导入超过 5 分钟就该亮黄牌','导入是为了把学生带进来，不是为了展示老师的准备。学生动手时间少于讲的时间，这节课的基本盘就偏了。'],
+ ['问题要能让学生"想一会"','如果问题一抛出去学生立刻齐答，那不是好问题。好问题会让学生停顿、迟疑、冒出不同的答案。'],
+ ['技法示范之后，先让学生试一笔再讲','别把示范当标准答案宣布。先让学生试、试出问题，再针对性示范，学生的错误才变成资源。'],
+ ['一节课只抓一个观察点','别面面俱到。今天只盯"学生有没有做判断"，把这一条看到底、写出证据，比写十条空话有用。'],
+ ['结尾问学生"你改变了什么想法"','不看作品像不像，问一句"这节课你哪个想法变了"——能答上来的，才是真学习。'],
+ ['评课先说学生，再说教师','开场第一句永远不是"老师讲得怎样"，而是"学生这节课经历了什么"。顺序错了，整段话就虚了。'],
+ ['安静未必差，热闹未必好','别用举手率和笑声判断课。学生专注地做一件事、偶尔皱眉，可能正是深度思考的样子。'],
+ ['给试错留位置','好课允许学生做错、改、再来一次。教师如果只夸"对"，不接住"错"，创造力就被按住了。'],
+ ['学段不同，尺子不同','低段看感受与表达，高段才看分析与思辨。拿高中标准评小学，是最常见的误判。']
+];
 (function(){
- var b=document.getElementById('rf'); if(!b) return;
- function t(x){b.textContent=x}
- fetch('version.json?r='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()})
-  .then(function(j){ if(String(j.v)!==VER){ b.classList.add('stale'); t('↻ 新版 v'+j.v); } })
-  .catch(function(){});
- b.onclick=function(){ b.disabled=true; t('重新拉取…'); location.replace(location.pathname+'?r='+Date.now()); };
+ var d=new Date(), key=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+ var idx=0;for(var i=0;i<key.length;i++) idx+=key.charCodeAt(i);
+ var t=TIPS[idx%TIPS.length];
+ var q=document.getElementById('tq'),x=document.getElementById('tx');
+ if(q)q.textContent=t[0]; if(x)x.textContent=t[1];
+ var td=document.getElementById('tday');
+ if(td)td.textContent=(d.getMonth()+1)+'月'+d.getDate()+'日 · 每日自动更新';
+ var tn=document.getElementById('tnum'); if(tn)tn.textContent=(idx%TIPS.length)+1;
+ // 复制今日一招
+ var box=document.getElementById('todayBox'),cp=box&&box.querySelector('.cp');
+ function doCopy(){var txt='【今日评课一招 · '+((d.getMonth()+1)+'/'+d.getDate())+'】\n'+t[0]+'\n'+t[1];
+  if(navigator.clipboard)navigator.clipboard.writeText(txt);else{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta)}
+  if(cp){cp.textContent='✓已复制';setTimeout(function(){cp.textContent='复制'},1500)}}
+ if(cp) cp.addEventListener('click',doCopy);
+})();
+
+/* 实时时钟 */
+function clk(){var d=new Date(),z=function(n){return n<10?'0'+n:''+n},e=document.getElementById('lclock');
+ if(e)e.textContent=z(d.getHours())+':'+z(d.getMinutes())+':'+z(d.getSeconds())}
+clk();setInterval(clk,1000);
+
+/* 真刷新：拉云端动态流，真对比，真更新 */
+var FEED_URL='feed.json';
+var FEED_CLOUD='https://raw.githubusercontent.com/Leslyxu/stardew-award-farm/main/feed.json';
+function fetchFeedAny(){
+ return fetch(FEED_URL+'?r='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()})
+  .catch(function(){return fetch(FEED_CLOUD+'?r='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()})});
+}
+var LASTSEQ=null,RN=0;
+(function(){
+ var b=document.getElementById('rf'); if(!b)return;
+ function pull(isUser){
+  return fetchFeedAny().then(function(j){return j}).then(function(j){
+   if(!j)return; var chg=(LASTSEQ!==null&&String(j._seq)!==LASTSEQ); LASTSEQ=String(j._seq);
+   var msg=document.getElementById('lmsg'),dot=document.getElementById('ldot');
+   if(isUser){ RN++; msg.textContent=(chg?'拉到新内容 #'+j._seq:'已最新 #'+j._seq)+' · 第'+RN+'次 · '+new Date().toLocaleTimeString('zh-CN');
+    if(chg&&dot){dot.classList.remove('pulse');void dot.offsetWidth;dot.classList.add('pulse')} }
+   else { msg.textContent='云端 #'+j._seq+' · 每30秒自动同步'; }
+  }).catch(function(){var m=document.getElementById('lmsg');if(m&&isUser)m.textContent='拉取失败，稍后再试'});
+ }
+ b.onclick=function(){b.disabled=true;var o=b.textContent;b.textContent='拉取中…';pull(true).then(function(){b.textContent='✓已同步';setTimeout(function(){b.disabled=false;b.textContent=o},1300)})};
+ pull(false);setInterval(function(){pull(false)},30000);
 })();
 </script>
 </body>
