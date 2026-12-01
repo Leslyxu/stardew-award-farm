@@ -60,6 +60,8 @@ h1{font-size:22px;font-weight:900;margin:9px 0 2px;letter-spacing:-.01em}
 .acts button{flex:0 0 80px}
 .acts a{flex:1}
 .acts a.bk{flex:0 0 78px;background:var(--paper);border-color:rgba(74,47,24,.32);font-size:12px;font-weight:700;color:var(--ink2)}
+.acts a.ck{flex:0 0 84px;background:#2b6cb0;border-color:#1d4e89;color:#fff}
+.acts a.ck:active{transform:translate(1px,1px)}
 .acts button:active,.acts a:active{transform:translate(1px,1px)}
 .empty{text-align:center;color:var(--ink3);font-size:13px;padding:36px 0}
 #toast{position:fixed;left:50%;top:16px;transform:translateX(-50%) translateY(-12px);
@@ -109,7 +111,7 @@ h1{font-size:22px;font-weight:900;margin:9px 0 2px;letter-spacing:-.01em}
 <header>
  <a class="back" href="index.html">‹ 返回这周投什么</a>
  <h1>论文与课题库</h1>
- <p class="sub">只留真实可核对的：<b>377</b> 条（真实论文带出处/DOI、核心期刊投稿名录、官方课题入口、权威政策文件、检索方向）。2025—2026 最新，每条带出处/层级。编造的选题、报不了的课题、年年不变的 FAQ 已删除。<br><a href="theory.html">先看最新在做什么：2025—2026 政策与文献 ›</a></p>
+ <p class="sub">只留真实可核对的：<b>377</b> 条（真实论文带出处/DOI、核心期刊投稿名录、官方课题入口、权威政策文件、检索方向）。2025—2026 最新，每条带出处/层级。编造的选题、报不了的课题、年年不变的 FAQ 已删除。<br><a href="mindmap.html" style="color:#2b6cb0;font-weight:800">🧠 一图看完 377 条（思维导图）›</a>　<a href="theory.html">先看最新在做什么：2025—2026 政策与文献 ›</a></p>
  <input id="q" placeholder="搜关键词：AI 美育 / 大单元 / 评价 / 社团" autocomplete="off">
  <div class="chips"><button class="ch on" data-k="all">全部 <b>377</b></button><button class="ch" data-k="论文">选题 <b>87</b></button><button class="ch" data-k="选题方向">检索方向 <b>130</b></button><button class="ch" data-k="期刊">投稿期刊 <b>64</b></button><button class="ch" data-k="课题">课题 <b>58</b></button><button class="ch" data-k="政策">政策 <b>38</b></button></div>
  <div class="desk">
@@ -145,6 +147,8 @@ var D=[{"i": "res-sr01", "k": "课题", "c": "kt", "t": "广东教育学会「�
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){
  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function bing(t){return 'https://cn.bing.com/search?q='+encodeURIComponent('"'+t+'" pdf')}
+function cnki(t){return 'https://kns.cnki.net/kns8s/defaultresult/index?kw='+encodeURIComponent((t||'').replace(/[《》「」"\·]/g,' ').trim())}
+function cnkiBtn(t){return '<a class="ck" href="'+cnki(t)+'" target="_blank" rel="noopener">知网直达 ›</a>'}
 function lk(s){return esc(s).replace(/(https?:\/\/[^\s，。）)]+)/g,
  '<a href="$1" target="_blank" rel="noopener">$1</a>')}
 var cur='all',q='';
@@ -167,7 +171,9 @@ function render(){
   if(x.g&&x.g.length) h+='<div class="tags">'+x.g.map(function(g){return '<i>'+esc(g)+'</i>'}).join('')+'</div>';
   if(x.s) h+='<div class="src">'+(x.k==='论文'?'':'来源：')+lk(x.s)+'</div>';
   if(x.note) h+='<p class="note">'+esc(x.note)+'</p>';
-  h+='<div class="acts"><button data-cp="'+esc(x.tc||x.t)+'">复制标题</button>'
+  var _cnkiQ=(x.k==='论文'||x.k==='选题方向')?(x.q||x.tc||x.t):x.t;
+  h+='<div class="acts">'+cnkiBtn(_cnkiQ)
+   +'<button data-cp="'+esc(x.tc||x.t)+'">复制标题</button>'
    +(x.u?'<a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+(x.q?'在知网搜「'+esc(x.q)+'」':esc(x.lt||'打开原文'))+'</a>':'')
    +'<a class="bk" href="'+bing(x.t)+'" target="_blank" rel="noopener">搜全文 ›</a>'+'</div>'
    +'</div></article>'
@@ -196,10 +202,19 @@ document.addEventListener('click',function(e){
 document.getElementById('q').addEventListener('input',function(e){
  q=e.target.value.trim().toLowerCase();render()});
 render();
+/* 思维导图锚点直达：papers.html#res-xxx 自动展开并高亮滚动 */
+(function(){
+ var id=location.hash.slice(1);if(!id)return;
+ var el=document.querySelector('#list .it[data-i="'+id+'"]');
+ if(el){el.classList.add('on');
+  setTimeout(function(){el.scrollIntoView({block:'center'});el.style.transition='box-shadow .3s';
+   el.style.boxShadow='0 0 0 4px var(--yellow),3px 3px 0 rgba(74,47,24,.13)';
+   setTimeout(function(){el.style.boxShadow=''},1800)},120)}
+})();
 </script>
 
 <script>
-var BUILD='2026-12-01 21:55',VER='139';
+var BUILD='2026-12-01 21:52',VER='140';
 document.getElementById('dt').textContent='v'+VER+' · '+BUILD.slice(5)+' 构建';
 /* 真刷新：拉科研动态流，真对比 _seq，真更新 */
 var PF_URL='papers-feed.json', PF_CLOUD='https://raw.githubusercontent.com/Leslyxu/stardew-award-farm/main/papers-feed.json';
