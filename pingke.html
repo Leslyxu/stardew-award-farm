@@ -162,6 +162,15 @@ ol.traps li b{display:block;font-weight:900;margin-bottom:2px}
 .qfeed .qbar span{font-size:10.8px;color:#6a8ba1}
 .qtag{display:inline-block;font-size:10px;font-weight:800;padding:1px 6px;border-radius:5px;background:#4a90bf;color:#fff;margin-right:5px}
 
+
+@media print{
+ .ubnav,.ubtools,.picks,.fseg,.sbox,.rfbar,.icsbtn,.back,.ubnav-css{display:none!important}
+ html,body{background:#fff!important;color:#000!important}
+ .card,.row,.it,.det,.sec{break-inside:avoid;box-shadow:none!important}
+ a{color:#000!important;text-decoration:none}
+ a[href^="http"]:after{content:" (" attr(href) ")";font-size:9px;color:#555}
+ #hero,.cal{break-inside:avoid}
+}
 </style>
 
 <style id="ubnav-css">

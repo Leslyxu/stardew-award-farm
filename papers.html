@@ -110,6 +110,15 @@ h1{font-size:22px;font-weight:900;margin:9px 0 2px;letter-spacing:-.01em}
 .pfeed .pftag.n{background:var(--green);color:#2d5b14}
 .pfeed .pfmsg{font-size:10.8px;color:#1f7a1f;margin-top:6px;min-height:1em}
 
+
+@media print{
+ .ubnav,.ubtools,.picks,.fseg,.sbox,.rfbar,.icsbtn,.back,.ubnav-css{display:none!important}
+ html,body{background:#fff!important;color:#000!important}
+ .card,.row,.it,.det,.sec{break-inside:avoid;box-shadow:none!important}
+ a{color:#000!important;text-decoration:none}
+ a[href^="http"]:after{content:" (" attr(href) ")";font-size:9px;color:#555}
+ #hero,.cal{break-inside:avoid}
+}
 </style>
 
 <style id="ubnav-css">

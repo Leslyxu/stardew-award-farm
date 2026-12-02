@@ -52,6 +52,15 @@ h1{font-size:20px;font-weight:900;margin:0;letter-spacing:-.01em}
  .map{column-count:2;column-gap:12px}
  .node{break-inside:avoid}
 }
+
+@media print{
+ .ubnav,.ubtools,.picks,.fseg,.sbox,.rfbar,.icsbtn,.back,.ubnav-css{display:none!important}
+ html,body{background:#fff!important;color:#000!important}
+ .card,.row,.it,.det,.sec{break-inside:avoid;box-shadow:none!important}
+ a{color:#000!important;text-decoration:none}
+ a[href^="http"]:after{content:" (" attr(href) ")";font-size:9px;color:#555}
+ #hero,.cal{break-inside:avoid}
+}
 </style>
 
 <style id="ubnav-css">
