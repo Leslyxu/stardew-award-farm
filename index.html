@@ -727,15 +727,15 @@ function offBadge(it){
 }
 
 function stuText(){
- var list=stuF==='sf'?STU.filter(function(x){return !!x.sf}):STU;
- var L=['各位家长：',''];
- if(stuF==='sf') L.push('下面 '+list.length+' 项白名单比赛都能投书法作品，孩子练书法的可以选。每一项写了报名时间、去哪报、怎么报，照着做就行。');
- else L.push('下面这些比赛孩子有兴趣可以自己报名。每一项都写了「是什么比赛、什么时候报名、去哪报名、怎么报名」，照着做就行。');
+ var list=stuF==='sf'?STU.filter(function(x){return !!x.sf}):STU.filter(function(x){return x.id!=='cn-meiyu-workshop'});
+ var L=['各位家长好～ 🔴下面这些比赛孩子有兴趣可以自己报名～',''];
+ if(stuF==='sf') L.push('下面 '+list.length+' 项白名单比赛都能投书法作品，孩子练书法的可以自己按下面方式报名～每一项写了报名时间、去哪报、怎么报。');
+ else L.push('下面每一项都标了国家级/省级白名单第几项，时间、去哪报、交什么、怎么报都写全了，孩子自己报名就好～');
  L.push('');
  list.forEach(function(s,i){
   var x=STUX[s.id]||{};
   L.push((i+1)+'、'+s.nm);
-  L.push('【比赛类型】'+(x.type||('白名单第'+s.no+'项')));
+  L.push('【级别】'+(x.type||('国家级/省级白名单第'+s.no+'项')));
   L.push('【报名时间】'+s.when);
   L.push('【去哪报名】'+(x.entry||s.where));
   (x.steps||[]).forEach(function(t,j){L.push('  第'+(j+1)+'步：'+t)});
@@ -743,7 +743,8 @@ function stuText(){
   L.push('【作品规格】'+s.size);
   L.push('');
  });
- L.push('小提示：时间每年由主办方重新发布，报名前先看公众号当年公告；寄原作要等主办方发寄件通知，别自己先寄。');
+ L.push('自己按上面方式报名就好哈～');
+ L.push('小提示：时间每年由主办方重新发布，报名前先看当年公众号公告；寄原作等主办方通知，别自己先寄。老师不代报、也没有任何费用。');
  return L.join('\n');
 }
 
