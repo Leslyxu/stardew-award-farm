@@ -80,6 +80,12 @@ body:not(.js) #rest,body:not(.js) #hint,body:not(.js) .picks .pk b{display:none!
 /* 交件方式 */
 .fseg{display:flex;gap:7px;margin:9px 0 0}
 .fseg[hidden]{display:none!important}
+.sbox{position:relative;margin:9px 0 0}
+.sbox[hidden]{display:none!important}
+.sbox input{width:100%;box-sizing:border-box;font:inherit;font-size:13.5px;padding:9px 34px 9px 11px;border:2px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);outline:none}
+.sbox input:focus{border-color:#c98b2d}
+.sbox input::-webkit-search-cancel-button{display:none}
+.sbox button{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:26px;height:26px;border:0;background:transparent;font-size:19px;line-height:1;color:var(--ink3);cursor:pointer}
 .fs{font:inherit;font-size:11.5px;font-weight:800;color:var(--ink2);background:var(--card);
  border:2.5px solid rgba(74,47,24,.26);border-radius:999px;padding:4px 12px 5px;cursor:pointer;
  display:inline-flex;align-items:center;gap:5px;box-shadow:2px 2px 0 rgba(74,47,24,.09)}
@@ -471,6 +477,10 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))!important}
 </nav>
 <p class="hint" id="hint"></p>
 <div class="fseg" id="fseg" hidden></div>
+<div class="sbox" id="sbox" hidden>
+ <input id="sq" type="search" placeholder="搜赛事名 / 主办单位 / 关键词…" autocomplete="off" enterkeyhint="search">
+ <button id="sqx" type="button" aria-label="清空搜索">×</button>
+</div>
 <button class="copyall" id="copyAll" hidden>一键复制 <b id="caN">0</b> 条 · 直接发家长群</button>
 
 <div id="fallback"><div class="fb">
@@ -907,7 +917,7 @@ function cardHTML(it,i){
 var LANE={'cn-gz-metro':'art','cn-gz-zhc':'art','gd-msj':'art','gd-lncs':'art','sz-sx-2026':'art','wq-taoyi-2027':'art','sz-yinxiang-2027':'art','sz-pcjq-24':'art','cn-szwater':'art','sz-zgsc':'art','sz-jyxh-2026':'lw','gd-jyxh-essay':'lw','ba-ai-art':'bs','ba-meiyu-school':'bs','ba-bjt-case':'bs','ba-res-2026':'bs','kt-gd':'kt','kt-sz':'kt','kt-ba':'kt','cn-paint-31':'stu','cn-xws':'stu','cn-haiyang':'stu','cn-aiart':'stu','gd-hmqc':'stu','gd-yjhk':'stu','sz-mrpc-art':'art','sz-xsds-art':'art','ba-jzg-art':'art','gd-szhmy-art':'art','gd-wqamz-art':'art','sz-photo':'art','sz-photo-intl':'art','gd-apv':'art','cn-jpk':'bs','cn-zhigan':'art','cn-caanet':'art','gd-hmrj':'art','kt-gj':'kt','cn-zxxms':'lw','sz-pcjz':'bs','cn-yyqy':'art','cn-xfmy':'art','cn-hkms':'art','gd-hmxc':'art','cn-photo-theme':'art','gd-zgsy':'art','gd-lhz':'art','cn-jxh-ms':'lw','gd-myjb':'bs','cn-szsy':'bs','sz-myjb':'bs','cn-dafen':'art','sz-zxw':'art','gd-nyj':'art','cn-jianjun100':'art','cn-shanshui-fj':'art','gd-lingnanyixiang':'art','gd-changzheng90':'art','cn-xingcao4':'art','cn-lintie4':'art'};
 function ico(id){return ICON[LANE[id]||'bs']}
 
-var cur='me',artF='dir',stuF='all',lgF='all',ZCtype='fg';
+var cur='me',artF='dir',stuF='all',lgF='all',ZCtype='fg',SKW='';
 
 /* ===== 投稿台账：GitHub raw 只读 + localStorage 即时标记 ===== */
 var RAW_LEDGER='https://raw.githubusercontent.com/Leslyxu/stardew-award-farm/main/ledger.json';
@@ -1034,6 +1044,17 @@ if(cur==='art'&&artF==='pure'){a=a.filter(function(x){return x.ez==='pure'})}
  if(cur==='art'&&artF==='aw'){a=a.filter(function(x){return !!x.aw}).sort(function(x,y){return (y.aw?1:0)-(x.aw?1:0)})}
  if(cur==='art'&&artF==='off'){a=a.filter(function(x){return offLevel(x)>=1}).sort(function(x,y){return offLevel(y)-offLevel(x)})}
  if(cur==='art'&&artF==='gov'){a=a.filter(function(x){return ['国','省','市'].indexOf(x.lv)>=0})}
+ // 关键词搜索（赛事类 tab 生效）
+ var sb0=$('#sbox');
+ if(sb0) sb0.hidden=!(cur==='art'||cur==='me'||cur==='stu');
+ if(SKW&&(cur==='art'||cur==='me'||cur==='stu')){
+  var kw=SKW.toLowerCase();
+  var pool=Object.keys(D).map(function(k){return D[k]});
+  a=pool.filter(function(x){
+   var t=((x.nm||'')+' '+(SN[x.id]||'')+' '+(x.org||'')+' '+((TLDR[x.id]||[]).join(' '))+' '+(x.ch||'')).toLowerCase();
+   return t.indexOf(kw)>=0;
+  });
+ }
  var fs=$('#fseg');
  if(fs){
   if(cur==='art'){
@@ -1353,6 +1374,15 @@ function fetchFeed(isUser){
 })();
 
 loadLedger();
+// 赛事搜索框
+(function(){
+ var sq=document.getElementById('sq'), sqx=document.getElementById('sqx');
+ if(sq){
+  sq.addEventListener('input',function(){ SKW=sq.value.trim(); render(cur==='zc'||cur==='lg'||cur==='kn'?'me':cur); });
+  sq.addEventListener('keydown',function(e){ if(e.key==='Escape'){ sq.value=''; SKW=''; render(cur); } });
+ }
+ if(sqx) sqx.addEventListener('click',function(){ if(sq) sq.value=''; SKW=''; render(cur); });
+})();
 render('me');
 </script>
 <script>
