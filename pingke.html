@@ -786,7 +786,7 @@ document.addEventListener('click',function(e){
 </script>
 
 <script>
-var BUILD='2026-12-02 20:10',VER='149';
+var BUILD='2026-12-02 20:10',VER='150';
 document.getElementById('dt').textContent='v'+VER+' · '+BUILD.slice(5);
 
 /* 评课每日一招：按日期自动轮换，隔天真会变；同一天固定（不会乱跳） */
@@ -844,7 +844,7 @@ function renderQ(isUser){
  set('qtitle',qEsc(q.title||'')+' · '+qEsc(q.date||''));
  set('qq','<span class="qtag">'+qEsc(q.tag||'观点')+'</span>'+qEsc(q.q));
  set('qd',q.data?'<b>数据/要点：</b>'+qEsc(q.data):'');
- set('qsrc','出处：'+qEsc(q.src||''));
+ set('qsrc','出处：'+qEsc(q.src||'')+(q.url?'　<a href="'+qEsc(q.url)+'" target="_blank" rel="noopener">'+(q.urlLabel||'核对来源')+' ›</a>':''));
  set('qmeta','云端 #'+(QDATA._seq||'?')+' · '+(QDATA._updated||'')+' · 共 '+qs.length+' 条');
  var c=document.getElementById('qcount'); if(c)c.textContent='第 '+(QIDX%qs.length+1)+' / '+qs.length+' 条';
  var cp=document.getElementById('qcp');

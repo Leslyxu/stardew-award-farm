@@ -8,7 +8,7 @@
 :root{--ink:#3a2a18;--ink2:#6b5638;--ink3:#a08c6c;--line:#4a2f18;
 --paper:#fdf6e5;--card:#fffdf6;--yellow:#ffd964;--green:#cdeaa5;--blue:#c3e2f7;--red:#e05a3a;--pink:#f7d6de}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0}
+html,body{overflow-x:hidden;margin:0}
 body{background:var(--paper);color:var(--ink);
  font:15px/1.62 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
  background-image:radial-gradient(rgba(74,47,24,.045) 1px,transparent 1px);background-size:14px 14px;
@@ -146,7 +146,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))!important}
 <button class="cp">复制</button>
 <h3>课程（curriculum）：唯一持续下滑的老主线</h3><span class="badge r">17.1% → 14.2% · 3 本刊降</span>
 <p>2020—2022 稳定在 16—18%，2023 年掉到 9.5%，之后没回去。这不是词换了，是研究关注点从“教什么内容”移到了“在哪教、和谁一起、怎么证明有效”。</p>
-<p><b class="k y">对你的用法</b>选题别再写“构建××课程体系”，这类题目在评审眼里已经是旧范式。换成“一次具体的课怎么改、改完数据怎么变”。</p>
+<p><b class="k y">对你的用法</b>选题写“构建××课程体系”偏旧范式；更稳的写法是“一次具体的课怎么改、改完数据怎么变”。</p>
 </div>
 
 <div class="card">
@@ -281,7 +281,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))!important}
 </footer>
 </div>
 <script>
-var BUILD='2026-12-01 21:10',VER='149';
+var BUILD='2026-12-01 21:10',VER='150';
 (function(){
  var b=document.getElementById('rf'); if(!b) return;
  b.onclick=function(){b.disabled=true;b.textContent='重新拉取…';location.replace(location.pathname+'?r='+Date.now());};

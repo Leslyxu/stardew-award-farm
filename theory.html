@@ -9,11 +9,11 @@
 --paper:#fdf6e5;--card:#fffdf6;--yellow:#ffd964;--green:#cdeaa5;--blue:#c3e2f7;--red:#e05a3a;--pink:#f7d6de}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
-body{background:var(--paper);color:var(--ink);
+body{overflow-x:hidden;background:var(--paper);color:var(--ink);
  font:15px/1.62 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
  background-image:radial-gradient(rgba(74,47,24,.045) 1px,transparent 1px);background-size:14px 14px;
  padding:0 0 46px;-webkit-font-smoothing:antialiased}
-main,header{max-width:620px;margin:0 auto;padding:0 16px}
+main,header{max-width:620px;margin:0 auto;padding:0 16px;box-sizing:border-box}
 header{padding-top:14px}
 .back{display:inline-block;font-size:12.5px;font-weight:800;color:var(--ink2);text-decoration:none;
  border:2px solid rgba(74,47,24,.3);border-radius:999px;padding:3px 11px;background:var(--card)}
@@ -128,7 +128,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))!important}
 .ubnav a .ic{font-size:18px;line-height:1}
 .ubnav a.on{color:#3a2a18;background:#ffd964}
 .ubnav a.on .ic{transform:translateY(-1px)}
-.ubtools{display:flex;gap:6px;overflow-x:auto;padding:0 16px 9px;margin:0 -16px;
+.ubtools{display:flex;gap:6px;overflow-x:auto;padding:0 0 9px;margin:0;max-width:100%;
  scrollbar-width:none;-webkit-overflow-scrolling:touch;border-bottom:1.5px dashed rgba(74,47,24,.22)}
 .ubtools::-webkit-scrollbar{display:none}
 .ubtools a{flex:0 0 auto;font-size:11.5px;font-weight:800;text-decoration:none;color:#6b5638;
@@ -163,7 +163,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))!important}
  <button class="cp">复制</button>
  <h3>《教育强国建设规划纲要（2024—2035年）》</h3><span class="badge">2025-01-19 中共中央、国务院</span>
  <div class="q">加快补齐体育、美育、劳动教育短板。……推进学校美育浸润行动。</div>
- <p><b class="k y">怎么用</b>目前最高层级、最新的美育依据，比 2020 年那份美育文件新。申报书开头引这句，比引任何外国文献都管用。</p>
+ <p><b class="k y">怎么用</b>目前最高层级、最新的美育依据，比 2020 年那份美育文件新。申报书开头引这句，是较有分量的本土依据。</p>
  <p class="src">《教育强国建设规划纲要（2024—2035年）》· 2025-01-19　<a href="https://www.gov.cn/zhengce/202501/content_6999913.htm" target="_blank" rel="noopener">打开原文 ›</a></p>
 </div>
 
@@ -243,7 +243,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))!important}
  <p><b class="k">研究设计</b>fNIRS 准实验：78 名大学生（设计专业 39 / 非设计 39），倾向得分匹配年龄、性别、IQ、工作记忆，完成产品设计、书籍封面设计与发散思维任务。</p>
  <p>设计组在构思早期左背外侧前额叶激活更强、功能连接更精简、脑网络状态切换更灵活，行为创造力也更高。</p>
  <p><b class="k y">边界</b>对象是大学生而非中学生；准实验、未预注册，作者承认无法排除原有动机与视觉空间能力差异，因果解释有限。</p>
- <p><b class="k y">怎么用</b>写「美术训练为什么可能促进创造力」的理论依据时引用它；不要写成「学美术让初中生大脑更高效」。</p>
+ <p><b class="k y">怎么用</b>写「美术训练为什么可能促进创造力」的理论依据时引用它；写成「学美术让初中生大脑更高效」则证据不足。</p>
  <p class="src"><i>Neural mechanisms underpinning the association between visual arts education and creativity</i> · Teng et al. · npj Science of Learning, Vol 11, Art 6 · DOI 10.1038/s41539-025-00388-1　<a href="https://www.nature.com/articles/s41539-025-00388-1" target="_blank" rel="noopener">打开原文 ›</a></p>
 </div>
 
@@ -331,7 +331,7 @@ document.addEventListener('click',function(e){
 </script>
 
 <script>
-var BUILD='2026-12-01 21:10',VER='149';
+var BUILD='2026-12-01 21:10',VER='150';
 document.getElementById('dt').textContent='v'+VER+' · '+BUILD.slice(5)+' 构建';
 (function(){
  var b=document.getElementById('rf'); if(!b) return;

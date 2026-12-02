@@ -8,7 +8,7 @@
 :root{--ink:#3a2a18;--ink2:#6b5638;--ink3:#a08c6c;--line:#4a2f18;
 --paper:#fdf6e5;--card:#fffdf6;--yellow:#ffd964;--green:#cdeaa5;--blue:#c3e2f7;--red:#e05a3a;--pink:#f7d6de}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0}
+html,body{overflow-x:hidden;margin:0}
 body{background:var(--paper);color:var(--ink);
  font:15px/1.62 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
  background-image:radial-gradient(rgba(74,47,24,.045) 1px,transparent 1px);background-size:14px 14px;
@@ -226,7 +226,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))!important}
 <footer class="foot">职称与绩效真相 · 2026-11-24 · 按官方文件核对</footer>
 </div>
 <script>
-var BUILD='2026-12-01 21:10',VER='149';
+var BUILD='2026-12-01 21:10',VER='150';
 (function(){
  var b=document.getElementById('rf'); if(!b) return;
  b.onclick=function(){b.disabled=true;b.textContent='重新拉取…';location.replace(location.pathname+'?r='+Date.now());};
