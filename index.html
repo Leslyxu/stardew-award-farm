@@ -168,6 +168,8 @@ body:not(.js) #rest,body:not(.js) #hint,body:not(.js) .picks .pk b{display:none!
  font:inherit;text-align:left;cursor:pointer;color:inherit;display:flex;flex-direction:column;
  gap:3px;box-shadow:4px 4px 0 rgba(74,47,24,.16);min-height:94px}
 .card:active{transform:translate(2px,2px);box-shadow:2px 2px 0 rgba(74,47,24,.16)}
+@keyframes flashCard{0%,100%{box-shadow:4px 4px 0 rgba(74,47,24,.16)}30%,70%{box-shadow:0 0 0 5px #e8b24a,0 0 22px 6px rgba(232,178,74,.55)}}
+.card.flash-card{animation:flashCard 2.2s ease;scroll-margin-top:70px}
 .g{background:var(--green)} .b{background:var(--blue)}
 .card .e{display:flex;margin-bottom:2px;color:var(--ink2)}
 .card .e svg{width:21px;height:21px;color:#3f3018;stroke-width:2}
@@ -558,7 +560,9 @@ function isToday(it){var n=days(it.due);return n!=null&&n===0}
 /* 拼音/首字母检索：输入 shufa 或 sf 都能命中"书法"。用常用字首字母表，不引入外部库 */
 var PY0={shufa:'书法',sufa:'书法',meishu:'美术',sheying:'摄影',keti:'课题',lunwen:'论文',jiaoshi:'教师',meiyu:'美育','baimingdan':'白名单'};
 function pyInitials(s){
- var map={'书':'s','法':'f','美':'m','术':'s','摄':'s','影':'y','课':'k','题':'t','论':'l','文':'w','教':'j','师':'s','育':'y','白':'b','名':'m','单':'d','展':'z','大':'d','赛':'s','比':'b','全':'q','国':'g','省':'s','市':'s','区':'q','书':'s','画':'h','陶':'t','瓷':'c','版':'b','画':'h','油':'y','水':'s','彩':'c','工':'g','艺':'y','设':'s','计':'j','幼':'y','小':'x','初':'c','高':'g','中':'z','学':'x','生':'s','作':'z','品':'p','入':'r','会':'h','资':'z','格':'g','获':'h','奖':'j','证':'z','书':'s','截':'j','止':'z','征':'z','稿':'g','投':'t','递':'d','原':'y','件':'j','电':'d','子':'z','图':'t','片':'p'};
+ var map={'书':'s','法':'f','美':'m','术':'s','摄':'s','影':'y','课':'k','题':'t','论':'l','文':'w','教':'j','师':'s','育':'y','白':'b','名':'m','单':'d','展':'z','大':'d','赛':'s','比':'b','全':'q','国':'g','省':'s','市':'s','区':'q','画':'h','陶':'t','瓷':'c','版':'b','油':'y','水':'s','彩':'c','工':'g','艺':'y','设':'s','计':'j','幼':'y','小':'x','初':'c','高':'g','中':'z','学':'x','生':'s','作':'z','品':'p','入':'r','会':'h','资':'z','格':'g','获':'h','奖':'j','证':'z','截':'j','止':'z','征':'z','稿':'g','投':'t','递':'d','原':'y','件':'j','电':'d','子':'z','图':'t','片':'p',
+ '硬':'y','笔':'b','篆':'z','刻':'k','印':'y','书':'s','写':'x','毛':'m','钢':'g','国':'g','画':'h','素':'s','描':'m','速':'s','风':'f','景':'j','人':'r','物':'w','花':'h','鸟':'n','山':'s','水':'s','翰':'h','墨':'m','薪':'x','传':'c','承':'c','岭':'l','南':'n','潮':'c','声':'s','粤':'y','港':'g','澳':'a','深':'s','圳':'z','宝':'b','安':'a','龙':'l','岗':'g','福':'f','田':'t','罗':'l','湖':'h','盐':'y','光':'g','明':'m','坪':'p','山':'s',
+ '数':'s','字':'z','智':'z','能':'n','素':'s','养':'y','实':'s','践':'j','案':'a','例':'l','成':'c','果':'g','展':'z','演':'y','纪':'j','念':'n','主':'z','题':'t','庆':'q','祝':'z','建':'j','军':'j','周':'z','年':'n','红':'h','色':'s','经':'j','典':'d','朗':'l','诵':'s','朗':'l','读':'d','插':'c','绘':'h','漫':'m','动':'d','创':'c','意':'y','广':'g','告':'g','包':'b','装':'z','标':'b','识':'s','lo':'lo','视':'s','频':'p','微':'w','电':'d','影':'y','动':'d','画':'h','uni':'uni'};
  var out='';for(var i=0;i<s.length;i++){var c=s.charAt(i);out+=map[c]||c}
  return out;
 }
@@ -936,12 +940,39 @@ function cardHTML(it,i){
  else if(n==null){var am=approxMonth(it); d='<span class="d rz" title="'+esc(it.next||'暂无固定截止日')+'">'+(am||'滚动/待定')+'</span>';}
  else if(n===0) d='<span class="d rz">今天截止</span>';
  else d='<span class="d cd-live" data-due="'+it.due+'">'+n+'<small>天</small></span>';
- return '<button class="card js-tog '+(i%2?'b':'g')+(isOver(it)?' over-card':'')+'" data-id="'+it.id+'">'+
+ return '<button id="c-'+it.id+'" class="card js-tog '+(i%2?'b':'g')+(isOver(it)?' over-card':'')+'" data-id="'+it.id+'">'+
   '<span class="e">'+ico(it.id)+'</span>'+d+
   '<span class="t">'+(cur!=='stu'?'<span class="lvb lv-'+it.lv+'">'+it.lv+'</span>':'')+blTag(it)+esc(SN[it.id]||it.nm)+offBadge(it)+(it.out?'<span class="ezb outb" title="'+esc(it.outNote||'外地赛事')+'">外地</span>':'')+stBadge(it.id)+watchBadge(it)+'</span>'+
   (cur==='art'&&it.aw?'<span class="ezb awd">有奖次</span>':'')+
   (cur==='art'&&it.ez&&!it.aw?ezBadge(it):'')+
   '<span class="s">'+HAND[handOf(it)]+' · '+esc(it.ch)+'</span></button>'
+}
+/* 从职称页"看板里能用上的"跳到具体赛事：算出所属tab、清筛选、渲染、滚动高亮 */
+function gotoEvent(id){
+ var it=D[id]; if(!it) return false;
+ var g=(it.grp==='stu')?'stu':(it.grp==='art'?'art':'me');
+ cur=g;
+ if(g==='art') artF='all';
+ if(g==='stu') stuF='all';
+ SKW=''; var sb=$('#sbox'); if(sb) sb.value='';
+ render(g);
+ // 更新顶部 tab 高亮
+ document.querySelectorAll('.pk').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-g')===g)});
+ // 目标可能在默认折叠的"其余项"里，强制展开（含父层）
+ var rest=document.getElementById('rest'); if(rest){rest.hidden=false;rest.style.display=''}
+ // 定位可能要等 render 完成，延到下个 tick
+ setTimeout(function(){
+  var rest=document.getElementById('rest'); if(rest){rest.hidden=false;rest.style.display=''}
+  var el=document.getElementById('c-'+id)||document.querySelector('.card[data-id="'+id+'"]')||document.querySelector('.row[data-id="'+id+'"]')
+        ||document.querySelector('#hero [data-id="'+id+'"]')||document.querySelector('#duo [data-id="'+id+'"]');
+  if(el){
+   var p=el.parentElement;while(p&&p.tagName!=='BODY'){if(p.hidden){p.hidden=false;p.style.display=''}p=p.parentElement}
+   try{el.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}
+   el.classList.add('flash-card');
+   setTimeout(function(){el.classList.remove('flash-card')},2200);
+  }
+ },30);
+ return true;
 }
 var LANE={'cn-gz-metro':'art','cn-gz-zhc':'art','gd-msj':'art','gd-lncs':'art','sz-sx-2026':'art','wq-taoyi-2027':'art','sz-yinxiang-2027':'art','sz-pcjq-24':'art','cn-szwater':'art','sz-zgsc':'art','sz-jyxh-2026':'lw','gd-jyxh-essay':'lw','ba-ai-art':'bs','ba-meiyu-school':'bs','ba-bjt-case':'bs','ba-res-2026':'bs','kt-gd':'kt','kt-sz':'kt','kt-ba':'kt','cn-paint-31':'stu','cn-xws':'stu','cn-haiyang':'stu','cn-aiart':'stu','gd-hmqc':'stu','gd-yjhk':'stu','sz-mrpc-art':'art','sz-xsds-art':'art','ba-jzg-art':'art','gd-szhmy-art':'art','gd-wqamz-art':'art','sz-photo':'art','sz-photo-intl':'art','gd-apv':'art','cn-jpk':'bs','cn-zhigan':'art','cn-caanet':'art','gd-hmrj':'art','kt-gj':'kt','cn-zxxms':'lw','sz-pcjz':'bs','cn-yyqy':'art','cn-xfmy':'art','cn-hkms':'art','gd-hmxc':'art','cn-photo-theme':'art','gd-zgsy':'art','gd-lhz':'art','cn-jxh-ms':'lw','gd-myjb':'bs','cn-szsy':'bs','sz-myjb':'bs','cn-dafen':'art','sz-zxw':'art','gd-nyj':'art','cn-jianjun100':'art','cn-shanshui-fj':'art','gd-lingnanyixiang':'art','gd-changzheng90':'art','cn-xingcao4':'art','cn-lintie4':'art'};
 function ico(id){return ICON[LANE[id]||'bs']}
@@ -1206,7 +1237,7 @@ if(cur==='art'&&artF==='pure'){a=a.filter(function(x){return x.ez==='pure'})}
     var tg=(cur==='me')?('<span class="tag '+hd+'">'+HAND[hd]+'</span>'):'';
     if(cur==='art'&&it.aw)tg='<span class="ezb awd">有奖次</span>';
     else if(cur==='art'&&it.ez)tg=ezBadge(it,1);
-    return '<div class="row js-tog" data-id="'+it.id+'"'+(n!=null&&n<=0?' style="opacity:.55"':'')+'>'+
+    return '<div id="c-'+it.id+'" class="row js-tog" data-id="'+it.id+'"'+(n!=null&&n<=0?' style="opacity:.55"':'')+'>'+
       '<span class="e">'+ico(it.id)+'</span><span class="nm">'+blTag(it)+esc(SN[it.id]||it.nm)+
       '</span>'+tg+'<span class="dd'+hot+'">'+dd+'</span></div>'+detHTML(it);
   }).join('');
@@ -1300,7 +1331,9 @@ document.addEventListener('click',function(e){
  if(zcp){zcCopyOne(zcp.getAttribute('data-zccp'));return}
  if(e.target.closest('#zcCopyAll')){zcCopyAll();return}
  var zl=e.target.closest('[data-zclink]');
- if(zl){var lk=zl.getAttribute('data-zclink');var zu=ZCLINK[lk]||'index.html'; if(/^https?:\/\/|\.html/.test(zu)){location.href=zu}else{cur=g||'self';render('art');artF='off';render('art')}return}
+ if(zl){var lk=zl.getAttribute('data-zclink');
+  if(D&&D[lk]){ e.preventDefault(); if(!gotoEvent(lk)){cur='me';render('me')} return }
+  var zu=ZCLINK[lk]||'index.html'; if(/^https?:\/\/|\.html/.test(zu)){location.href=zu}else{cur=g||'self';render('art');artF='off';render('art')}return}
  var g=e.target.closest('.pk');
  if(g){render(g.getAttribute('data-g'));return}
  var t=e.target.closest('.js-tog');
