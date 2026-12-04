@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>科研实操台 · 从选题到成品</title>
+<style>
+:root{--ink:#3a2a18;--ink2:#6b5638;--ink3:#a08c6c;--line:#4a2f18;
+--paper:#fdf6e5;--card:#fffdf6;--yellow:#ffd964;--green:#cdeaa5;--blue:#c3e2f7;--red:#e05a3a;--pink:#f7d6de}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{overflow-x:hidden;margin:0}
+body{background:var(--paper);color:var(--ink);
+ font:15px/1.62 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+ background-image:radial-gradient(rgba(74,47,24,.045) 1px,transparent 1px);background-size:14px 14px;
+ padding:0 0 46px;-webkit-font-smoothing:antialiased}
+h1{font-size:23px;font-weight:900;margin:9px 0 3px;letter-spacing:-.01em}
+.sub{margin:0 0 12px;font-size:12.5px;color:var(--ink3);line-height:1.5}
+h2{font-size:16.5px;font-weight:900;margin:30px 0 4px;padding-left:9px;
+ border-left:5px solid var(--line);line-height:1.35}
+h2 span{display:block;font-size:11.5px;font-weight:700;color:var(--ink3);margin-top:3px}
+.hint{font-size:12.5px;color:var(--ink2);margin:8px 0 12px;line-height:1.55}
+.lead{background:var(--yellow);border:2.5px solid var(--line);border-radius:14px;
+ box-shadow:4px 4px 0 rgba(74,47,24,.85);padding:13px 15px;margin:0 0 18px}
+.lead p{margin:0 0 7px;font-size:13.5px;line-height:1.6}
+.lead p:last-child{margin:0}
+.card{background:var(--card);border:2.5px solid var(--line);border-radius:13px;
+ box-shadow:3px 3px 0 rgba(74,47,24,.15);padding:13px 14px 12px;margin:0 0 11px;position:relative}
+.card h3{margin:0 0 2px;font-size:15px;font-weight:900;line-height:1.45;padding-right:56px}
+.badge{display:inline-block;font-size:10.5px;font-weight:800;color:var(--ink);
+ background:var(--green);border:1.5px solid var(--line);border-radius:999px;
+ padding:1px 8px;margin:0 0 8px;line-height:1.5}
+.badge.r{background:var(--pink)}
+.badge.b{background:var(--blue)}
+.badge.y{background:var(--yellow)}
+.card p{margin:0 0 8px;font-size:13.5px;line-height:1.62}
+.card p:last-of-type{margin-bottom:0}
+.card p b.k{display:inline-block;font-size:11px;font-weight:900;background:var(--blue);
+ border:1.5px solid var(--line);border-radius:5px;padding:0 5px;margin-right:5px;vertical-align:1.5px}
+.card p b.k.y{background:var(--yellow)}
+.card p b.k.g{background:var(--green)}
+.src{font-size:11.5px;color:var(--ink2);line-height:1.55;margin:9px 0 0;
+ border-top:1.5px dashed rgba(74,47,24,.2);padding-top:8px;word-break:break-word}
+.cp{position:absolute;top:10px;right:10px;font:inherit;font-size:10.5px;font-weight:800;color:var(--ink2);
+ background:var(--card);border:1.8px solid rgba(74,47,24,.3);border-radius:999px;padding:2px 8px;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0 14px;
+ background:var(--card);border:2.5px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{padding:8px 9px;text-align:left;border-bottom:1.5px solid rgba(74,47,24,.16);vertical-align:top;line-height:1.5}
+th{background:#f2e8cf;font-weight:900;font-size:11.5px;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+.tpl{background:var(--card);border:2.5px dashed var(--line);border-radius:12px;padding:12px 14px;margin:0 0 12px}
+.tpl h4{margin:0 0 7px;font-size:13px;font-weight:900}
+.tpl p{margin:0 0 6px;font-size:13px;line-height:1.72}
+.tpl p:last-child{margin-bottom:0}
+.tpl .bl{color:#b4531f;font-weight:800}
+.warn{background:#fdeae2;border:2.5px solid var(--red);border-radius:12px;padding:12px 14px;margin:0 0 12px}
+.warn p{margin:0;font-size:13px;line-height:1.62}
+.warn b{color:#a83318}
+.foot{margin:26px 0 0;display:flex;gap:8px;flex-wrap:wrap}
+.foot a{font-size:12.5px;font-weight:800;color:var(--ink);text-decoration:none;background:var(--card);
+ border:2.5px solid var(--line);border-radius:11px;padding:9px 13px;box-shadow:3px 3px 0 rgba(74,47,24,.15)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #c98b2d;outline-offset:2px;border-radius:4px}
+.wrap{max-width:640px;margin:0 auto;padding:12px 14px 46px}
+.bar{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px}
+.who{font-size:12.5px;color:var(--ink3);letter-spacing:.02em}
+.date{font-size:12.5px;color:var(--ink3);font-variant-numeric:tabular-nums}
+.rgt{display:flex;align-items:center;gap:8px}
+#rf{font:inherit;font-size:11.5px;font-weight:800;color:var(--ink2);background:var(--card);
+ border:2px solid rgba(74,47,24,.28);border-radius:999px;padding:1px 9px 2px;cursor:pointer;line-height:1.6}
+.note{font-size:11.5px;line-height:1.6;color:var(--ink3);background:var(--card);
+ border:1.5px dashed rgba(74,47,24,.3);border-radius:10px;padding:10px 12px;margin:12px 0}
+.note b{color:var(--ink2)}
+/* 可编辑填空框 */
+.fill{display:block;width:100%;font:inherit;font-size:13px;line-height:1.6;color:var(--ink);
+ background:#fff;border:1.5px dashed rgba(74,47,24,.4);border-radius:7px;padding:6px 9px;margin:5px 0;resize:vertical;min-height:34px}
+.step{display:flex;gap:9px;align-items:flex-start;margin:0 0 9px}
+.step .no{flex:0 0 24px;height:24px;border-radius:50%;background:var(--line);color:#fffdf6;
+ font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.step .tx{font-size:13.2px;line-height:1.6}
+@media(min-width:640px){
+ main,header,.wrap{max-width:min(1180px,calc(100% - 40px))!important;margin-left:auto!important;margin-right:auto!important;padding-left:20px;padding-right:20px}
+ table{width:100%}
+}
+@media print{
+ .ubnav,.ubtools,.rfbar,.cp,.back,.ubnav-css,#rf{display:none!important}
+ html,body{background:#fff!important;color:#000!important}
+ .card,.tpl,.row{break-inside:avoid;box-shadow:none!important}
+ a{color:#000!important;text-decoration:none}
+ a[href^="http"]:after{content:" (" attr(href) ")";font-size:9px;color:#555}
+}
+</style>
+<style id="ubnav-css">
+body{padding-bottom:calc(74px + env(safe-area-inset-bottom))!important}
+.ubnav{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:flex;align-items:stretch;
+ background:#fffdf6;border-top:2px solid #4a2f18;box-shadow:0 -5px 18px rgba(74,47,24,.14);
+ padding:5px 2px calc(5px + env(safe-area-inset-bottom))}
+.ubnav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+ text-decoration:none;color:#6b5638;font-size:10px;font-weight:800;line-height:1.15;padding:5px 0;border-radius:10px}
+.ubnav a .ic{font-size:18px;line-height:1}
+.ubnav a.on{color:#3a2a18;background:#ffd964}
+.ubtools{display:flex;gap:6px;overflow-x:auto;padding:0 16px 9px;margin:0 -16px;
+ scrollbar-width:none;-webkit-overflow-scrolling:touch;border-bottom:1.5px dashed rgba(74,47,24,.22)}
+.ubtools::-webkit-scrollbar{display:none}
+.ubtools a{flex:0 0 auto;font-size:11.5px;font-weight:800;text-decoration:none;color:#6b5638;
+ background:#fffdf6;border:1.5px solid rgba(74,47,24,.28);border-radius:999px;padding:4px 11px;white-space:nowrap}
+.ubtools a.on{background:#ffd964;border-color:#4a2f18;color:#3a2a18}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="bar"><span class="who">宝安区 · 美术老师</span>
+ <span class="rgt"><span class="date" id="dt"></span></span></div>
+ <h1>科研实操台</h1>
+ <p class="sub">前面几个页解决"去哪找料"，这页解决"怎么把料做成一篇能中核心的论文、一个能立项的课题"。每块都能直接抄、填空就用。</p>
+</header>
+
+<main>
+<div class="lead">
+<p><b>一句话：高质量的秘密不是文采，是"一个具体到能验证的问题 + 一组真实数据 + 一条对得上评审口径的论证"。</b></p>
+<p>你现在缺的从来不是选题清单——库里 348 条够多了。你缺的是：把选题收窄成可研究的问题、把一节课变成能证明有效的证据、把过程写成评审认的结构。这页就补这三步。</p>
+</div>
+
+<h2>① 先把题收窄：从"大词"到"能验证的问题"</h2>
+<p class="hint">评审一眼就能看出题目是"大而空"还是"小而实"。对照改，别停在"AI 赋能""核心素养"这种词上。</p>
+
+<div class="card">
+<button class="cp">复制</button>
+<h3>四步收窄法（拿你自己的课套）</h3>
+<table>
+<tr><th>步骤</th><th>写什么</th><th>示例（AI+美术）</th></tr>
+<tr><td>① 大方向</td><td>期刊/政策在喊什么</td><td>AI 与美术教学</td></tr>
+<tr><td>② 具体环节</td><td>只取一节课、一个动作</td><td>七年级《构图》课的"起稿"环节</td></tr>
+<tr><td>③ 可变量</td><td>你改了什么、能测什么</td><td>给三版 AI 构图作参照 vs 不给</td></tr>
+<tr><td>④ 数出来</td><td>前后对比的数字</td><td>起稿修改次数、构图完整性评分</td></tr>
+</table>
+<p><b class="k g">成品题目</b>"AI 生成三版构图作参照，对七年级学生起稿修改次数的影响——XX 中学两班前后测"</p>
+<p><b class="k">为什么行</b>它同时满足：2025 指南允许（AI 在"参照"环节，不代笔）+ 具体到某课某环节 + 有可采集的数字。理论页那句"AI＋具体环节＋可验证的数"，展开来就是这四步。</p>
+<p class="src">依据：《中小学人工智能通识教育指南（2025年版）》（教育部基教教指委，2025-05）；《美术教育研究》2026 重点选题。详见 theory.html。</p>
+</div>
+
+<div class="warn">
+<p><b>三个会把论文直接判死的题：</b>①"AI 赋能初中美术教学"（太大，2025 年发不出去）；②"基于核心素养的美术教学研究"（无变量、无数据）；③"图像识读在初中美术的培养"（初中课标是四条素养，"图像识读"是高中表述，暴露你没读课标）。</p>
+</div>
+
+<h2>② 研究设计：你的课凭什么算"有效"</h2>
+<p class="hint">这是你和"只写感想"的老师最大的分水岭。不一定要做复杂实验，但必须有"前—后—对照"的痕迹。</p>
+
+<div class="card">
+<button class="cp">复制</button>
+<h3>一线教师最容易做的三种设计（按难度排）</h3>
+<table>
+<tr><th>设计</th><th>怎么做</th><th>交什么证据</th><th>适合</th></tr>
+<tr><td>前后测</td><td>同一评分表，课前测一次、课后测一次</td><td>两份成绩表 + 均值对比</td><td>一节课、一个单元</td></tr>
+<tr><td>对照班</td><td>甲班用新方法、乙班照旧，同题测</td><td>两班的分数差</td><td>能拿到两个班</td></tr>
+<tr><td>行动研究</td><td>计划→上课→观察→反思→再上课，两轮</td><td>两轮教案+观察记录+改进点</td><td>自己一个班就能做</td></tr>
+</table>
+<p><b class="k y">最低成本</b>就用"前后测 + 一个你自制的评分量规"。一节课、两张表，就能撑起一篇省级期刊的实证部分。别一上来想做"大样本实验"，做不动。</p>
+<p class="src">方法口径：行动研究（计划—行动—观察—反思循环）为中小学教师研究通用范式；表现性评价见胡知凡 2024.11 长三角论坛《表现性评估与表现性任务设计》，详见 theory.html"谁在审"。</p>
+</div>
+
+<div class="tpl">
+<h4>✎ 填这里：把你的课变成一次前后测</h4>
+<p>我的课是：<textarea class="fill" placeholder="例：七年级《构图——让画面有主次》一课"></textarea></p>
+<p>我要改的一个环节：<textarea class="fill" placeholder="例：起稿前先看三版AI构图，再自己画"></textarea></p>
+<p>我测的数（评分表里有）：<textarea class="fill" placeholder="例：构图完整性(0-5分)、起稿修改次数、主观意愿(1-5)"></textarea></p>
+<p>前测对象/时间：<textarea class="fill" placeholder="例：七(3)班42人，第2周课前"></textarea></p>
+<p>后测对象/时间：<textarea class="fill" placeholder="例：同班，第3周课后"></textarea></p>
+</div>
+
+<h2>③ 证据工具：评分量规（照抄改学科）</h2>
+<p class="hint">美术老师最缺的不是数据，是"拿什么打分"。量表越具体，评审越信。下面这张可直接改成你的课题内容。</p>
+
+<div class="card">
+<button class="cp">复制</button>
+<h3>学生作品表现性评分量规（4级 · 可打印）</h3>
+<table>
+<tr><th>维度</th><th>4 分（优秀）</th><th>3 分（良好）</th><th>2 分（合格）</th><th>1 分（待改进）</th></tr>
+<tr><td>构图/构思</td><td>主次分明，有独特视角</td><td>主次清楚，较完整</td><td>基本完整，偏平</td><td>松散、无主次</td></tr>
+<tr><td>技能表现</td><td>技法熟练，能服务表达</td><td>技法较熟练</td><td>技法基本够用</td><td>技法影响表达</td></tr>
+<tr><td>创意实践</td><td>有个人想法且能落地</td><td>有一定想法</td><td>模仿为主</td><td>无想法</td></tr>
+<tr><td>文化理解</td><td>能说出作品与文化/生活的联系</td><td>能部分说明</td><td>说得出一点</td><td>说不出</td></tr>
+</table>
+<p><b class="k g">四个维度</b>直接对应义务教育艺术课标"审美感知、艺术表现、创意实践、文化理解"四条核心素养——初中别写"图像识读/审美判断"（那是高中的）。</p>
+<p><b class="k">怎么用</b>课前课后各评一次同一批作品，算四个维度均分的变化，就是你的"数据"。把量规照片放进论文附录，评审能看到你真的测了。</p>
+<p class="src">依据：义务教育艺术课程标准（2022年版）四条核心素养；表现性评价口径见 theory.html 胡知凡、钱初熹部分。</p>
+</div>
+
+<h2>④ 写作结构：论文/申报书各写什么</h2>
+
+<div class="card">
+<button class="cp">复制</button>
+<h3>教学论文结构（3500—5000 字，对应省级期刊）</h3>
+<div class="step"><span class="no">1</span><span class="tx"><b>标题</b>：大方向＋具体环节＋方法/数据（见①四步收窄），20—28 字。</span></div>
+<div class="step"><span class="no">2</span><span class="tx"><b>摘要</b>：150—250 字，写清"背景＋做了什么＋数据结果＋结论"，不写废话套话。</span></div>
+<div class="step"><span class="no">3</span><span class="tx"><b>问题的提出</b>：引 1 条最新政策（2025 指南/2024 强教规划）＋ 1 条期刊 2026 选题，说明为什么现在值得做。</span></div>
+<div class="step"><span class="no">4</span><span class="tx"><b>设计与实施</b>：你的课怎么改的（配教案/流程图）——这是文章的主体，占 40%。</span></div>
+<div class="step"><span class="no">5</span><span class="tx"><b>数据与分析</b>：前后测表格＋量规得分＋两三句分析。哪怕只涨了 0.6 分，有数就比没有强。</span></div>
+<div class="step"><span class="no">6</span><span class="tx"><b>结论与反思</b>：说清适用条件、不足，别吹"我校经验值得推广"。</span></div>
+<div class="step"><span class="no">7</span><span class="tx"><b>参考文献</b>：按 GB/T 7714 格式，5—10 条，其中至少 1 条是近两年的。</span></div>
+<p class="src">字数与格式参考：《美术教育研究》《中国美术教育》投稿须知（见 papers.html 期刊库，60 个入口）。GB/T 7714 格式可用 papers.html 的引用生成工具。</p>
+</div>
+
+<div class="card">
+<button class="cp">复制</button>
+<h3>课题申报书六段式（区/市级规划课题）</h3>
+<table>
+<tr><th>栏目</th><th>评审看什么</th><th>你写什么</th></tr>
+<tr><td>选题依据</td><td>有没有价值、跟上没跟上</td><td>政策依据＋文献综述（近3年为主）</td></tr>
+<tr><td>核心概念</td><td>界定清不清</td><td>你的关键词各下1句定义</td></tr>
+<tr><td>研究目标</td><td>可不可达</td><td>2—3条，动词开头（构建/验证/提炼）</td></tr>
+<tr><td>研究内容</td><td>具不具体</td><td>拆成3—4块，每块对应一个产出</td></tr>
+<tr><td>方法步骤</td><td>做不做得成</td><td>行动研究/课例法＋时间表（按学期排）</td></tr>
+<tr><td>预期成果</td><td>能不能结题</td><td>论文X篇＋课例集＋学生作品＋结题报告</td></tr>
+</table>
+<p><b class="k y">最容易得分</b>"研究内容"和"预期成果"一一对应——写三块内容，就报三样成果，评审看得出你思路清楚。</p>
+<p class="src">课题入口见 papers.html 课题库：宝安区教育科学规划课题（微型/一般）→深圳市规划课题→广东教育学会"十五五"规划课题，均带官方申报网址。</p>
+</div>
+
+<h2>⑤ 范文拆解：真实论文凭什么能中</h2>
+<p class="hint">库里有真实论文的题录和链接，这里拆"它做对了什么"。都是真的，可按图索骥去知网看全文。</p>
+
+<div class="card">
+<button class="cp">复制</button>
+<h3>《从"凝视"到"对话"：AI 重构美术鉴赏教学实施策略》</h3><span class="badge b">《中国美术教育》2026年第3期 64—68页</span>
+<p><b class="k g">它做对的</b>①题目有张力——"凝视→对话"一对反义词，一眼看出观点；②"策略"落在"实施"，不是空谈理论；③顶刊《中国美术教育》，且是 2026 年最新的。</p>
+<p><b class="k">你能抄的</b>学它的"对立式标题"：把你的改革写成"从 A 到 B"（如"从临摹到参照""从批改到对话"）。评审看题目就知道你有立场。</p>
+<p class="src">来源：《中国美术教育》2026 年第 3 期，64—68 页。theory.html"同行 2025—2026 真在写什么"已列；全文可到知网按题名检索。</p>
+</div>
+
+<div class="card">
+<button class="cp">复制</button>
+<h3>郭彩仪《AI 赋能趣味美术课堂——以岭南版二年级〈吃瓜果的人〉为例》</h3><span class="badge y">广东教育学会 2025 学术讨论会</span>
+<p><b class="k g">它做对的</b>副标题具体到"岭南版二年级某一课"——泛泛写"AI 赋能"发不出去，落到一课就有辨识度。</p>
+<p><b class="k">你能抄的</b>你的题目也带上教材版本＋年级＋课题名，例如"——以岭南版七年级《构图》一课为例"。这是最便宜的"具体化"办法。</p>
+<p class="src">来源：广东教育学会 2025 年度学术讨论会论文集，见 theory.html。用"AI 中学美术 岭南版"到知网可搜到同类。</p>
+</div>
+
+<div class="warn">
+<p><b>国际那几条别乱用：</b>理论页那篇 Science Advances（293 人在线实验）是真的 Science 子刊，但它研究的是"短故事写作"，不是中小学美术课堂。写论文可引它的<b>结论倾向</b>（AI 让个体更好、集体更趋同），但别说"有 Science 论文证明 AI 对美术课堂如何"——那叫过度引用，审稿人一眼识破。</p>
+</div>
+
+<h2>⑥ 投稿前自检（10 条，逐条打勾）</h2>
+<div class="tpl">
+<p>□ 题目里有<b>具体环节/对象</b>，不是"赋能""核心素养"这种大词</p>
+<p>□ 摘要 150—250 字，含数据结果，不是背景介绍</p>
+<p>□ 引了至少 1 条 <b>2025—2026 年</b>的政策或指南</p>
+<p>□ 四条核心素养写对（初中）/ 五条（高中），没混用</p>
+<p>□ AI 只出现在"参照/对比/质疑"，没有"学生用AI交作业"</p>
+<p>□ 有前后测或对照数据，哪怕只是一张量规的均分变化</p>
+<p>□ 评分量规照片/数据表放进了附录</p>
+<p>□ 参考文献 5—10 条，GB/T 7714 格式，含近两年文献</p>
+<p>□ 投的期刊有 CN/ISSN、三大网可查（不是论文集/增刊）</p>
+<p>□ 期刊选题对上了它自己公布的 2026 重点方向</p>
+</div>
+
+<div class="note"><b>说明：</b>本页方法基于义务教育艺术课程标准（2022年版）、《中小学人工智能通识教育指南（2025年版）》、教育强国建设规划纲要（2024—2035年）、《美术教育研究》2026 重点选题、广东教育学会 2025 学术讨论会论文、Science Advances 2024 研究——均为 library 已有真实来源，逐条见各条"来源"。不编造论文，不承诺发表。</div>
+
+<div class="foot">
+ <a href="papers.html">去论文库找选题/期刊</a>
+ <a href="theory.html">看 2025-2026 理论前沿</a>
+ <a href="map.html">看研究趋势</a>
+ <a href="career.html">职称/绩效认定口径</a>
+</div>
+</main>
+</div>
+<div id="toast"></div>
+
+<script>
+(function(){
+ var $=function(s){return document.querySelector(s)};
+ function fillDate(){var d=new Date();$('#dt').textContent=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+ fillDate();
+ var toast=$('#toast'),tt;
+ function say(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},1600)}
+ document.querySelectorAll('.cp').forEach(function(b){b.addEventListener('click',function(){
+  var c=b.closest('.card'),t=c.innerText.replace(/复制\n?/,'').trim();
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){say('已复制')},function(){say('复制失败，请长按选择')})}
+  else{say('请长按选择文字复制')}
+ })});
+ var PRIMARY=[['index.html','首页','home'],['papers.html','科研','book'],['world.html','国际','globe'],['mindmap.html','导图','tree'],['pingke.html','评课','pen']];
+ var SECOND=[['papers.html','论文库'],['lab.html','科研实操台'],['world.html','国际库'],['mindmap.html','思维导图'],['theory.html','理论前沿'],['map.html','研究趋势'],['career.html','发表认定']];
+ var HERE='lab.html';
+ var ICON={home:'M3 11l9-8 9 8 M5 10v10h14V10',book:'M4 4.5h11a2 2 0 0 1 2 2V20H6a2 2 0 0 1-2-2z M4 4.5a2 2 0 0 1 2-2h9v2 M8 8h6 M8 12h6',
+  globe:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20 M2 12h20 M12 2c3 3 3 17 0 20 M12 2c-3 3-3 17 0 20',
+  tree:'M12 3v5 M12 8 5 13 M12 8l7 5 M5 13v4 M19 13v4 M3 17h4v4H3z M17 17h4v4h-4z M10 1h4v4h-4z',
+  pen:'M4 20h4L19 9l-4-4L4 16z M14 6l4 4'};
+ function svg(n){var d=ICON[n]||ICON.home;return '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>'}
+ function build(){
+  var nav=document.createElement('nav');nav.className='ubnav';
+  nav.innerHTML=PRIMARY.map(function(p){var isSci=p[1]==='科研';var on=(p[0]===HERE||isSci)?' on':'';
+   return '<a href="'+p[0]+'" class="'+on.trim()+'"><span class="ic">'+svg(p[2])+'</span><span>'+p[1]+'</span></a>'}).join('');
+  document.body.appendChild(nav);
+  var anchor=document.querySelector('header')||document.querySelector('main')||document.body.firstChild;
+  var bar=document.createElement('div');bar.className='ubtools';
+  bar.innerHTML=SECOND.map(function(s){var on=s[0]===HERE?' on':'';return '<a href="'+s[0]+'" class="'+on.trim()+'">'+s[1]+'</a>'}).join('');
+  if(anchor&&anchor!==document.body){anchor.insertAdjacentElement('afterend',bar)}else{document.body.insertBefore(bar,document.body.firstChild)}
+ }
+ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',build)}else{build()}
+})();
+</script>
+</body>
+</html>
