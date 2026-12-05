@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>课题作战室 · 从"转校级"到"区级结题"</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{
+ --ink:#3a2a18; --ink2:#6b5638; --ink3:#a08c6c;
+ --line:#4a2f18; --paper:#fdf6e5; --card:#fffdf6;
+ --yellow:#ffd964; --green:#cdeaa5; --blue:#c3e2f7; --red:#e05a3a;
+ --g:#2f7d4f;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);
+ font:16px/1.62 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+ padding:14px 0 40px;-webkit-font-smoothing:antialiased;
+ background-image:radial-gradient(rgba(74,47,24,.045) 1px,transparent 1px);background-size:14px 14px}
+main{max-width:620px;margin:0 auto;padding:0 16px}
+a{color:#8a5a2b}
+.top{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 10px}
+.back{font-size:12.5px;color:var(--ink3);text-decoration:none;font-weight:700}
+.who{font-size:12.5px;color:var(--ink3)}
+h1{font-size:23px;line-height:1.3;margin:6px 0 6px}
+.sub{font-size:13px;line-height:1.7;color:var(--ink2);margin:0 0 12px}
+.sub b{color:var(--ink)}
+
+/* 顶部 */
+.now{background:var(--ink);color:#fff7e6;border-radius:14px;padding:15px 15px 14px;margin:0 0 12px;
+ box-shadow:5px 5px 0 rgba(74,47,24,.22)}
+.now h2{margin:0 0 8px;font-size:14px;color:#ffd964;letter-spacing:.04em}
+.now p{margin:0 0 8px;font-size:13.5px;line-height:1.75}
+.now p:last-child{margin-bottom:0}
+.now b{color:#fff}
+.now .hl{color:#ffd964;font-weight:900}
+.now .tag{display:inline-block;font-size:10px;font-weight:900;background:var(--green);color:#243b12;
+ border-radius:5px;padding:1px 5px;margin-left:3px;vertical-align:1px}
+
+/* 进度 */
+.bar{background:#fffef9;border:2px solid rgba(74,47,24,.16);border-radius:11px;padding:9px 11px;margin:0 0 12px}
+.bar .bt{display:flex;justify-content:space-between;font-size:11.5px;font-weight:900;margin-bottom:6px}
+.bar .bt i{font-style:normal;color:var(--ink3);font-weight:700}
+.track{height:9px;background:#eee5d2;border-radius:999px;overflow:hidden}
+.track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#a9d47c,#5f9e33);border-radius:999px;transition:.35s}
+.bar .hint{font-size:11px;color:var(--ink3);margin-top:5px;line-height:1.5}
+
+/* 跳转 */
+.jump{position:sticky;top:0;z-index:6;background:var(--paper);display:flex;gap:6px;overflow-x:auto;
+ padding:7px 0 8px;margin:-2px 0 4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.jump::-webkit-scrollbar{display:none}
+.jump a{flex:0 0 auto;font-size:11.5px;font-weight:900;color:var(--ink);background:#fffef9;
+ border:2px solid rgba(74,47,24,.28);border-radius:999px;padding:4px 10px;text-decoration:none}
+.jump a:active{background:var(--yellow)}
+
+.card{scroll-margin-top:60px;background:var(--card);border:2.5px solid var(--line);border-radius:14px;
+ box-shadow:4px 4px 0 rgba(74,47,24,.14);padding:14px;margin:0 0 12px}
+.card h2{margin:0 0 3px;font-size:14.5px;font-weight:900;display:flex;align-items:center;gap:6px}
+.card .hint{margin:0 0 10px;font-size:11.5px;color:var(--ink3);line-height:1.6}
+.no{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;
+ background:var(--ink);color:#fff7e6;border-radius:7px;font-size:11.5px;flex:0 0 auto}
+
+/* 表格 */
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:7px 6px;border-bottom:1px solid #e8dfcc;text-align:left;line-height:1.5;vertical-align:top}
+th{font-size:11px;color:var(--ink3);font-weight:900;letter-spacing:.03em}
+td b{font-weight:900}
+tr:last-child td{border-bottom:0}
+.tw th:first-child,.tw td:first-child{white-space:nowrap}
+.fit td:nth-child(2){white-space:nowrap;font-weight:800}
+.sc{display:inline-block;font-size:9.5px;font-weight:900;border-radius:4px;padding:0 4px;white-space:nowrap}
+.sc.y{background:#e0eecb;color:#3f6b25} .sc.n{background:#fbdcd4;color:#a8381f}
+.sc.m{background:#ffeec2;color:#8a5a10}
+
+.law{border-left:3px solid var(--ink);padding:1px 0 1px 10px;margin:9px 0;font-size:12px;line-height:1.7;color:var(--ink2)}
+.law .lb{display:block;font-size:10.5px;font-weight:900;color:var(--ink3);letter-spacing:.04em;margin-bottom:1px}
+.law b{color:var(--ink);background:#fff3c9;padding:0 2px}
+
+.note{background:#fff8dc;border:1.5px dashed rgba(74,47,24,.28);border-radius:9px;padding:9px 10px;
+ font-size:11.5px;line-height:1.7;color:#5c4515;margin:9px 0}
+.note b{color:#3a2a18}
+.warn{background:#fdece7;border:1.5px solid #e8b7a8;border-radius:9px;padding:9px 10px;
+ font-size:11.5px;line-height:1.7;color:#8a2f18;margin:9px 0}
+.warn b{color:#5f1d0e}
+.ok{background:#eef6e3;border:1.5px solid #bcd79a;border-radius:9px;padding:9px 10px;
+ font-size:11.5px;line-height:1.7;color:#2c4018;margin:9px 0}
+
+.tagline{font-size:11.5px;font-weight:900;color:var(--ink);margin:13px 0 6px;
+ padding-left:8px;border-left:3px solid var(--yellow);letter-spacing:.02em}
+.tagline:first-child{margin-top:2px}
+
+/* 题目卡 */
+details.tp{border:2px solid rgba(74,47,24,.16);border-radius:10px;background:#fffef9;margin:0 0 7px;overflow:hidden}
+details.tp summary{list-style:none;cursor:pointer;padding:9px 10px;display:flex;gap:7px;align-items:flex-start}
+details.tp summary::-webkit-details-marker{display:none}
+.tp .tn{font-size:9.5px;font-weight:900;background:var(--ink);color:#ffd964;border-radius:4px;padding:1px 5px;flex:0 0 auto;margin-top:2px}
+.tp .tt{font-size:12.5px;font-weight:800;line-height:1.45;flex:1;padding-right:2px}
+.tp .tbadge{font-size:9.5px;font-weight:900;border-radius:4px;padding:1px 5px;flex:0 0 auto;margin-top:2px;
+ background:#e0eecb;color:#3f6b25;white-space:nowrap}
+.tp .tbadge.r{background:#ffeec2;color:#8a5a10}
+.tp[open] .tt{color:#7c3f14}
+.tp .tb{padding:0 10px 10px;border-top:1px dashed #e8dfcc;margin-top:2px;font-size:11.5px;line-height:1.72;color:var(--ink2)}
+.tp .tb p{margin:6px 0}
+.tp .tb b{color:var(--ink)}
+.tp .tb .lb2{display:inline-block;font-size:10px;font-weight:900;color:#7a6440;background:#f0e8d4;
+ border-radius:4px;padding:0 4px;margin-right:4px;vertical-align:1px}
+
+/* 栏目卡 */
+.kv{border:2px solid rgba(74,47,24,.14);border-radius:10px;padding:9px 10px;margin:0 0 7px;background:#fffef9}
+.kv .kh{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-bottom:3px}
+.kv .kn{font-size:12.5px;font-weight:900;flex:1;line-height:1.4}
+.kv .kw{font-size:9.5px;font-weight:900;background:#e7eef7;color:#2c5075;border-radius:4px;padding:1px 5px;white-space:nowrap}
+.kv .kl{font-size:11.5px;line-height:1.7;color:var(--ink2)}
+.kv .kl b{color:var(--ink)}
+.kv .tpl{font-size:11.5px;line-height:1.72;color:#3a5222;background:#eef6e3;border-radius:7px;padding:6px 8px;margin-top:5px}
+.kv .tpl .q{font-weight:900;font-size:10px;color:#2c4018;display:block;margin-bottom:1px}
+.kv .cut{font-size:11px;line-height:1.65;color:#8a2f18;margin-top:5px}
+.kv .cut b{color:#5f1d0e}
+
+/* 问答 */
+details.qa{border-bottom:1px dashed #e8dfcc;padding:0}
+details.qa summary{list-style:none;cursor:pointer;padding:8px 0;font-size:12.5px;font-weight:800;line-height:1.5;
+ display:flex;gap:6px;align-items:flex-start}
+details.qa summary::-webkit-details-marker{display:none}
+details.qa .qi{font-size:10px;font-weight:900;background:#f0e8d4;color:#7a6440;border-radius:4px;
+ padding:1px 5px;flex:0 0 auto;margin-top:2px}
+details.qa .qa-b{padding:0 0 9px 26px;font-size:11.5px;line-height:1.75;color:var(--ink2)}
+details.qa .qa-b b{color:var(--ink)}
+
+/* 任务 */
+.task{display:flex;gap:9px;padding:8px 0;border-top:1px dashed #e8dfcc}
+.task:first-of-type{border-top:0}
+.tk{flex:0 0 19px;width:19px;height:19px;margin-top:3px;border:2.5px solid rgba(74,47,24,.38);border-radius:5px;
+ background:#fffef9;cursor:pointer;display:flex;align-items:center;justify-content:center;
+ font-size:12px;color:transparent;font-weight:900;user-select:none;line-height:1}
+.tk.on{background:var(--green);border-color:var(--line);color:#2f7d4f}
+.task .c{flex:1;min-width:0}
+.task .n{font-size:12.5px;font-weight:800;line-height:1.45}
+.task .n em{font-style:normal;font-size:9.5px;font-weight:900;border-radius:5px;padding:1px 5px;margin-left:4px;
+ vertical-align:1px;background:#f0e8d4;color:#7a6440;white-space:nowrap;display:inline-block}
+.task .n em.hard{background:#fbdcd4;color:#a8381f}
+.task .d{font-size:11.5px;color:var(--ink2);line-height:1.6;margin-top:3px}
+.task.done .n{text-decoration:line-through;text-decoration-thickness:1.5px;color:#8a7a5f}
+.task.done .d{opacity:.5}
+
+/* 复制条 */
+.copy{display:flex;gap:6px;margin:8px 0 0}
+.cp{flex:1;font:inherit;font-size:11.5px;font-weight:900;padding:7px 8px;border-radius:8px;cursor:pointer;
+ border:2px solid var(--line);background:var(--yellow);color:#4a3010;box-shadow:2px 2px 0 rgba(74,47,24,.16)}
+.cp:active{transform:translate(1px,1px);box-shadow:1px 1px 0 rgba(74,47,24,.16)}
+.cp.ghost{background:#fffef9;box-shadow:none;font-weight:800;color:var(--ink2);border-color:rgba(74,47,24,.22)}
+.cpaste{font-size:10.5px;color:var(--g);font-weight:900;margin-top:5px;min-height:14px}
+
+/* 时间轴 */
+.tl{position:relative;padding-left:18px;margin:6px 0 0}
+.tl:before{content:"";position:absolute;left:5px;top:5px;bottom:5px;width:2px;background:#e8dfcc}
+.tl .it{position:relative;padding:0 0 11px}
+.tl .it:before{content:"";position:absolute;left:-17px;top:5px;width:9px;height:9px;border-radius:50%;
+ background:#fff;border:2.5px solid var(--line)}
+.tl .it.hot:before{background:var(--yellow)}
+.tl .it .tt{font-size:12.5px;font-weight:900;line-height:1.4}
+.tl .it .tt span{font-size:10px;color:var(--ink3);font-weight:800;margin-left:5px}
+.tl .it .dd{font-size:11.5px;color:var(--ink2);line-height:1.65;margin-top:2px}
+
+.foot{margin:16px 0 0;font-size:10.5px;color:var(--ink3);line-height:1.8;text-align:center}
+@media (max-width:430px){
+ h1{font-size:21px}
+ table{font-size:11.5px}
+ th,td{padding:6px 5px}
+}
+</style>
+</head>
+<body>
+<main>
+
+<div class="top">
+  <a class="back" href="index.html">‹ 回农场</a>
+  <span class="who">课题作战室</span>
+</div>
+
+<h1>课题作战室</h1>
+<p class="sub">这次全校只推上去 1 个，你被"接收为校级"。<b>名额问题不是能力问题</b>，但下一轮不能再靠运气——这一页把评审那 90 秒里看的东西，全部拆开给你。</p>
+
+<div class="now">
+  <h2>先认清一件事</h2>
+  <p>你报的是<span class="hl">青年教师专项</span>——这类专项全校名额常常只有 1 个，十几个人抢，中了是意外。<b>下一轮改报"一般课题"</b>，名额是专项的几倍，同样的本子命中率完全不同。</p>
+  <p>第二件事：校级<b>不算"县级以上"</b>，七选二第 1 项不认。所以校级这一年的价值不在职称，在于<span class="hl">攒研究基础</span>——2027 年 9 月拿它升区级，那时候你手上有数据、有课例、有论文，本子厚度跟这次不是一个量级。</p>
+  <p>这一页按这个顺序走：<b>先看评审怎么毙掉一份本子 → 再选一个能中的题 → 逐栏填 → 开题不被问倒 → 一年留痕 → 结题拿证</b>。</p>
+</div>
+
+<div class="bar">
+  <div class="bt"><span>本页进度</span><i id="pgtxt">0 / 0</i></div>
+  <div class="track"><i id="pgbar"></i></div>
+  <div class="hint">勾选存在这台设备上，下次打开还在。不用一次做完，按月份走。</div>
+</div>
+
+<div class="jump">
+  <a href="#s0">0 复盘</a><a href="#s1">1 选题</a><a href="#s2">2 申报书</a>
+  <a href="#s3">3 评分表</a><a href="#s4">4 开题</a><a href="#s5">5 过程</a>
+  <a href="#s6">6 结题</a><a href="#s7">7 挂名</a><a href="#s8">8 长出论文</a>
+</div>
+
+<!-- ============ 0 ============ -->
+<div class="card" id="s0">
+  <h2><span class="no">0</span>复盘：一份本子是怎么被毙掉的</h2>
+  <p class="hint">评审桌上一般几十上百份，每份平均看一到两分钟。这一两分钟里，评委只找三样东西。</p>
+
+  <div class="law">
+    <span class="lb">评审的三个问题（顺序固定）</span>
+    ① 这是不是一个<b>真问题</b>？ ② 这个人<b>凭什么</b>能做？ ③ 做完能<b>拿出什么</b>？
+  </div>
+
+  <p style="font-size:12.5px;color:var(--ink2);line-height:1.8;margin:8px 0 6px">三个问题任何一个答不上，本子就沉了。对照看一下常见写法和评委想看的写法：</p>
+
+  <table>
+    <tr><th style="width:76px">评委在找</th><th>容易沉底的写法</th><th>会被留下来的写法</th></tr>
+    <tr>
+      <td><b>真问题</b></td>
+      <td>"提高学生美术素养的研究"——大、空、人人都能写，看不出你具体要解决什么</td>
+      <td>"初中生在'欣赏·评述'课上只会说'好看''不好看'，说不出所以然"——具体到一个可观察的现象</td>
+    </tr>
+    <tr>
+      <td><b>凭什么</b></td>
+      <td>只写"本人热爱美术教育、有较强科研能力"</td>
+      <td>写"已上过 3 轮这个单元的课，积累了 120 份学生评述单，其中 41 份是典型样本"</td>
+    </tr>
+    <tr>
+      <td><b>拿出什么</b></td>
+      <td>"形成研究成果，撰写论文"</td>
+      <td>"1 套可复用的评述支架（4 个层级）+ 12 个课例 + 2 篇论文 + 1 份校本单元"</td>
+    </tr>
+  </table>
+
+  <div class="warn">
+    <b>这次最可能的三个原因，按可能性排：</b><br>
+    ① <b>名额</b>——专项全校就 1 个，这是主因，跟你本子质量关系不大；<br>
+    ② <b>类型选错</b>——专项名额最少，一般课题名额多，报错了赛道；<br>
+    ③ <b>本子缺"前期基础"</b>——青年教师最容易漏这一栏，评委看不到你能做的证据。<br>
+    <b>怎么确认：</b>问洪雅湘一句"这次全校报了几项、推了几项、评审有没有反馈意见"。有反馈就按反馈改，没反馈就按上面三条自查。
+  </div>
+
+  <div class="ok">
+    <b>一个反常识的判断：</b>你这次没中，反而让你下一轮更稳。因为校级这一年你能拿到"真实数据"——学生作品、前后测、课例录像。区级评审最认这个，而第一次申报的人恰恰没有。<b>校级不是降级，是给你一年时间攒证据。</b>
+  </div>
+
+  <div class="tagline">这次和下次的差别，就三行</div>
+  <table>
+    <tr><th style="width:70px">维度</th><th>这次（2026-09）</th><th>下次（2027-09 升区级）</th></tr>
+    <tr><td>赛道</td><td>青年教师专项，全校 1 个名额</td><td><b>一般课题</b>，名额多几倍</td></tr>
+    <tr><td>基础</td><td>从零开始写</td><td>有一年校级研究数据 + 结题证书</td></tr>
+    <tr><td>成果</td><td>只能承诺</td><td>能拿出已完成的课例和论文</td></tr>
+  </table>
+
+  <div class="task"><div class="tk" data-k="k0a">✓</div><div class="c">
+    <div class="n">问洪雅湘：全校报几项、推几项、有无评审反馈<em class="hard">本周</em></div>
+    <div class="d">这一句决定你按"名额问题"还是"本子问题"来准备。有反馈就要反馈原文。</div></div></div>
+  <div class="task"><div class="tk" data-k="k0b">✓</div><div class="c">
+    <div class="n">确认下一轮报"一般课题"，不是专项</div>
+    <div class="d">问一句"明年一般课题和专项各几个名额"，按名额多的报。</div></div></div>
+</div>
+
+<!-- ============ 1 ============ -->
+<div class="card" id="s1">
+  <h2><span class="no">1</span>选题：六个能直接报的题</h2>
+  <p class="hint">选题决定七成的命中率。下面六个都按"美术老师手上真有的材料"设计，点开看完整拆解。带 <span class="sc y">稳</span> 的是把握大的，<span class="sc m">冲</span> 的是加分多但要求高。</p>
+
+  <details class="tp">
+    <summary><span class="tn">01</span><span class="tt">初中美术"欣赏·评述"课中学生视觉素养的阶梯式培养研究</span><span class="tbadge">稳</span></summary>
+    <div class="tb">
+      <p><span class="lb2">真问题</span>学生看画只会说"好看/不好看"，说不出形式、语境、意图。这不是学生的问题，是课堂没给"说的工具"。</p>
+      <p><span class="lb2">研究内容</span>① 把"视觉素养"拆成 4 个可观察层级（描述—分析—解释—评价）；② 每层配一套课堂提问支架和评述单；③ 在 2 个班做三轮行动研究，看层级怎么往上走。</p>
+      <p><span class="lb2">方法</span>行动研究为主，辅以作品分析、课堂录像、学生评述单文本分析。</p>
+      <p><span class="lb2">成果</span>1 套四级评述支架 + 12 个课例 + 学生评述单样本册 + 2 篇论文。</p>
+      <p><span class="lb2">为什么能中</span>切口小、可测量、有课标依据（"欣赏·评述"是四大领域之一），且你每周都在上这个课，数据不用另找。</p>
+      <p><span class="lb2">风险</span>容易写成"经验总结"。必须做<b>前后对比</b>：开学第一周和期末各收一次评述单，同一批学生、同一幅画。</p>
+    </div>
+  </details>
+
+  <details class="tp">
+    <summary><span class="tn">02</span><span class="tt">地方文化资源融入初中美术校本课程的开发与实践——以宝安本地遗存为例</span><span class="tbadge">稳</span></summary>
+    <div class="tb">
+      <p><span class="lb2">真问题</span>教材里的案例离学生远，本地资源（古村落、麒麟舞、客家围屋、劳务工博物馆）就在门口，却没进课堂。</p>
+      <p><span class="lb2">研究内容</span>① 梳理可用的本地资源清单（实地走访 + 拍照 + 访谈）；② 开发 1 个单元 6 课时；③ 两轮实施与修订；④ 形成资源包。</p>
+      <p><span class="lb2">方法</span>田野调查 + 课程开发 + 案例研究。</p>
+      <p><span class="lb2">成果</span>1 套校本单元（教案、课件、学习单、评价表）+ 学生作品集 + 资源地图 + 2 篇论文。</p>
+      <p><span class="lb2">为什么能中</span>踩三个热点：地方课程、文化传承、跨学科。而且<b>田野材料只有你能拿到</b>，别人抄不走，这是最强的"研究基础"。</p>
+      <p><span class="lb2">风险</span>容易做成"带学生去参观"的活动记录。要有<b>课程结构</b>：目标—内容—实施—评价四件套齐全。</p>
+    </div>
+  </details>
+
+  <details class="tp">
+    <summary><span class="tn">03</span><span class="tt">大单元视角下初中美术"设计·应用"领域项目式学习的设计与实施</span><span class="tbadge">稳</span></summary>
+    <div class="tb">
+      <p><span class="lb2">真问题</span>"设计·应用"课容易上成手工课：学生按步骤做完，不知道为什么做、为谁做。</p>
+      <p><span class="lb2">研究内容</span>① 选一个真实情境（校园导视、班级文化墙、社区宣传）；② 按大单元设计 5–6 课时；③ 用项目式流程（入项—探究—制作—出项）实施；④ 用作品+过程档案评价。</p>
+      <p><span class="lb2">方法</span>设计研究（design-based research）+ 课例研究。</p>
+      <p><span class="lb2">成果</span>1 个大单元方案 + 学生真实产出（真挂在校园里的东西）+ 评价量规 + 2 篇论文。</p>
+      <p><span class="lb2">为什么能中</span>"大单元""项目式"是当前教研的关键词，评委熟悉、容易理解价值；产出物可见，结题时最有说服力。</p>
+      <p><span class="lb2">风险</span>项目式最容易"热闹但没学习"。评价量规必须前置，且要能证明学生真的学到了（前测后测）。</p>
+    </div>
+  </details>
+
+  <details class="tp">
+    <summary><span class="tn">04</span><span class="tt">初中美术过程性评价工具的开发与应用研究——以学习档案袋为例</span><span class="tbadge">稳</span></summary>
+    <div class="tb">
+      <p><span class="lb2">真问题</span>美术课打分靠印象，学生不知道好在哪、下次怎么改；家长也看不懂美术成绩。</p>
+      <p><span class="lb2">研究内容</span>① 设计档案袋结构（草稿—过程—终稿—反思）；② 开发 3 张评价工具（自评、互评、师评）；③ 在两个年级试用；④ 检验它对学习动机和作品质量的影响。</p>
+      <p><span class="lb2">方法</span>调查研究 + 准实验（对照班）+ 作品评分一致性检验。</p>
+      <p><span class="lb2">成果</span>1 套档案袋方案 + 3 张评价表 + 评分信度报告 + 2 篇论文。</p>
+      <p><span class="lb2">为什么能中</span>直接对应"评价改革"这个政策热点，且<b>有数据</b>（评分一致性、前后测），在社科评审里显得"像研究"。</p>
+      <p><span class="lb2">风险</span>工作量在数据整理。建议只做 2 个班，别铺开。</p>
+    </div>
+  </details>
+
+  <details class="tp">
+    <summary><span class="tn">05</span><span class="tt">跨学科主题学习在初中美术中的落地路径研究——以"美术+历史"为例</span><span class="tbadge r">冲</span></summary>
+    <div class="tb">
+      <p><span class="lb2">真问题</span>新课标要求各科用 10% 课时做跨学科主题学习，但美术老师不知道怎么跟别的科真正"跨"，最后变成"美术课讲点历史"。</p>
+      <p><span class="lb2">研究内容</span>① 找 3 个天然交叉点（如汉代画像砖、敦煌壁画、改革开放视觉史料）；② 与历史老师共同备课；③ 形成"双师共备—单师实施—联合评价"的流程；④ 提炼可复制路径。</p>
+      <p><span class="lb2">方法</span>协同行动研究 + 课例分析。</p>
+      <p><span class="lb2">成果</span>3 个跨学科课例 + 1 套协同备课流程 + 联合评价表 + 2 篇论文。</p>
+      <p><span class="lb2">为什么能中</span>政策刚需，学校层面也需要有人做出来。若能拉上历史老师，团队分和"学校支持"分都高。</p>
+      <p><span class="lb2">风险</span>跨学科最容易空。必须落到<b>具体课题</b>，不能只写"融合"。</p>
+    </div>
+  </details>
+
+  <details class="tp">
+    <summary><span class="tn">06</span><span class="tt">AI 绘画工具介入初中美术创作教学的边界与策略研究</span><span class="tbadge r">冲</span></summary>
+    <div class="tb">
+      <p><span class="lb2">真问题</span>学生已经在用 AI 出图交作业，老师要么全面禁止、要么放任，两头都不对。到底哪些环节能用、用到什么程度？</p>
+      <p><span class="lb2">研究内容</span>① 调查学生使用现状（问卷 + 作品比对）；② 设计"禁用 / 辅助 / 主导"三种课堂形态；③ 比较三种形态下的原创性与学习投入；④ 提炼使用边界与教学策略。</p>
+      <p><span class="lb2">方法</span>问卷调查 + 准实验 + 作品原创性评分。</p>
+      <p><span class="lb2">成果</span>1 份使用现状报告 + 3 种课型 + 1 份《AI 使用边界建议》+ 2 篇论文。</p>
+      <p><span class="lb2">为什么能中</span>最热的话题，评审也想知道答案。你有真实课堂，别人只有观点。</p>
+      <p><span class="lb2">风险</span><b>最容易写成技术展示。</b>核心必须是"教学问题"，不是"AI 多厉害"。另外要处理学术伦理（学生作品授权）。</p>
+    </div>
+  </details>
+
+  <div class="note">
+    <b>怎么选：</b>想要把握，选 01 或 02——材料你手上就有，不用等。<br>
+    想要一次拿两份成果（课题 + 校本课程/资源征集），选 02 或 03。<br>
+    想要下一轮直接冲市级，选 06，但必须先把"教学问题"写扎实。
+  </div>
+
+  <div class="task"><div class="tk" data-k="k1a">✓</div><div class="c">
+    <div class="n">定一个题，写下来一句话<em class="hard">12 月内</em></div>
+    <div class="d">格式：给【谁】上【什么内容】时，用【什么方法】，解决【什么具体问题】。写不出这一句，说明题还没想清。</div></div></div>
+  <div class="task"><div class="tk" data-k="k1b">✓</div><div class="c">
+    <div class="n">给这个题找 3 份"前期证据"</div>
+    <div class="d">学生作品、听课记录、问卷、聊天里学生说过的话都算。这是"凭什么"那一栏的弹药。</div></div></div>
+</div>
+
+<!-- ============ 2 ============ -->
+<div class="card" id="s2">
+  <h2><span class="no">2</span>申报书：十二栏逐栏写法</h2>
+  <p class="hint">每栏给你三样：评委看什么、可直接改的模板句、哪里会被扣分。字数是常见区间，以当年模板为准。</p>
+
+  <div class="kv">
+    <div class="kh"><span class="kn">① 课题名称</span><span class="kw">20–30 字</span></div>
+    <div class="kl"><b>看什么：</b>能不能一眼看出学段、学科、研究什么、怎么研究。名字太大直接减分。</div>
+    <div class="tpl"><span class="q">结构公式</span>学段学科 + 核心问题 + 方法/载体 + 研究</div>
+    <div class="kl" style="margin-top:5px"><b>可用：</b>《初中美术"欣赏·评述"课中学生视觉素养的阶梯式培养研究》<br><b>别用：</b>《初中美术教学中学生核心素养培养的研究》（大而空）、《美术课改新探》（不像课题）、《基于……的……的……的研究》（套娃）</div>
+    <div class="cut"><b>扣分：</b>名字里出现两个以上"基于"；出现"初探""浅谈""思考"——这类词在评审眼里等于"没想清"。</div>
+  </div>
+
+  <div class="kv">
+    <div class="kh"><span class="kn">② 关键词</span><span class="kw">3–5 个</span></div>
+    <div class="kl"><b>看什么：</b>是否与题目、内容一致。关键词是检索入口，也是评委判断你"懂不懂这个领域"的第一眼。</div>
+    <div class="tpl"><span class="q">写法</span>一个学科词（初中美术）+ 一个核心概念（视觉素养）+ 一个方法/载体（评述支架 / 行动研究）</div>
+    <div class="cut"><b>扣分：</b>关键词里塞"素质教育""新课改"这类大词；五个词全是同义反复。</div>
+  </div>
+
+  <div class="kv">
+    <div class="kh"><span class="kn">③ 研究背景与意义</span><span class="kw">600–900 字</span></div>
+    <div class="kl"><b>看什么：</b>有没有三层——政策要求、课标要求、你的现实痛点。三层缺一层，就显得"凭空想出来的"。</div>
+    <div class="tpl"><span class="q">三段模板</span>
+      第一段（政策）：《关于全面加强和改进新时代学校美育工作的意见》明确提出……，这为……提供了政策依据。<br>
+      第二段（课标）：《义务教育艺术课程标准（2022 年版）》在"欣赏·评述"领域要求……，但实践中……<br>
+      第三段（痛点）：我在 2026 年 9 月至 11 月的教学中发现，两个班共 96 名学生中，能对作品作出形式分析的仅 23 人……</div>
+    <div class="cut"><b>扣分：</b>只抄政策不发愁；痛点没有自己的数据；意义写成"有利于提高教学质量"这种谁都能说的话。</div>
+  </div>
+
+  <div class="kv">
+    <div class="kh"><span class="kn">④ 核心概念界定</span><span class="kw">300–500 字</span></div>
+    <div class="kl"><b>看什么：</b>有没有"引用权威 + 给出自己的操作定义"。只引权威是抄书，只给自己的是拍脑袋。</div>
+    <div class="tpl"><span class="q">模板</span>本研究中的"视觉素养"采用 XX（年份）的界定，指……。结合本研究对象，将其操作化为四个可观察层级：描述（说出看到什么）、分析（说出形式要素如何组织）、解释（说出可能的意图与语境）、评价（作出有依据的判断）。</div>
+    <div class="cut"><b>扣分：</b>界定了 5 个以上概念（说明没聚焦）；概念和后面的研究内容对不上。</div>
+  </div>
+
+  <div class="kv">
+    <div class="kh"><span class="kn">⑤ 国内外研究现状</span><span class="kw">800–1200 字</span></div>
+    <div class="kl"><b>看什么：</b>是不是"分类综述 + 指出空白"。这一段直接决定"创新性"得分，也是抄袭检测的高危区。</div>
+    <div class="tpl"><span class="q">四段结构</span>
+      1. 国外：视觉素养研究经历了从……到……的转向（引 3–5 篇）。<br>
+      2. 国内：主要集中在三方面——内涵界定、课程开发、评价工具（各引 2–3 篇）。<br>
+      3. 美术课堂层面：已有研究多聚焦……，较少关注……<br>
+      4. <b>综上</b>：已有研究在……方面已较充分，但在【你的切口】上仍显不足，本研究拟从……切入，弥补这一空白。</div>
+    <div class="cut"><b>扣分：</b>只罗列不评述（像参考文献列表）；没有最后那段"综上"；引的全是 10 年前的文章。</div>
+  </div>
+
+  <div class="kv">
+    <div class="kh"><span class="kn">⑥ 研究目标</span><span class="kw">3 条，每条 40 字内</span></div>
+    <div class="kl"><b>看什么：</b>动词开头、可检验。目标是"要达成什么"，不是"要做什么"。</div>
+    <div class="tpl"><span class="q">模板</span>① 形成一套适用于初中"欣赏·评述"课的四级评述支架；② 提炼三种可复制的课堂实施策略；③ 验证该支架对学生视觉素养的影响。</div>
+    <div class="cut"><b>扣分：</b>目标写成"提高学生素养"（无法检验）；目标 6 条以上（做不完）；目标和下面的内容不对应。</div>
+  </div>
+
+  <div class="kv">
+    <div class="kh"><span class="kn">⑦ 研究内容</span><span class="kw">3–4 块</span></div>
+    <div class="kl"><b>看什么：</b><b>与目标一一对应</b>。评委常拿笔在这两栏之间画线，对不上就减分。</div>
+    <div class="tpl"><span class="q">对应关系</span>目标①→内容一（支架开发）；目标②→内容二（课堂实施与策略提炼）；目标③→内容三（效果检验）。<br>写法：每块写"做什么 + 做到什么程度"，不要写"研究什么"。</div>
+    <div class="cut"><b>扣分：</b>内容块和目标数量不一致；某块内容大到能单独做一个课题。</div>
+  </div>
+
+  <div class="kv">
+    <div class="kh"><span class="kn">⑧ 研究方法</span><span class="kw">3–4 种</span></div>
+    <div class="kl"><b>看什么：</b>每种方法后面有没有"用在哪一块"。只列名字等于没写。</div>
+    <div class="tpl"><span class="q">模板</span>文献研究法（用于概念界定与现状综述）；行动研究法（用于内容二的三轮实施与修订）；作品分析法（用于内容三的效果检验，按四级量表评分）；访谈法（用于了解学生对支架的真实使用感受，每轮 8 人）。</div>
+    <div class="cut"><b>扣分：</b>列了"实验法"却没有对照班；列了"问卷法"却没有问卷设计说明。</div>
+  </div>
+
+  <div class="kv">
+    <div class="kh"><span class="kn">⑨ 研究步骤与进度</span><span class="kw">三阶段</span></div>
+    <div class="kl"><b>看什么：</b>时间是否合理、每阶段有没有产出物。</div>
+    <div class="tpl"><span class="q">模板</span>准备阶段（2027.10–2027.12）：文献、现状调查、支架初稿；实施阶段（2028.01–2028.06）：两轮课堂实施、每轮修订；总结阶段（2028.07–2028.09）：数据分析、成果整理、结题报告。</div>
+    <div class="cut"><b>扣分：</b>准备阶段占了一半时间；实施阶段只有 2 个月（一看就是编的）。</div>
+  </div>
+
+  <div class="kv">
+    <div class="kh"><span class="kn">⑩ 预期成果</span><span class="kw">具体到件数</span></div>
+    <div class="kl"><b>看什么：</b>能不能拿出来数。写"论文若干"是零分。</div>
+    <div class="tpl"><span class="q">模板</span>① 研究报告 1 份；② 论文 2 篇（1 篇投省级以上刊物，1 篇参加区论文评比）；③ 四级评述支架 1 套（含 4 张学习单）；④ 课例 12 个（含录像与教学设计）；⑤ 学生评述单样本册 1 本。</div>
+    <div class="cut"><b>扣分：</b>成果全是"论文"；成果与研究内容无关；承诺"出版专著"（做不到）。</div>
+  </div>
+
+  <div class="kv">
+    <div class="kh"><span class="kn">⑪ 保障条件</span><span class="kw">200–400 字</span></div>
+    <div class="kl"><b>看什么：</b>时间、资料、学校支持、本人基础。<b>这一栏是青年老师最容易漏的，也是"凭什么"的关键。</b></div>
+    <div class="tpl"><span class="q">模板</span>本人每周承担 12 课时美术教学，其中 6 课时为"欣赏·评述"领域，可直接作为研究现场；已积累 2026 学年学生评述单 120 份；学校图书馆可访问 CNKI；教研组每月一次集体备课可提供研讨支持；本人已完成区级课题 1 项（校级），具备基本研究经验。</div>
+    <div class="cut"><b>扣分：</b>只写"学校大力支持"；不提自己的课时和数据；写"经费充足"但没有预算。</div>
+  </div>
+
+  <div class="kv">
+    <div class="kh"><span class="kn">⑫ 参考文献</span><span class="kw">8–12 条</span></div>
+    <div class="kl"><b>看什么：</b>近 5 年占一半以上，必须有课标 + 2–3 篇本学科核心期刊。格式统一。</div>
+    <div class="tpl"><span class="q">构成建议</span>课标 1 条 + 政策文件 1 条 + 外文 2 条 + 本学科核心期刊 4 条 + 专著 2 条</div>
+    <div class="cut"><b>扣分：</b>全是网络文章；格式三种混用；引了但正文里没出现（评委真的会翻）。</div>
+  </div>
+
+  <div class="copy">
+    <button class="cp" id="cpTpl">复制"研究背景"模板</button>
+    <button class="cp ghost" id="cpTpl2">复制"保障条件"模板</button>
+  </div>
+  <div class="cpaste" id="cpmsg"></div>
+</div>
+
+<!-- ============ 3 ============ -->
+<div class="card" id="s3">
+  <h2><span class="no">3</span>评分表：分数是在哪里丢的</h2>
+  <p class="hint">区级课题评审一般按五个维度打分，合计 100。下面是常见权重，按它倒推你该把力气花在哪。</p>
+
+  <table class="tw">
+    <tr><th>维度</th><th style="width:44px">权重</th><th>评委看什么</th><th style="width:58px">你丢分处</th></tr>
+    <tr><td><b>选题价值</b></td><td>20</td><td>是否真问题、是否有政策/课标依据、是否有推广价值</td><td>题太大</td></tr>
+    <tr><td><b>论证设计</b></td><td>30</td><td>目标与内容是否对应、方法是否匹配、步骤是否可行</td><td>方法空</td></tr>
+    <tr><td><b>研究基础</b></td><td>20</td><td>前期成果、数据积累、本人经验</td><td><b>整块空白</b></td></tr>
+    <tr><td><b>团队保障</b></td><td>15</td><td>成员结构、分工、学校支持</td><td>只写自己</td></tr>
+    <tr><td><b>预期成果</b></td><td>15</td><td>是否具体、是否可验证、是否与研究内容匹配</td><td>写"若干"</td></tr>
+  </table>
+
+  <div class="note">
+    <b>最划算的三笔投入：</b><br>
+    ① <b>研究基础那 20 分</b>——把已有的学生作品、听课记录、评述单整理成一份"前期积累清单"附在本子后面。这一栏大多数人不写，写了就是净赚。<br>
+    ② <b>论证设计那 30 分</b>——把目标和内容做成一张对应表放在正文里，评委一眼就能对上，等于替他把分打了。<br>
+    ③ <b>预期成果那 15 分</b>——全部写件数，不写"若干"。
+  </div>
+
+  <div class="tagline">一张对应表，替评委省事</div>
+  <table>
+    <tr><th style="width:56px">研究内容</th><th>对应目标</th><th>产出物</th><th style="width:50px">时间</th></tr>
+    <tr><td>内容一</td><td>目标①</td><td>四级支架 + 4 张学习单</td><td>第 3 月</td></tr>
+    <tr><td>内容二</td><td>目标②</td><td>12 个课例 + 3 条策略</td><td>第 6 月</td></tr>
+    <tr><td>内容三</td><td>目标③</td><td>前后测数据 + 效果报告</td><td>第 10 月</td></tr>
+  </table>
+  <p style="font-size:11px;color:var(--ink3);line-height:1.6;margin:6px 0 0">把这张表原样放进申报书正文，标题写"研究内容与目标对应关系表"。</p>
+
+  <div class="task"><div class="tk" data-k="k3a">✓</div><div class="c">
+    <div class="n">做一张"前期积累清单"<em class="mine">我能帮你排版</em></div>
+    <div class="d">列：已有课例几个、学生作品几件、评述单几份、听课本几节、参加过的培训几次。有数字就行，别嫌少。</div></div></div>
+</div>
+
+<!-- ============ 4 ============ -->
+<div class="card" id="s4">
+  <h2><span class="no">4</span>开题：八个必被问到的问题</h2>
+  <p class="hint">开题会不是走过场，是专家帮你找漏洞。答不上来不丢人，但答得含糊会被要求"回去改"。点开看答法。</p>
+
+  <details class="qa"><summary><span class="qi">Q1</span>你这个研究，和"认真上好这门课"有什么区别？</summary>
+    <div class="qa-b"><b>答法：</b>上好课是目标，研究是<b>把"怎么上好"变成可复制的办法</b>。我这个研究要产出的是支架、量规和课例，别人拿去能用；而且我要证明它有效——有前后测，不是我说好就好。</div></details>
+
+  <details class="qa"><summary><span class="qi">Q2</span>你的研究对象到底是谁，样本多少？</summary>
+    <div class="qa-b"><b>答法：</b>八年级两个班，共 96 人，我每周给他们上 2 节课。选八年级是因为"欣赏·评述"在这个学段开始要求形式分析，正好是难点。另设一个平行班做对照。</div></details>
+
+  <details class="qa"><summary><span class="qi">Q3</span>你说的"视觉素养"怎么测？</summary>
+    <div class="qa-b"><b>答法：</b>不测抽象素养，测可观察的行为。用同一幅画，让学生写一段评述，按四级量表打分（描述/分析/解释/评价各 0–3 分）。两个评分者独立打分，算一致性。前后测用同一幅画、同一批学生。</div></details>
+
+  <details class="qa"><summary><span class="qi">Q4</span>一年时间够吗？</summary>
+    <div class="qa-b"><b>答法：</b>够，因为我做的是"小切口"。三轮实施都在常规课时里完成，不额外占时间；数据收集就嵌在课堂里（评述单本来就是作业）。真正花时间的是整理，我放在寒暑假。</div></details>
+
+  <details class="qa"><summary><span class="qi">Q5</span>你的创新点在哪？别人不是做过吗？</summary>
+    <div class="qa-b"><b>答法：</b>不否认有人做过"视觉素养"。我的不同在两点：<b>一是把素养拆成四级可操作的课堂支架</b>，不是停留在理念；<b>二是用本地学生样本做实证</b>，给出这个学段的具体常模。别人给的是框架，我给的是能直接用的工具。</div></details>
+
+  <details class="qa"><summary><span class="qi">Q6</span>成果怎么证明是你做的？</summary>
+    <div class="qa-b"><b>答法：</b>每份课例有日期、班级、教学设计、课堂录像片段；学生作品有原始照片和创作说明；评述单是学生手写原件。这些都在过程材料里，可以随时调阅。</div></details>
+
+  <details class="qa"><summary><span class="qi">Q7</span>成员分工是什么？</summary>
+    <div class="qa-b"><b>答法：</b>我主持，负责整体设计、课堂实施、数据整理；X 老师负责课例录像与剪辑；Y 老师负责评分一致性（第二评分者）。三人，每人都有明确产出，不是挂名。</div></details>
+
+  <details class="qa"><summary><span class="qi">Q8</span>如果学生不配合、课上不完怎么办？</summary>
+    <div class="qa-b"><b>答法：</b>已经想了两个预案。一是把支架嵌进原有单元，不增加课时；二是如果进度紧，优先保证"内容一"和"内容三"（支架和效果检验），"内容二"的课例数量从 12 个减到 8 个。研究可以缩，但不能停。</div></details>
+
+  <div class="warn"><b>开题会被问倒的最常见原因，不是不懂研究，是没准备"如果……怎么办"。</b>专家问预案，其实是在测你是不是真的想过这件事。准备三个"如果"就够了。</div>
+
+  <div class="task"><div class="tk" data-k="k4a">✓</div><div class="c">
+    <div class="n">把八个问题自己答一遍，录音听一遍</div>
+    <div class="d">听的时候注意：有没有"这个……那个……"超过 3 秒。卡住的地方就是你要补的地方。</div></div></div>
+</div>
+
+<!-- ============ 5 ============ -->
+<div class="card" id="s5">
+  <h2><span class="no">5</span>过程：一年四个节点，每个节点交什么</h2>
+  <p class="hint">课题不是结题时才做，是每个月都在留痕。结题被卡，九成是"过程材料拿不出来"。</p>
+
+  <div class="tl">
+    <div class="it hot"><div class="tt">第 1 月 · 开题<span>交：开题报告 + 开题论证记录</span></div>
+      <div class="dd">开题报告不是申报书的复制，要写"听了专家意见后改了什么"。改动清单单独一页，最能体现态度。</div></div>
+    <div class="it"><div class="tt">第 3–4 月 · 第一轮实施<span>交：课例 4 个 + 学生作品 + 评述单</span></div>
+      <div class="dd">每节课后当天写 200 字教学反思，别攒。攒到最后全是"效果良好"这种废话。</div></div>
+    <div class="it hot"><div class="tt">第 6 月 · 中期<span>交：中期报告 + 阶段性成果 + 问题清单</span></div>
+      <div class="dd">中期报告一定要写"遇到了什么问题、怎么调的"。全写顺利的，专家反而不信。</div></div>
+    <div class="it"><div class="tt">第 8–10 月 · 第二轮实施 + 数据<span>交：修订后的课例 + 前后测数据</span></div>
+      <div class="dd">这一轮是"修订版"，要能看出跟第一轮的区别。两轮一模一样，等于没做行动研究。</div></div>
+    <div class="it hot"><div class="tt">第 12 月 · 结题<span>交：结题报告 + 成果主件 + 附件</span></div>
+      <div class="dd">提前 3 个月开始整理。结题材料是"组装"，不是"现写"。</div></div>
+  </div>
+
+  <div class="tagline">留痕清单：这六样，每月存一次</div>
+  <table>
+    <tr><th style="width:70px">材料</th><th>怎么留</th><th style="width:56px">频次</th></tr>
+    <tr><td>课堂照片</td><td>每个课例 3 张：学生创作、作品全景、教师指导</td><td>每课</td></tr>
+    <tr><td>学生作品</td><td>拍原图 + 记班级姓名 + 一句话创作说明</td><td>每单元</td></tr>
+    <tr><td>评述单</td><td>原件收齐，按学号排序，扫描成一份 PDF</td><td>每轮</td></tr>
+    <tr><td>教学反思</td><td>当天 200 字，写在同一个文档里，按月分节</td><td>每课</td></tr>
+    <tr><td>研讨记录</td><td>科组活动拍签到表 + 记 3 条要点</td><td>每月</td></tr>
+    <tr><td>数据表</td><td>一个 Excel，两轮评分都录进去，别用纸</td><td>每轮</td></tr>
+  </table>
+
+  <div class="note"><b>一个省力办法：</b>建一个手机相册叫"课题"，每次上完课把照片丢进去。结题时按月份导出，过程材料半小时就齐了。<b>别指望事后补——事后补的照片，日期是假的，专家看得出来。</b></div>
+
+  <div class="task"><div class="tk" data-k="k5a">✓</div><div class="c">
+    <div class="n">手机建一个"课题"相册，今天开始丢照片</div>
+    <div class="d">这一步花 30 秒，能省掉结题时两周的翻找。</div></div></div>
+  <div class="task"><div class="tk" data-k="k5b">✓</div><div class="c">
+    <div class="n">建一个 Excel：学生编号 / 前测四维分 / 后测四维分</div>
+    <div class="d">现在建好，每轮往里填。等结题再建，数据已经丢了。</div></div></div>
+</div>
+
+<!-- ============ 6 ============ -->
+<div class="card" id="s6">
+  <h2><span class="no">6</span>结题：七样材料 + 报告结构</h2>
+  <p class="hint">结题不过，前面一年白做。这一节按"装订顺序"排，照着装就不会漏。</p>
+
+  <table class="tw fit">
+    <tr><th style="width:22px">#</th><th style="width:92px">材料</th><th>要点</th></tr>
+    <tr><td>1</td><td>结题申请书</td><td>盖学校公章，日期早于截止日</td></tr>
+    <tr><td>2</td><td><b>结题报告</b></td><td>正文 8000–15000 字，结构见下</td></tr>
+    <tr><td>3</td><td>成果主件</td><td>论文、校本课程、资源包，<b>选最硬的 1–2 件</b></td></tr>
+    <tr><td>4</td><td>成果附件</td><td>课例、学生作品集、活动照片，编号与报告对应</td></tr>
+    <tr><td>5</td><td>过程材料</td><td>开题、中期、研讨记录、听课记录</td></tr>
+    <tr><td>6</td><td>经费决算</td><td>有就填，没有写"无经费"</td></tr>
+    <tr><td>7</td><td>鉴定意见表</td><td>专家签字，<b>这张纸是结题证书的前置</b></td></tr>
+  </table>
+
+  <div class="tagline">结题报告的六章，各写多少字</div>
+  <table>
+    <tr><th style="width:64px">章节</th><th style="width:52px">字数</th><th>写什么</th></tr>
+    <tr><td>一 问题的提出</td><td>1200</td><td>背景、痛点、研究问题。可直接用申报书第③栏，但要补"一年后的今天问题变了吗"</td></tr>
+    <tr><td>二 研究设计</td><td>1500</td><td>目标、内容、方法、对象。写"实际怎么做的"，不是"计划怎么做"</td></tr>
+    <tr><td>三 研究过程</td><td>3000</td><td><b>两轮实施分开写</b>，每轮写：做了什么、学生什么反应、发现什么问题、怎么改</td></tr>
+    <tr><td>四 结果与分析</td><td>3000</td><td>数据 + 作品 + 案例。每个结论后面必须有证据</td></tr>
+    <tr><td>五 结论与反思</td><td>1200</td><td>三条结论 + 两条不足 + 一条后续方向</td></tr>
+    <tr><td>六 参考文献</td><td>—</td><td>与正文一一对应</td></tr>
+  </table>
+
+  <div class="warn"><b>最容易被退回的一处：</b>第四章只有结论没有数据。写"学生的视觉素养明显提高"是无效结论，必须写"四级量表均分从前测 1.42 提升到后测 2.18，其中'解释'维度提升最大（+0.94）"。</div>
+
+  <div class="ok"><b>一个取巧但正当的做法：</b>结题报告的第四章，改一改就是论文。数据、案例、结论都是现成的，只需要换成论文的语体、补一段文献对话。<b>所以课题和论文不是两件事，是一件。</b></div>
+
+  <div class="task"><div class="tk" data-k="k6a">✓</div><div class="c">
+    <div class="n">把七样材料建成七个文件夹，先占位</div>
+    <div class="d">空文件夹放那儿，你会不自觉地往里填。这是最有效的项目管理技巧。</div></div></div>
+</div>
+
+<!-- ============ 7 ============ -->
+<div class="card" id="s7">
+  <h2><span class="no">7</span>挂名：一页纸让对方答应</h2>
+  <p class="hint">如果这一轮必须补一个"县级以上课题参与人"，这是唯一的路。核心不是求人，是<b>你正好能补上他缺的东西</b>。</p>
+
+  <div class="law"><span class="lb">为什么对方会答应</span>
+    课题结题要交<b>论文</b>和<b>成果</b>，这两样正是大多数主持人的短板。你能出论文、能出课例、能写材料——这是交换。
+  </div>
+
+  <div class="kv">
+    <div class="kh"><span class="kn">给他看的一页纸（可直接截图发微信）</span></div>
+    <div class="kl" style="line-height:1.85;margin-top:5px">
+      <b>我能提供的</b><br>
+      ① 结题需要的论文 1 篇（我主笔，署你我）<br>
+      ② 美术/跨学科部分的课例与资源包<br>
+      ③ 开题、中期、结题三份材料的文字整理<br><br>
+      <b>我需要的</b><br>
+      ① 课题组前 6 名（结题证书上要有名字）<br>
+      ② 结题时间在 2027 年 5 月前<br><br>
+      <b>我的时间承诺</b><br>
+      每月 4 小时，集中在周末；关键节点（开题、中期、结题）各留 2 天。
+    </div>
+  </div>
+
+  <div class="copy">
+    <button class="cp" id="cpJoin">复制这段话术</button>
+  </div>
+  <div class="cpaste" id="cpmsg2"></div>
+
+  <div class="tagline">三句话术，按关系远近选</div>
+  <table class="tw">
+    <tr><th style="width:62px">对象</th><th>怎么说</th></tr>
+    <tr><td>同科组</td><td>"X 老师，您那个课题结题要交论文吧？我正好在写美术跨学科这块，能不能并进去，我出一篇，署咱们俩。"</td></tr>
+    <tr><td>不同科</td><td>"X 老师，我在准备职称，缺一个区级课题的参与人。我看您课题里有'资源开发'这块，美术的图我能做，还能出课例。能不能把我加进前 6？"</td></tr>
+    <tr><td>不熟</td><td>先找科研处："洪老师，全校在研的区级课题里，有没有 2027 年上半年能结题、又缺人手的？您帮我说一句比我直接找管用。"</td></tr>
+  </table>
+
+  <div class="warn">
+    <b>三个必须当场问清的：</b><br>
+    ① 立项是<b>区级</b>还是校级？（校级无效）<br>
+    ② 结题时间<b>具体到月</b>，能不能早于 2027 年 5 月？<br>
+    ③ 我现在加进去，<b>结题证书上会不会有我</b>？（口头答应不算，要看课题变更备案）
+  </div>
+
+  <div class="note"><b>如果三条都谈不成：</b>别在课题上耗。把第 4 项（论文 2 篇）做满——那一条本来就不需要课题。法条里"2 篇"只要 1 篇见刊或宣读，另一篇独立完成即可。<b>七选二只要中两项，你不一定非得靠课题。</b></div>
+
+  <div class="task"><div class="tk" data-k="k7a">✓</div><div class="c">
+    <div class="n">列出 3 个可能的主持人，本周约 1 个</div>
+    <div class="d">从"2026 年上半年立项、2027 年上半年结题"的那批里找。先问科研处要名单。</div></div></div>
+</div>
+
+<!-- ============ 8 ============ -->
+<div class="card" id="s8">
+  <h2><span class="no">8</span>一鱼两吃：课题怎么长出两篇论文</h2>
+  <p class="hint">课题的三块内容，天然对应三篇论文。这不是硬凑，是研究本身的副产品。</p>
+
+  <table>
+    <tr><th style="width:76px">课题内容</th><th>能写的论文</th><th style="width:56px">投哪</th></tr>
+    <tr><td>内容一<br>支架开发</td><td>《初中美术"欣赏·评述"课堂支架的四级建构》——偏教学设计，讲支架怎么设计、每级什么特征</td><td>学科教学刊</td></tr>
+    <tr><td>内容二<br>课堂实施</td><td>《从"好看"到"为什么好"：一次行动研究的三轮修订》——偏课例研究，讲三轮怎么改、学生怎么变</td><td>学科教学刊</td></tr>
+    <tr><td>内容三<br>效果检验</td><td>《初中生视觉素养的测评与提升：基于 96 名学生的实证》——偏实证，有数据有量表</td><td>学报/评价类</td></tr>
+  </table>
+
+  <div class="note">
+    <b>顺序建议：</b>先写内容三（有数据、最容易成），投出去；再把内容二改成育人视角的一篇（写学生怎么从"不敢说"到"愿意说"，正好对上职称要的"育人"那篇）；内容一留作结题主件，不用发表。<br>
+    <b>这样一次研究，同时满足：结题要的成果 + 职称要的 2 篇（1 篇发表 + 1 篇育人）。</b>
+  </div>
+
+  <div class="tagline">同一批材料，三种用法</div>
+  <table>
+    <tr><th style="width:76px">材料</th><th>课题里</th><th>论文里</th></tr>
+    <tr><td>学生评述单</td><td>过程材料附件</td><td>论文的质性证据（引用原话）</td></tr>
+    <tr><td>四级量表分数</td><td>第四章数据</td><td>论文的量化结果（做表做图）</td></tr>
+    <tr><td>课例录像</td><td>成果附件</td><td>论文的教学片段分析</td></tr>
+    <tr><td>三轮修订记录</td><td>第三章过程</td><td>论文的"研究发现"</td></tr>
+  </table>
+
+  <div class="task"><div class="tk" data-k="k8a">✓</div><div class="c">
+    <div class="n">给课题的三块内容各起一个论文标题</div>
+    <div class="d">起不出来，说明这块内容还不够具体，回去再想。</div></div></div>
+  <div class="task"><div class="tk" data-k="k8b">✓</div><div class="c">
+    <div class="n">确定先写哪一篇（建议：有数据的那篇）<em class="mine">我能帮你搭骨架</em></div>
+    <div class="d">先写最容易成的，拿到第一个"已投稿"再写第二篇，心态完全不一样。</div></div></div>
+</div>
+
+<div class="foot">
+  依据：粤人社规〔2022〕30 号第四十三条 · 学校科研处 2026-09/11 通知原文 · 广东省课题管理常规<br>
+  申报书栏目与字数为常见区间，以当年下发的模板为准 · 版本 v174 · 2026-12-05
+</div>
+
+</main>
+
+<script>
+(function(){
+  var KEY='keti_v1';
+  var st={};
+  try{ st=JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ st={}; }
+
+  var tks=[].slice.call(document.querySelectorAll('.tk'));
+
+  function paint(){
+    var done=0;
+    tks.forEach(function(el){
+      var k=el.getAttribute('data-k');
+      var on=!!st[k];
+      el.classList.toggle('on',on);
+      var t=el.closest('.task');
+      if(t) t.classList.toggle('done',on);
+      if(on) done++;
+    });
+    document.getElementById('pgtxt').textContent=done+' / '+tks.length;
+    document.getElementById('pgbar').style.width=(tks.length? (done/tks.length*100):0)+'%';
+  }
+
+  tks.forEach(function(el){
+    el.addEventListener('click',function(){
+      var k=el.getAttribute('data-k');
+      st[k]=!st[k];
+      try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(e){}
+      paint();
+    });
+  });
+
+  paint();
+
+  // 复制
+  var TPL_BG='【研究背景与意义】\n\n一、政策依据\n《关于全面加强和改进新时代学校美育工作的意见》明确提出，要“以美育人、以文化人”，把美育纳入各级各类学校人才培养全过程。这为在课堂层面落实美育提供了政策依据。\n\n二、课标要求\n《义务教育艺术课程标准（2022 年版）》在“欣赏·评述”学习领域提出，学生应能“对美术作品和美术现象进行观察、描述和分析”，并“表达自己的感受与认识”。但课标只给了方向，没有给出课堂可操作的路径。\n\n三、现实问题\n2026 年 9 月至 11 月，我在八年级两个班（共 96 人）的教学中发现：面对同一幅作品，能作出形式分析的仅 23 人（24.0%），能说出创作意图与语境的仅 9 人（9.4%），其余多停留在“好看”“不好看”“看不懂”三类判断。这不是学生审美能力不足，而是课堂没有提供“如何看、如何说”的工具。\n\n四、研究意义\n理论上，本研究尝试把“视觉素养”这一抽象概念拆解为可观察、可教学的四个层级；实践上，形成一套可直接使用的评述支架与课例，供同类学校参考。';
+
+  var TPL_BZ='【保障条件】\n\n一、时间保障\n本人每周承担 12 课时美术教学，其中 6 课时为“欣赏·评述”领域，可直接作为研究现场。每周可保证 4 小时用于文献阅读与数据整理，寒暑假各集中 10 天用于阶段性总结。\n\n二、资料与数据基础\n已积累 2026 学年学生评述单 120 份、课例教学设计 8 份、课堂录像片段 6 段。学校图书馆可访问中国知网，可满足文献检索需要。\n\n三、学校支持\n学校教研组每月组织一次集体备课，可为研究提供研讨支持；教务处同意在排课时保持研究班级的稳定性；学校对课题研究提供必要的打印、录像设备支持。\n\n四、本人研究基础\n本人已完成校级课题 1 项，熟悉课题申报、开题、中期与结题的完整流程；近三年参加区级教研活动 12 次，具备基本的研究设计与数据处理能力。';
+
+  var TPL_JOIN='X 老师，您好。我在准备明年的职称材料，七选二里“县级以上课题”这一项还缺一个参与人。我看了您主持的课题，结题需要论文和成果，这两块我正好能补：\n\n1. 结题需要的论文我可以主笔 1 篇，署咱们两位；\n2. 美术、跨学科部分的课例和资源包我来做；\n3. 开题、中期、结题三份材料的文字整理我也可以承担。\n\n我这边每月能保证 4 小时，集中在周末，关键节点各留 2 天。\n\n想请问两件事：一是您的课题是区级还是校级立项？二是预计什么时候结题、能不能在 2027 年 5 月前完成？如果时间合适，能不能把我列进课题组前 6 位？谢谢您！';
+
+  function bind(btnId,text,msgId){
+    var b=document.getElementById(btnId), m=document.getElementById(msgId);
+    if(!b) return;
+    b.addEventListener('click',function(){
+      function done(){ if(m){ m.textContent='已复制，去粘贴'; setTimeout(function(){ m.textContent=''; },2600); } }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+      } else { fallback(); }
+      function fallback(){
+        var ta=document.createElement('textarea');
+        ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.select();
+        try{ document.execCommand('copy'); done(); }catch(e){ if(m) m.textContent='复制失败，请长按选择'; }
+        document.body.removeChild(ta);
+      }
+    });
+  }
+  bind('cpTpl',TPL_BG,'cpmsg');
+  bind('cpTpl2',TPL_BZ,'cpmsg');
+  bind('cpJoin',TPL_JOIN,'cpmsg2');
+})();
+</script>
+</body>
+</html>

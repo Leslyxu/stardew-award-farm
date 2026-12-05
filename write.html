@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>论文写作台 · 从空白到投出去</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{
+ --ink:#3a2a18; --ink2:#6b5638; --ink3:#a08c6c;
+ --line:#4a2f18; --paper:#fdf6e5; --card:#fffdf6;
+ --yellow:#ffd964; --green:#cdeaa5; --blue:#c3e2f7; --red:#e05a3a;
+ --g:#2f7d4f;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);
+ font:16px/1.62 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+ padding:14px 0 40px;-webkit-font-smoothing:antialiased;
+ background-image:radial-gradient(rgba(74,47,24,.045) 1px,transparent 1px);background-size:14px 14px}
+main{max-width:620px;margin:0 auto;padding:0 16px}
+a{color:#8a5a2b}
+.top{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 10px}
+.back{font-size:12.5px;color:var(--ink3);text-decoration:none;font-weight:700}
+.who{font-size:12.5px;color:var(--ink3)}
+h1{font-size:23px;line-height:1.3;margin:6px 0 6px}
+.sub{font-size:13px;line-height:1.7;color:var(--ink2);margin:0 0 12px}
+.sub b{color:var(--ink)}
+
+.now{background:var(--ink);color:#fff7e6;border-radius:14px;padding:15px 15px 14px;margin:0 0 12px;
+ box-shadow:5px 5px 0 rgba(74,47,24,.22)}
+.now h2{margin:0 0 8px;font-size:14px;color:#ffd964;letter-spacing:.04em}
+.now p{margin:0 0 8px;font-size:13.5px;line-height:1.75}
+.now p:last-child{margin-bottom:0}
+.now b{color:#fff}
+.now .hl{color:#ffd964;font-weight:900}
+
+.jump{position:sticky;top:0;z-index:6;background:var(--paper);display:flex;gap:6px;overflow-x:auto;
+ padding:7px 0 8px;margin:-2px 0 4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.jump::-webkit-scrollbar{display:none}
+.jump a{flex:0 0 auto;font-size:11.5px;font-weight:900;color:var(--ink);background:#fffef9;
+ border:2px solid rgba(74,47,24,.28);border-radius:999px;padding:4px 10px;text-decoration:none}
+.jump a:active{background:var(--yellow)}
+
+.card{scroll-margin-top:60px;background:var(--card);border:2.5px solid var(--line);border-radius:14px;
+ box-shadow:4px 4px 0 rgba(74,47,24,.14);padding:14px;margin:0 0 12px}
+.card h2{margin:0 0 3px;font-size:14.5px;font-weight:900;display:flex;align-items:center;gap:6px}
+.card .hint{margin:0 0 10px;font-size:11.5px;color:var(--ink3);line-height:1.6}
+.no{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;
+ background:var(--ink);color:#fff7e6;border-radius:7px;font-size:11.5px;flex:0 0 auto}
+
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:7px 6px;border-bottom:1px solid #e8dfcc;text-align:left;line-height:1.5;vertical-align:top}
+th{font-size:11px;color:var(--ink3);font-weight:900;letter-spacing:.03em}
+td b{font-weight:900}
+tr:last-child td{border-bottom:0}
+.tw th:first-child,.tw td:first-child{white-space:nowrap}
+.wt td:nth-child(2){white-space:nowrap}
+.sc{display:inline-block;font-size:9.5px;font-weight:900;border-radius:4px;padding:0 4px;white-space:nowrap}
+.sc.y{background:#e0eecb;color:#3f6b25} .sc.n{background:#fbdcd4;color:#a8381f}
+.sc.m{background:#ffeec2;color:#8a5a10}
+
+.law{border-left:3px solid var(--ink);padding:1px 0 1px 10px;margin:9px 0;font-size:12px;line-height:1.7;color:var(--ink2)}
+.law .lb{display:block;font-size:10.5px;font-weight:900;color:var(--ink3);letter-spacing:.04em;margin-bottom:1px}
+.law b{color:var(--ink);background:#fff3c9;padding:0 2px}
+
+.note{background:#fff8dc;border:1.5px dashed rgba(74,47,24,.28);border-radius:9px;padding:9px 10px;
+ font-size:11.5px;line-height:1.7;color:#5c4515;margin:9px 0}
+.note b{color:#3a2a18}
+.warn{background:#fdece7;border:1.5px solid #e8b7a8;border-radius:9px;padding:9px 10px;
+ font-size:11.5px;line-height:1.7;color:#8a2f18;margin:9px 0}
+.warn b{color:#5f1d0e}
+.ok{background:#eef6e3;border:1.5px solid #bcd79a;border-radius:9px;padding:9px 10px;
+ font-size:11.5px;line-height:1.7;color:#2c4018;margin:9px 0}
+
+.tagline{font-size:11.5px;font-weight:900;color:var(--ink);margin:13px 0 6px;
+ padding-left:8px;border-left:3px solid var(--yellow);letter-spacing:.02em}
+.tagline:first-child{margin-top:2px}
+
+/* 选题 tab */
+.tabs{display:flex;gap:6px;margin:0 0 10px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;font:inherit;font-size:11.5px;font-weight:900;padding:6px 10px;border-radius:9px;cursor:pointer;
+ border:2px solid rgba(74,47,24,.22);background:#fffef9;color:var(--ink2)}
+.tab.on{background:var(--ink);color:#ffd964;border-color:var(--ink)}
+.pane{display:none}
+.pane.on{display:block}
+
+.pane .pt{font-size:13.5px;font-weight:900;line-height:1.5;margin:2px 0 4px}
+.pane .pm{font-size:11px;color:var(--ink3);margin:0 0 8px;line-height:1.6}
+.blk{border:2px solid rgba(74,47,24,.14);border-radius:10px;background:#fffef9;padding:9px 10px;margin:0 0 7px}
+.blk .bh{font-size:11px;font-weight:900;color:#7a6440;letter-spacing:.04em;margin-bottom:4px}
+.blk .bd{font-size:11.5px;line-height:1.78;color:var(--ink2)}
+.blk .bd b{color:var(--ink)}
+.blk .bd .q{color:#3a5222;background:#eef6e3;border-radius:5px;padding:0 3px}
+
+/* 复制 */
+.copy{display:flex;gap:6px;margin:9px 0 0}
+.cp{flex:1;font:inherit;font-size:11.5px;font-weight:900;padding:8px;border-radius:8px;cursor:pointer;
+ border:2px solid var(--line);background:var(--yellow);color:#4a3010;box-shadow:2px 2px 0 rgba(74,47,24,.16)}
+.cp:active{transform:translate(1px,1px);box-shadow:1px 1px 0 rgba(74,47,24,.16)}
+.cp.ghost{background:#fffef9;box-shadow:none;font-weight:800;color:var(--ink2);border-color:rgba(74,47,24,.22)}
+.cpaste{font-size:10.5px;color:var(--g);font-weight:900;margin-top:5px;min-height:14px}
+
+/* 任务 */
+.task{display:flex;gap:9px;padding:8px 0;border-top:1px dashed #e8dfcc}
+.task:first-of-type{border-top:0}
+.tk{flex:0 0 19px;width:19px;height:19px;margin-top:3px;border:2.5px solid rgba(74,47,24,.38);border-radius:5px;
+ background:#fffef9;cursor:pointer;display:flex;align-items:center;justify-content:center;
+ font-size:12px;color:transparent;font-weight:900;user-select:none;line-height:1}
+.tk.on{background:var(--green);border-color:var(--line);color:#2f7d4f}
+.task .c{flex:1;min-width:0}
+.task .n{font-size:12.5px;font-weight:800;line-height:1.45}
+.task .n em{font-style:normal;font-size:9.5px;font-weight:900;border-radius:5px;padding:1px 5px;margin-left:4px;
+ vertical-align:1px;background:#f0e8d4;color:#7a6440;white-space:nowrap;display:inline-block}
+.task .d{font-size:11.5px;color:var(--ink2);line-height:1.6;margin-top:3px}
+.task.done .n{text-decoration:line-through;text-decoration-thickness:1.5px;color:#8a7a5f}
+.task.done .d{opacity:.5}
+
+/* 工具 */
+.tool textarea{width:100%;min-height:130px;font:inherit;font-size:12.5px;line-height:1.7;padding:9px 10px;
+ border:2px solid rgba(74,47,24,.22);border-radius:9px;background:#fffef9;color:var(--ink);resize:vertical}
+.tool textarea:focus{outline:none;border-color:var(--line)}
+.tres{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:8px}
+.tr{background:#fffef9;border:2px solid rgba(74,47,24,.14);border-radius:9px;padding:7px 6px;text-align:center}
+.tr .v{font-size:17px;font-weight:900;line-height:1.15;font-variant-numeric:tabular-nums}
+.tr .l{font-size:9.5px;color:var(--ink3);margin-top:1px;white-space:nowrap}
+.tbar{height:7px;background:#eee5d2;border-radius:999px;overflow:hidden;margin-top:8px}
+.tbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#a9d47c,#5f9e33);transition:.3s}
+.tmsg{font-size:11px;color:var(--ink2);line-height:1.6;margin-top:6px}
+
+.foot{margin:16px 0 0;font-size:10.5px;color:var(--ink3);line-height:1.8;text-align:center}
+@media (max-width:430px){
+ h1{font-size:21px}
+ table{font-size:11.5px}
+ th,td{padding:6px 5px}
+ .tres{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<main>
+
+<div class="top">
+  <a class="back" href="index.html">‹ 回农场</a>
+  <span class="who">论文写作台</span>
+</div>
+
+<h1>论文写作台</h1>
+<p class="sub">选题定了，接下来是<b>怎么把 5000 字写出来</b>。这一页给的是骨架、句式和一个字数工具——不是让你从空白页开始想。</p>
+
+<div class="now">
+  <h2>写论文的三个反直觉</h2>
+  <p><b>① 不要从引言开始写。</b>先写正文第二节（你最有话说的地方），最后写引言和摘要。顺序反了，会在第一段卡三天。</p>
+  <p><b>② 5000 字不是"写满"，是"分完"。</b>五块各 1000 字，一天写一块，五天初稿。听起来慢，其实比"憋一周写不出来"快得多。</p>
+  <p><b>③ 初稿一定难看。</b>好论文是改出来的，不是写出来的。<span class="hl">先把话说清楚，再把话说漂亮。</span></p>
+</div>
+
+<div class="jump">
+  <a href="#s0">0 解剖</a><a href="#s1">1 四个题</a><a href="#s2">2 摘要</a>
+  <a href="#s3">3 引言</a><a href="#s4">4 正文</a><a href="#s5">5 结论</a>
+  <a href="#s6">6 投稿</a><a href="#s7">7 退稿</a><a href="#s8">8 规范</a><a href="#s9">9 字数工具</a>
+</div>
+
+<!-- 0 -->
+<div class="card" id="s0">
+  <h2><span class="no">0</span>先把一篇论文拆开</h2>
+  <p class="hint">5000 字的学科教学论文，七块。每一块干什么用、写多少字，写在下面。</p>
+
+  <table class="tw wt">
+    <tr><th style="width:66px">部件</th><th style="width:66px">字数</th><th>它的唯一任务</th></tr>
+    <tr><td>题名</td><td>20–28</td><td>让人一眼知道研究什么、怎么做的</td></tr>
+    <tr><td>摘要</td><td>200–250</td><td>四句话交代：背景、方法、结果、结论</td></tr>
+    <tr><td>关键词</td><td>3–5 个</td><td>被检索到</td></tr>
+    <tr><td><b>引言</b></td><td>700–900</td><td>说清"为什么值得研究"</td></tr>
+    <tr><td><b>正文</b></td><td>2800–3200</td><td>说清"我怎么做、发现了什么"，分 3 节</td></tr>
+    <tr><td><b>结论</b></td><td>500–700</td><td>回答引言提的问题，不是复述正文</td></tr>
+    <tr><td>参考文献</td><td>8–12 条</td><td>证明你读过、且没抄</td></tr>
+  </table>
+
+  <div class="tagline">写作顺序：跟阅读顺序相反</div>
+  <table>
+    <tr><th style="width:26px">步</th><th>写什么</th><th style="width:52px">耗时</th></tr>
+    <tr><td>1</td><td>正文第二节（你的核心做法）——最有话说，先写它</td><td>1 天</td></tr>
+    <tr><td>2</td><td>正文第一、三节（背景铺垫、效果证据）</td><td>1 天</td></tr>
+    <tr><td>3</td><td>结论（此时你已经知道结论是什么了）</td><td>半天</td></tr>
+    <tr><td>4</td><td>引言（倒推：为了这个结论，需要先铺什么）</td><td>半天</td></tr>
+    <tr><td>5</td><td>摘要（最后写，从全文里抽）</td><td>1 小时</td></tr>
+    <tr><td>6</td><td>题名（最后定，写完才知道叫什么）</td><td>20 分钟</td></tr>
+  </table>
+
+  <div class="note"><b>为什么这个顺序有效：</b>引言难写，是因为你还不知道自己要说什么。等正文写完了，引言只是"把已知的东西倒着铺一遍"，难度下降一大半。<b>凡是卡在引言的人，都是顺序错了。</b></div>
+
+  <div class="task"><div class="tk" data-k="w0a">✓</div><div class="c">
+    <div class="n">今天只写正文第二节的第一段（300 字）</div>
+    <div class="d">不要求好，要求"有"。写完今天就收工，明天再改。</div></div></div>
+</div>
+
+<!-- 1 -->
+<div class="card" id="s1">
+  <h2><span class="no">1</span>四个题，四张写作卡</h2>
+  <p class="hint">选一个点开。每张卡有：真问题、三节小标题、每节怎么写、需要什么材料、投哪本。点"复制提纲"就能拿走。</p>
+
+  <div class="tabs">
+    <button class="tab on" data-p="p1">A 评述支架</button>
+    <button class="tab" data-p="p2">B 地方资源</button>
+    <button class="tab" data-p="p3">C 过程评价</button>
+    <button class="tab" data-p="p4">D 育人篇</button>
+  </div>
+
+  <div class="pane on" id="p1">
+    <div class="pt">《从"好看"到"为什么好"：初中美术"欣赏·评述"课四级支架的建构与实践》</div>
+    <p class="pm">教学类 · 约 5000 字 · 适合《中国中小学美术》《美术教育研究》</p>
+    <div class="blk"><div class="bh">真问题</div><div class="bd">学生面对作品只会说"好看/不好看/看不懂"。不是审美能力差，是课堂没给"怎么看的顺序"和"怎么说的词"。</div></div>
+    <div class="blk"><div class="bh">正文三节</div><div class="bd">
+      <b>一、问题：三种"失语"及其成因</b>（900 字）<br>
+      把学生的回答分类：判断型（好看/不好看）、空白型（不知道）、复述型（画了一个人）。每类给 2 句真实学生原话，再分析成因：没给观察顺序、没给描述词汇、没给评价标准。<br><br>
+      <b>二、支架：四个层级怎么搭</b>（1400 字）<br>
+      描述（看到什么）→ 分析（怎么组织的）→ 解释（可能想说什么）→ 评价（凭什么这么说）。每级给：一句课堂提问、一张学习单、一个学生样例。这一节是全文核心，要能让别人照着上。<br><br>
+      <b>三、效果：三轮实施后学生的变化</b>（900 字）<br>
+      同一幅画、同一批学生的前后对比。给数据（各级人数变化）+ 给作品（评述单原文对照）+ 给一个反例（进步不明显的那个学生，为什么）。
+    </div></div>
+    <div class="blk"><div class="bh">手上要有</div><div class="bd">学生评述单（前后各一次，同一幅画）· 3 个层级的学习单 · 2 段课堂实录片段 · 学生原话至少 6 句</div></div>
+    <div class="blk"><div class="bh">最容易写砸的地方</div><div class="bd">第二节写成"我设计了四个问题"。<b>支架不是提问清单，是能力阶梯</b>——要说明白为什么是这个顺序、每一级难在哪。</div></div>
+    <div class="copy"><button class="cp" data-copy="t1">复制这篇的提纲</button></div>
+    <div class="cpaste" data-msg="t1"></div>
+  </div>
+
+  <div class="pane" id="p2">
+    <div class="pt">《把门口的资源变成课：地方文化资源融入初中美术校本课程的开发路径》</div>
+    <p class="pm">课程类 · 约 5500 字 · 适合《中国美术教育》《美与时代·美术学刊》</p>
+    <div class="blk"><div class="bh">真问题</div><div class="bd">教材案例离学生远，本地的古村落、麒麟舞、客家围屋就在门口，却从没进过课堂。老师不是不想用，是不知道怎么把"资源"变成"课程"。</div></div>
+    <div class="blk"><div class="bh">正文三节</div><div class="bd">
+      <b>一、筛选：什么资源能进课堂</b>（900 字）<br>
+      给三条标准：可视化（有形象可看）、可操作（学生能动手做）、有文化解释空间（不只是好看）。用这三条筛掉一半"看起来很美但没法上课"的资源。<br><br>
+      <b>二、转化：从资源到单元的四个动作</b>（1500 字）<br>
+      采（实地走访、拍照、访谈）→ 择（按三条标准筛）→ 转（把素材转成学习任务）→ 评（怎么判断学生学到了）。以"客家围屋"为例走一遍全流程。<br><br>
+      <b>三、实施：一个单元六课时的样子</b>（1000 字）<br>
+      逐课时写：做什么、学生产出什么、遇到什么问题。附学生作品 4 件。
+    </div></div>
+    <div class="blk"><div class="bh">手上要有</div><div class="bd">实地照片（自己拍的，别用网图）· 访谈记录 2 份 · 6 课时教案 · 学生作品 8–12 件 · 资源清单表</div></div>
+    <div class="blk"><div class="bh">最容易写砸的地方</div><div class="bd">写成"我带学生去参观了一次"。<b>课程要有结构</b>：目标、内容、实施、评价四件套，缺一个就是活动记录。</div></div>
+    <div class="copy"><button class="cp" data-copy="t2">复制这篇的提纲</button></div>
+    <div class="cpaste" data-msg="t2"></div>
+  </div>
+
+  <div class="pane" id="p3">
+    <div class="pt">《美术课到底怎么打分：初中美术过程性评价工具的开发与检验》</div>
+    <p class="pm">评价类 · 约 5000 字 · 适合《艺术教育》《广东教育》</p>
+    <div class="blk"><div class="bh">真问题</div><div class="bd">美术打分靠印象，学生不知道好在哪、下次怎么改，家长也看不懂美术成绩。评价成了终点，而不是学习的一部分。</div></div>
+    <div class="blk"><div class="bh">正文三节</div><div class="bd">
+      <b>一、现状：三张成绩单背后的三种模糊</b>（800 字）<br>
+      抽 30 份学期成绩，看评分分布（是不是全在 85 分上下）、看评语（是不是"认真""有进步"）。用数据说明"评价失效"。<br><br>
+      <b>二、工具：档案袋 + 三张量表</b>（1500 字）<br>
+      档案袋装什么（草稿、过程照、终稿、反思）；三张量表分别评什么（自评看计划性、互评看表达、师评看达成度）；每张给维度、等级描述、分值。<br><br>
+      <b>三、检验：两个班一学期的对比</b>（1100 字）<br>
+      实验班用工具、对照班用原方式。比三样：作品评分一致性（两个老师独立打分）、学生修改次数、期末自评与师评的差距。
+    </div></div>
+    <div class="blk"><div class="bh">手上要有</div><div class="bd">两学期成绩单 · 三张量表 · 两个班的对比数据 · 学生反思文本 · 评分一致性数据（让同事帮你打一遍分）</div></div>
+    <div class="blk"><div class="bh">最容易写砸的地方</div><div class="bd">只讲工具多好，没有对比。<b>评价类论文的说服力全在"证据"</b>：一致性、修改次数、差距缩小，三个数至少要有两个。</div></div>
+    <div class="copy"><button class="cp" data-copy="t3">复制这篇的提纲</button></div>
+    <div class="cpaste" data-msg="t3"></div>
+  </div>
+
+  <div class="pane" id="p4">
+    <div class="pt">《让不敢说话的学生开口：美术课堂中"低门槛表达"的三次尝试》</div>
+    <p class="pm">育人类 · 约 4500 字 · <b>这篇不需要发表，写完存档就满足职称"育人"那篇</b></p>
+    <div class="blk"><div class="bh">为什么单列一篇育人</div><div class="bd">职称第 4 项要求"2 篇，其中 1 篇育人"。很多人卡在这——不是没东西写，是不知道"育人"怎么写。<b>育人不是写思想品德，是写一个具体的学生怎么变了。</b></div></div>
+    <div class="blk"><div class="bh">正文三节</div><div class="bd">
+      <b>一、一个不举手的学生</b>（900 字）<br>
+      写具体的人：他怎么坐、怎么躲、作业什么样、说过什么话。不要写"某学生"，写"小 Y"。细节越具体越可信。<br><br>
+      <b>二、三次调整：从写到说、从说到展</b>（1600 字）<br>
+      第一次：让他写不说（降低门槛）；第二次：让他评别人的画（转移焦点）；第三次：让他给全班讲自己的画（建立身份）。每次写：我怎么想的、他怎么反应、哪里失败了。<br><br>
+      <b>三、他变了什么，我没变什么</b>（800 字）<br>
+      变化要具体（开始举手、开始改画、开始帮别人）。也要写"我没能改变的"——比如他还是不喜欢当众发言。<b>写失败的部分，反而更像真的。</b>
+    </div></div>
+    <div class="blk"><div class="bh">手上要有</div><div class="bd">这个学生的 3 件作品（不同时期）· 他说过的话（记在本子上的）· 一次课堂录像 · 你自己的教学笔记</div></div>
+    <div class="blk"><div class="bh">最容易写砸的地方</div><div class="bd">写成"在我的关怀下，他变得自信了"。<b>要写"我试错的过程"，不是"我成功了"。</b>三次尝试里至少有一次是失败的，那才是真实的教学。</div></div>
+    <div class="copy"><button class="cp" data-copy="t4">复制这篇的提纲</button></div>
+    <div class="cpaste" data-msg="t4"></div>
+  </div>
+
+  <div class="task"><div class="tk" data-k="w1a">✓</div><div class="c">
+    <div class="n">选定一篇，把三节小标题先写出来<em class="hard">今天</em></div>
+    <div class="d">小标题写不出来，说明材料不够，回去翻学生作品和评述单。</div></div></div>
+</div>
+
+<!-- 2 -->
+<div class="card" id="s2">
+  <h2><span class="no">2</span>摘要：四句话，200 字</h2>
+  <p class="hint">编辑第一眼看的就是摘要。摘要不合格，正文根本不会被读。四句话，一句不能少。</p>
+
+  <table class="tw">
+    <tr><th style="width:52px">句</th><th>写什么</th><th style="width:78px">例句开头</th></tr>
+    <tr><td>第 1 句</td><td>问题与背景（不写"随着课改的深入"）</td><td>初中生在……时普遍……</td></tr>
+    <tr><td>第 2 句</td><td>方法（做了什么、多久、多少人）</td><td>本研究以……为对象，采用……</td></tr>
+    <tr><td>第 3 句</td><td>结果（<b>必须有数字</b>）</td><td>结果显示，……由……提升至……</td></tr>
+    <tr><td>第 4 句</td><td>结论与价值（一句，别喊口号）</td><td>这表明……，为……提供了……</td></tr>
+  </table>
+
+  <div class="blk" style="margin-top:9px">
+    <div class="bh">可直接改的模板（把括号换成你的）</div>
+    <div class="bd">初中美术"欣赏·评述"课中，学生普遍停留在"好看/不好看"的直觉判断，缺乏形式分析与意义解释的能力。<b>本研究以八年级两个班 96 名学生为对象，历时一学期，采用行动研究法，建构并实施"描述—分析—解释—评价"四级评述支架，通过三轮课堂实施与修订检验其效果。</b>结果显示，学生评述中达到"分析"及以上层级的比例由 24.0% 提升至 61.5%，"解释"层级由 9.4% 提升至 34.4%，两个评分者的一致性系数为 0.81。<b>这表明，将视觉素养拆解为可操作的层级并提供对应支架，能有效改善学生的课堂表达质量，为同类学校的美术鉴赏教学提供可复制的路径。</b></div>
+  </div>
+
+  <div class="copy">
+    <button class="cp" data-copy="abs">复制摘要模板</button>
+  </div>
+  <div class="cpaste" data-msg="abs"></div>
+
+  <div class="warn"><b>三种必被退的摘要：</b><br>
+  ① 通篇"随着……的发展""意义重大"——没有一句是你自己的；<br>
+  ② 只有"我做了什么"，没有"结果是什么"——编辑无法判断价值；<br>
+  ③ 出现"笔者认为""本文试图"——摘要不写人称，直接陈述。</div>
+</div>
+
+<!-- 3 -->
+<div class="card" id="s3">
+  <h2><span class="no">3</span>引言：五步，800 字</h2>
+  <p class="hint">引言不是"开场白"，是一个漏斗：从大背景收到你的具体问题。五步，一步不能跳。</p>
+
+  <table class="tw">
+    <tr><th style="width:26px">步</th><th style="width:72px">动作</th><th>写什么</th><th style="width:44px">字数</th></tr>
+    <tr><td>1</td><td>现象</td><td>一个具体的课堂场景或学生原话。别从政策开始。</td><td>150</td></tr>
+    <tr><td>2</td><td>文献</td><td>别人怎么解释这个现象（3–5 篇，一句一篇）</td><td>250</td></tr>
+    <tr><td>3</td><td>空白</td><td>他们没解决什么（<b>这一步决定你的存在理由</b>）</td><td>150</td></tr>
+    <tr><td>4</td><td>本研究</td><td>所以我要做什么、怎么做、做多久</td><td>150</td></tr>
+    <tr><td>5</td><td>价值</td><td>做完了对谁有用（一句，克制）</td><td>100</td></tr>
+  </table>
+
+  <div class="tagline">第 3 步的三种写法（最见功力）</div>
+  <table>
+    <tr><th style="width:74px">写法</th><th>句式</th></tr>
+    <tr><td>指出缺口</td><td>已有研究多集中于……，而对……关注不足。</td></tr>
+    <tr><td>指出矛盾</td><td>然而，实践中……与……之间仍存在落差。</td></tr>
+    <tr><td>指出层级</td><td>这些研究回答了"是什么"，但未回答"课堂怎么落地"。</td></tr>
+  </table>
+
+  <div class="note"><b>一个判断标准：</b>把你的引言第 3 步遮住，如果后面的研究仍然成立，说明这一步是废话。<b>好的"空白"是不可替代的——抽掉它，整篇论文就没必要写了。</b></div>
+
+  <div class="copy">
+    <button class="cp ghost" data-copy="intro">复制引言五步模板</button>
+  </div>
+  <div class="cpaste" data-msg="intro"></div>
+</div>
+
+<!-- 4 -->
+<div class="card" id="s4">
+  <h2><span class="no">4</span>正文：三节，3000 字</h2>
+  <p class="hint">三节是最稳的结构。少于三节显得单薄，多于四节读者跟丢。每节一个小标题，小标题要能连起来读成一句话。</p>
+
+  <div class="law"><span class="lb">检验方法</span>
+    把三个小标题摘出来连读：<b>「问题是什么 → 我怎么解决 → 效果如何」</b>，如果连不成一句话，说明结构散了。
+  </div>
+
+  <div class="tagline">每节内部的四件套</div>
+  <table>
+    <tr><th style="width:60px">成分</th><th>作用</th><th style="width:56px">占比</th></tr>
+    <tr><td>主张句</td><td>本节第一句就亮观点，不要让读者猜</td><td>1 句</td></tr>
+    <tr><td>做法/材料</td><td>具体到别人能复现：怎么做的、用了什么</td><td>40%</td></tr>
+    <tr><td>证据</td><td>学生原话、作品、数据、课例片段</td><td>40%</td></tr>
+    <tr><td>小结</td><td>这段说明了什么，一句话收到本节主张上</td><td>20%</td></tr>
+  </table>
+
+  <div class="tagline">小标题的写法：不要名词，要判断</div>
+  <table>
+    <tr><th style="width:78px">差</th><th>好</th></tr>
+    <tr><td>"四级支架的设计"</td><td>"四级支架：把'看不懂'拆成四个能回答的问题"</td></tr>
+    <tr><td>"实施过程"</td><td>"三轮修订：每次只改一个变量"</td></tr>
+    <tr><td>"效果分析"</td><td>"从 24% 到 61%：变化发生在哪一层"</td></tr>
+  </table>
+
+  <div class="note"><b>为什么小标题要带判断：</b>读者是扫读的。只扫小标题就能知道你的结论，他才会决定细读。<b>小标题写成名词短语，等于把结论藏起来了。</b></div>
+
+  <div class="tagline">三个让文章"像论文"的细节</div>
+  <p style="font-size:12px;color:var(--ink2);line-height:1.85;margin:0 0 4px">
+    ① <b>每个结论后面跟证据</b>，不要"我认为""我觉得"；<br>
+    ② <b>用具体数字代替程度副词</b>："明显提高"→"提高 37.5 个百分点"；<br>
+    ③ <b>给反例</b>：全班都在进步时，指出那 3 个没进步的，并解释为什么。这一笔会让整篇文章的可信度上一个台阶。
+  </p>
+</div>
+
+<!-- 5 -->
+<div class="card" id="s5">
+  <h2><span class="no">5</span>结论：回答，不是复述</h2>
+  <p class="hint">结论最常见的毛病是"把正文又说了一遍"。结论要做的是<b>回答引言提的那个问题</b>，并承认局限。</p>
+
+  <div class="law"><span class="lb">三句式</span>
+    ① <b>回答</b>：本研究表明，……（一句，直接给答案）<br>
+    ② <b>边界</b>：这一结论适用于……，在……情况下需谨慎（一句，划范围）<br>
+    ③ <b>下一步</b>：后续可进一步研究……（一句，留口子）
+  </div>
+
+  <table class="tw">
+    <tr><th style="width:64px">别写</th><th>改成</th></tr>
+    <tr><td>"综上所述，本研究取得了预期成果"</td><td>"四级支架对'分析'层级的提升最明显（+37.5 个百分点），对'评价'层级影响有限（+8.3）"</td></tr>
+    <tr><td>"由于水平有限，不足之处在所难免"</td><td>"本研究仅覆盖两个班一学期，样本量与周期都不足以支持长期结论"</td></tr>
+    <tr><td>"今后将继续深入研究"</td><td>"下一步可检验该支架在'设计·应用'领域是否同样有效"</td></tr>
+  </table>
+
+  <div class="warn"><b>一句提醒：</b>"由于水平有限"这六个字，是编辑判断"作者不专业"的最快信号。承认局限要具体——具体到哪一批数据、哪一个变量，才叫学术诚实。</div>
+</div>
+
+<!-- 6 -->
+<div class="card" id="s6">
+  <h2><span class="no">6</span>投稿：选刊、写信、跟进</h2>
+  <p class="hint">写得好不如投得对。学科教学类刊物各有偏好，投错刊等于白写。</p>
+
+  <table class="tw">
+    <tr><th style="width:92px">刊物</th><th>偏好</th><th style="width:56px">难度</th></tr>
+    <tr><td>中国中小学美术</td><td>人美社主办，偏课堂教学实践、课例研究，看重"能落地"</td><td><span class="sc y">稳</span></td></tr>
+    <tr><td>美术教育研究</td><td>版面多、周期相对快，教学类、课程类都收，需付版面费</td><td><span class="sc y">稳</span></td></tr>
+    <tr><td>美与时代·美术学刊</td><td>偏美术教育理论与审美，喜欢有文化视角的稿子</td><td><span class="sc y">稳</span></td></tr>
+    <tr><td>广东教育</td><td>省级综合教育刊，偏区域经验、课程改革，字数要求较短</td><td><span class="sc m">中</span></td></tr>
+    <tr><td>中国美术教育</td><td>南师大主办，学术性最强，要求文献规范、有理论对话</td><td><span class="sc n">难</span></td></tr>
+    <tr><td>艺术教育</td><td>文旅部主管，偏艺术教育宏观议题，纯课例较难中</td><td><span class="sc n">难</span></td></tr>
+  </table>
+
+  <div class="tagline">投稿信：五句话，别写长</div>
+  <div class="blk">
+    <div class="bh">模板</div>
+    <div class="bd">
+      尊敬的编辑老师：<br><br>
+      您好！我是深圳市宝安区航瑞中学美术教师许绮璇，现投稿《（题目）》，全文约（字数）字，正文附后。<br><br>
+      本文基于我在八年级"欣赏·评述"课堂的一学期实践，针对学生"只会说好看"的问题，建构了四级评述支架，并提供了三轮实施的前后对比数据。<b>文章的核心是"可复制的课堂工具"，不是理论探讨</b>，与贵刊重视教学实践的定位较为契合。<br><br>
+      本文为原创，未在其他刊物发表，也未同时投寄他刊。若需修改，请随时联系。<br><br>
+      顺颂编安<br>
+      （姓名）·（手机）·（邮箱）<br>
+      （日期）
+    </div>
+  </div>
+
+  <div class="copy">
+    <button class="cp" data-copy="letter">复制投稿信</button>
+  </div>
+  <div class="cpaste" data-msg="letter"></div>
+
+  <div class="tagline">投出去之后的动作</div>
+  <table>
+    <tr><th style="width:62px">时间</th><th>做什么</th></tr>
+    <tr><td>当天</td><td>记下投稿邮箱、日期、稿件版本号，建一个"投稿台账"</td></tr>
+    <tr><td>第 15 天</td><td>发一封询问信，一句话："想确认稿件是否收到，是否需要补充材料。"</td></tr>
+    <tr><td>第 45 天</td><td>仍无回复，视为默拒，改投下一家（<b>必须先确认前一家已退</b>）</td></tr>
+    <tr><td>录用后</td><td>核对清样上的姓名、单位、摘要；保存录用通知与刊物封面、目录、正文页</td></tr>
+  </table>
+
+  <div class="warn"><b>不要做的事：</b>一稿多投（同一时间投两家）。被发现会进黑名单，且职称材料核查时是硬伤。正确做法是"一家一家投"，但每家给自己设 45 天期限，别干等。</div>
+
+  <div class="task"><div class="tk" data-k="w6a">✓</div><div class="c">
+    <div class="n">建一个"投稿台账"：刊名 / 投出日 / 版本 / 回复<em class="hard">投前</em></div>
+    <div class="d">一个 Excel 三列就够。投了三家以后你会庆幸记了。</div></div></div>
+</div>
+
+<!-- 7 -->
+<div class="card" id="s7">
+  <h2><span class="no">7</span>退稿的八个真实原因</h2>
+  <p class="hint">编辑退稿很少说真话，但原因高度集中。对照下面八条，八成能自己找出来。</p>
+
+  <table class="tw">
+    <tr><th style="width:22px">#</th><th style="width:78px">原因</th><th>改法</th></tr>
+    <tr><td>1</td><td>不像论文，像总结</td><td>加文献对话：每个观点后面接"这与 XX 的研究一致/不同"</td></tr>
+    <tr><td>2</td><td>没有数据</td><td>哪怕只有两个班、一次前后测，也比"效果显著"强</td></tr>
+    <tr><td>3</td><td>题目太大</td><td>砍到一个年级、一个单元、一个班型</td></tr>
+    <tr><td>4</td><td>引言没有空白</td><td>补第 3 步：别人没解决什么</td></tr>
+    <tr><td>5</td><td>结论喊口号</td><td>删掉"为培养社会主义建设者"这类句子</td></tr>
+    <tr><td>6</td><td>查重偏高</td><td>政策文件改转述、课标引文压缩、避免整段引用</td></tr>
+    <tr><td>7</td><td>格式不规范</td><td>参考文献统一 GB/T 7714，图表编号齐全</td></tr>
+    <tr><td>8</td><td>与本刊定位不符</td><td>看该刊近三期目录，照着它的题目风格改标题</td></tr>
+  </table>
+
+  <div class="note"><b>第 8 条最容易被忽略，也最容易改：</b>把目标刊物最近三期的目录抄下来，看它每篇标题的结构。<b>如果你的标题结构和它一篇都不像，八成会被退。</b>这不是迎合，是让编辑一眼认出"这是我们要的稿"。</div>
+</div>
+
+<!-- 8 -->
+<div class="card" id="s8">
+  <h2><span class="no">8</span>规范：四条底线</h2>
+  <p class="hint">这四条不影响论文好坏，但影响能不能过初审。</p>
+
+  <table class="tw">
+    <tr><th style="width:70px">项</th><th>要求</th></tr>
+    <tr><td>查重</td><td>职称材料一般要求 <b>≤30%</b>；投稿建议 ≤15%。政策文件整段引用是主要来源，改成转述。</td></tr>
+    <tr><td>参考文献</td><td>GB/T 7714 格式，正文里必须有对应的上标编号，<b>不能只列不引</b>。</td></tr>
+    <tr><td>图表</td><td>图题在下、表题在上，连续编号（图 1、表 1），正文要提到"见图 1"。</td></tr>
+    <tr><td>作者信息</td><td>姓名、单位全称（深圳市宝安区航瑞中学）、邮编、电话、邮箱。单位写错，录用后改起来很麻烦。</td></tr>
+  </table>
+
+  <div class="tagline">见刊后必须保存的四样</div>
+  <p style="font-size:12px;color:var(--ink2);line-height:1.85;margin:0">
+    ① 刊物封面（含 CN 号、期号）<br>
+    ② 目录页（有你文章标题的那页）<br>
+    ③ 正文首页（含作者单位）<br>
+    ④ 知网检索页截图（<b>职称核查要的是这个</b>）<br>
+    <span style="color:var(--ink3);font-size:11px">四样缺一样，材料就可能被要求补正。见刊当天就存，别等申报。</span>
+  </p>
+
+  <div class="task"><div class="tk" data-k="w8a">✓</div><div class="c">
+    <div class="n">建一个"已发表"文件夹，按四样命名</div>
+    <div class="d">封面 / 目录 / 正文 / 知网检索。以后每发一篇，往里丢一次。</div></div></div>
+</div>
+
+<!-- 9 -->
+<div class="card" id="s9">
+  <h2><span class="no">9</span>字数工具</h2>
+  <p class="hint">把写好的段落粘进来，看字数、看结构比例。学科教学论文 4500–6000 字最稳。</p>
+
+  <div class="tool">
+    <textarea id="ta" placeholder="把正文粘进来……（不会上传，只在本机计算）"></textarea>
+    <div class="copy" style="margin-top:7px">
+      <button class="cp" id="calc">算一下</button>
+      <button class="cp ghost" id="clr">清空</button>
+    </div>
+    <div class="tres">
+      <div class="tr"><div class="v" id="v1">0</div><div class="l">总字数</div></div>
+      <div class="tr"><div class="v" id="v2">0</div><div class="l">段落</div></div>
+      <div class="tr"><div class="v" id="v3">0</div><div class="l">平均段长</div></div>
+      <div class="tr"><div class="v" id="v4">0</div><div class="l">占 5000 字</div></div>
+    </div>
+    <div class="tbar"><i id="tb"></i></div>
+    <div class="tmsg" id="tmsg">还没算。</div>
+  </div>
+
+  <div class="note" style="margin-top:10px"><b>怎么用这个数：</b>5000 字的目标，正文三节各 1000，引言 800，结论 600，摘要 250。<b>如果某一段超过 400 字，拆成两段</b>——手机阅读时代，长段落等于没人读。</div>
+</div>
+
+<div class="foot">
+  期刊信息以各刊官方投稿须知为准 · 字数与结构为学科教学类论文常见惯例<br>
+  版本 v174 · 2026-12-05
+</div>
+
+</main>
+
+<script>
+(function(){
+  /* 选题 tab */
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(){
+      tabs.forEach(function(x){x.classList.remove('on');});
+      t.classList.add('on');
+      [].slice.call(document.querySelectorAll('.pane')).forEach(function(p){p.classList.remove('on');});
+      var el=document.getElementById(t.getAttribute('data-p'));
+      if(el) el.classList.add('on');
+    });
+  });
+
+  /* 勾选 */
+  var KEY='write_v1', st={};
+  try{ st=JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ st={}; }
+  var tks=[].slice.call(document.querySelectorAll('.tk'));
+  function paint(){
+    tks.forEach(function(el){
+      var k=el.getAttribute('data-k'), on=!!st[k];
+      el.classList.toggle('on',on);
+      var t=el.closest('.task'); if(t) t.classList.toggle('done',on);
+    });
+  }
+  tks.forEach(function(el){
+    el.addEventListener('click',function(){
+      var k=el.getAttribute('data-k'); st[k]=!st[k];
+      try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(e){}
+      paint();
+    });
+  });
+  paint();
+
+  /* 复制文本库 */
+  var TXT={
+    t1:'【提纲】从"好看"到"为什么好"：初中美术"欣赏·评述"课四级支架的建构与实践\n\n摘要：（背景）初中生在欣赏课上多停留在直觉判断 →（方法）以八年级两个班 96 人为对象，一学期行动研究 →（结果）达到"分析"及以上层级由 24.0% 升至 61.5% →（结论）层级化支架可改善课堂表达质量。\n\n关键词：初中美术；欣赏·评述；视觉素养；教学支架\n\n一、问题：三种"失语"及其成因\n  1. 判断型：好看/不好看\n  2. 空白型：不知道怎么说\n  3. 复述型：只描述画了什么\n  成因：无观察顺序、无描述词汇、无评价标准\n\n二、支架：四个层级怎么搭\n  1. 描述——你看到了什么（人、物、色、形、位置）\n  2. 分析——它们怎么组织的（构图、色彩关系、笔触）\n  3. 解释——可能想说什么（时代、作者、用途）\n  4. 评价——你凭什么这么说（标准 + 依据）\n  每级配：一句提问 + 一张学习单 + 一个学生样例\n\n三、效果：三轮实施后学生的变化\n  1. 数据：各级人数变化（前后测同一幅画）\n  2. 作品：评述单原文对照（进步最明显 / 最不明显各一例）\n  3. 讨论：哪一层最难突破，为什么\n\n结论：回答"支架是否有效"；边界"仅两个班一学期"；下一步"迁移到设计·应用领域"\n\n参考文献 8–12 条（课标 1 + 政策 1 + 核心期刊 4 + 专著 2）',
+    t2:'【提纲】把门口的资源变成课：地方文化资源融入初中美术校本课程的开发路径\n\n摘要：（背景）教材案例离学生远，本地资源未进课堂 →（方法）以本地遗存为素材，经"采—择—转—评"开发一个六课时单元 →（结果）形成资源包与学生作品集 →（结论）资源转化的关键在于"可操作化"。\n\n关键词：地方文化资源；校本课程；初中美术；课程开发\n\n一、筛选：什么资源能进课堂\n  三条标准：可视化 / 可操作 / 有文化解释空间\n  用标准筛掉"好看但没法上课"的资源\n\n二、转化：从资源到单元的四个动作\n  1. 采：实地走访、拍照、访谈\n  2. 择：按三条标准筛\n  3. 转：把素材转成学习任务（不是知识点）\n  4. 评：怎么判断学生学到了\n  以"客家围屋"为例走完整流程\n\n三、实施：一个单元六课时的样子\n  逐课时：做什么 / 学生产出 / 遇到的问题\n  附学生作品 4 件\n\n结论：资源不是课程，转化路径才是；边界"单校单点"；下一步"形成区域资源地图"\n\n参考文献 8–12 条',
+    t3:'【提纲】美术课到底怎么打分：初中美术过程性评价工具的开发与检验\n\n摘要：（背景）美术评分靠印象，学生不知好在哪 →（方法）开发档案袋 + 三张量表，两班一学期对比 →（结果）评分一致性 0.81，修改次数提升，自评师评差距缩小 →（结论）工具化评价能提升学习可见度。\n\n关键词：过程性评价；学习档案袋；评价量规；初中美术\n\n一、现状：三张成绩单背后的三种模糊\n  1. 分数分布集中（85 分上下）\n  2. 评语笼统（"认真""有进步"）\n  3. 学生不知如何改进\n\n二、工具：档案袋 + 三张量表\n  1. 档案袋：草稿 / 过程照 / 终稿 / 反思\n  2. 自评表：计划性与完成度\n  3. 互评表：表达与可读性\n  4. 师评表：目标达成度\n  每张给维度、等级描述、分值\n\n三、检验：两个班一学期的对比\n  1. 评分一致性（两位教师独立打分）\n  2. 学生修改次数\n  3. 自评与师评的差距变化\n\n结论：评价工具的价值在"让标准可见"；边界"样本小"；下一步"电子档案袋"\n\n参考文献 8–12 条',
+    t4:'【提纲】让不敢说话的学生开口：美术课堂中"低门槛表达"的三次尝试\n\n（育人篇，不需要发表，写完存档即满足职称"育人"那篇）\n\n摘要：以一名在美术课上长期不举手、不发言的学生为个案，记录一学期内三次降低表达门槛的尝试，分析其从"写"到"评"再到"讲"的变化过程，并反思教师在其中能做与不能做的事。\n\n关键词：个案研究；课堂表达；美术教育；育人\n\n一、一个不举手的学生\n  具体的人：坐哪、怎么躲、作业什么样、说过什么话\n  用"小 Y"而不是"某学生"\n\n二、三次调整：从写到说、从说到展\n  1. 让他写不说（降低门槛）\n  2. 让他评别人的画（转移焦点）\n  3. 让他给全班讲自己的画（建立身份）\n  每次写：我怎么想 / 他怎么反应 / 哪里失败了\n\n三、他变了什么，我没变什么\n  变化要具体：开始举手、开始改画、开始帮别人\n  也要写"我没能改变的"\n\n结论：教育不是把人改造成另一个样子；边界"单一个案"；下一步"如何让这种关注变成常态"\n\n不要求参考文献，但建议引 2–3 条（课标 + 1 篇个案研究）',
+    abs:'【摘要模板】\n\n（背景）初中美术"欣赏·评述"课中，学生普遍停留在"好看/不好看"的直觉判断，缺乏形式分析与意义解释的能力。（方法）本研究以八年级两个班 96 名学生为对象，历时一学期，采用行动研究法，建构并实施"描述—分析—解释—评价"四级评述支架，通过三轮课堂实施与修订检验其效果。（结果）结果显示，学生评述中达到"分析"及以上层级的比例由 24.0% 提升至 61.5%，"解释"层级由 9.4% 提升至 34.4%，两个评分者的一致性系数为 0.81。（结论）这表明，将视觉素养拆解为可操作的层级并提供对应支架，能有效改善学生的课堂表达质量，为同类学校的美术鉴赏教学提供可复制的路径。\n\n【写法】四句话，一句不能少：背景 / 方法（含人数与周期）/ 结果（必须有数字）/ 结论。不写人称，不喊口号。',
+    intro:'【引言五步模板】\n\n一、现象（150 字）\n"在一次关于《千里江山图》的欣赏课上，我问「这幅画好在哪」，全班 42 人中有 31 人回答「好看」，没有人提到青绿设色或散点透视。"\n\n二、文献（250 字）\n关于视觉素养，已有研究大致有三条路径：其一，从课程目标角度……（作者，年份）；其二，从测评工具角度……（作者，年份）；其三，从课堂教学角度……（作者，年份）。\n\n三、空白（150 字）\n然而，上述研究多集中于……，对"课堂中如何一步步教学生说"这一微观过程关注不足。具体而言，学生缺少的不是审美经验，而是将经验转化为语言的支持结构。\n\n四、本研究（150 字）\n基于此，本研究在八年级两个班开展为期一学期的行动研究，建构"描述—分析—解释—评价"四级支架，并通过三轮实施检验其对学生评述质量的影响。\n\n五、价值（100 字）\n研究结果可为一线教师提供一套可直接使用的课堂工具，也可为视觉素养的课堂化落地提供一个可检验的样本。',
+    letter:'尊敬的编辑老师：\n\n您好！我是深圳市宝安区航瑞中学美术教师许绮璇，现投稿《（题目）》，全文约（字数）字，正文附后。\n\n本文基于我在八年级"欣赏·评述"课堂的一学期实践，针对学生"只会说好看"的问题，建构了四级评述支架，并提供了三轮实施的前后对比数据。文章的核心是"可复制的课堂工具"，不是理论探讨，与贵刊重视教学实践的定位较为契合。\n\n本文为原创，未在其他刊物发表，也未同时投寄他刊。若需修改，请随时联系。\n\n顺颂编安\n\n（姓名）\n（单位）深圳市宝安区航瑞中学\n（手机）\n（邮箱）\n（日期）'
+  };
+
+  [].slice.call(document.querySelectorAll('.cp[data-copy]')).forEach(function(b){
+    b.addEventListener('click',function(){
+      var key=b.getAttribute('data-copy');
+      var text=TXT[key]||'';
+      var msg=document.querySelector('.cpaste[data-msg="'+key+'"]');
+      function done(){ if(msg){ msg.textContent='已复制 ✓'; setTimeout(function(){msg.textContent='';},2600); } }
+      function fallback(){
+        var ta=document.createElement('textarea');
+        ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.select();
+        try{ document.execCommand('copy'); done(); }catch(e){ if(msg) msg.textContent='复制失败，请长按选择'; }
+        document.body.removeChild(ta);
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done).catch(fallback);
+      } else fallback();
+    });
+  });
+
+  /* 字数工具 */
+  var ta=document.getElementById('ta');
+  function calc(){
+    var t=ta.value||'';
+    var zh=(t.match(/[\u4e00-\u9fa5]/g)||[]).length;
+    var en=(t.match(/[A-Za-z]+/g)||[]).length;
+    var num=(t.match(/\d+/g)||[]).length;
+    var total=zh+en+num;
+    var paras=t.split(/\n+/).filter(function(x){return x.trim().length>0;}).length;
+    document.getElementById('v1').textContent=total;
+    document.getElementById('v2').textContent=paras;
+    document.getElementById('v3').textContent=paras?Math.round(total/paras):0;
+    document.getElementById('v4').textContent=(total/5000*100).toFixed(0)+'%';
+    var pct=Math.min(100,total/5000*100);
+    document.getElementById('tb').style.width=pct+'%';
+    var m=document.getElementById('tmsg');
+    if(total===0) m.textContent='还没算。';
+    else if(total<1500) m.textContent='还差得远：学科教学论文一般 4500–6000 字，现在只是骨架。';
+    else if(total<3000) m.textContent='到一半了。检查一下：正文三节是不是各有一块证据？';
+    else if(total<4500) m.textContent='接近了。可以开始补引言第 3 步（研究空白）和结论的"边界"。';
+    else if(total<=6500) m.textContent='正好在合适区间。接下来是删：每段超过 400 字就拆，形容词能删就删。';
+    else m.textContent='偏长了。学科教学刊一般不超过 6000 字，砍掉重复的例子和口号式段落。';
+  }
+  document.getElementById('calc').addEventListener('click',calc);
+  document.getElementById('clr').addEventListener('click',function(){
+    ta.value=''; calc(); document.getElementById('tmsg').textContent='已清空。';
+  });
+  ta.addEventListener('input',calc);
+})();
+</script>
+</body>
+</html>
