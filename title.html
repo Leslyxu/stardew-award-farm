@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>职称评聘 · 材料台</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{
+ --ink:#3a2a18; --ink2:#6b5638; --ink3:#a08c6c;
+ --line:#4a2f18; --paper:#fdf6e5; --card:#fffdf6;
+ --yellow:#ffd964; --green:#cdeaa5; --blue:#c3e2f7; --red:#e05a3a;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{
+ background:var(--paper);color:var(--ink);
+ font:16px/1.62 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+ padding:14px 0 40px;-webkit-font-smoothing:antialiased;
+ background-image:radial-gradient(rgba(74,47,24,.045) 1px,transparent 1px);
+ background-size:14px 14px;
+}
+main{max-width:600px;margin:0 auto;padding:0 16px}
+a{color:#8a5a2b}
+.top{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 10px}
+.back{font-size:12.5px;color:var(--ink3);text-decoration:none;font-weight:700}
+.who{font-size:12.5px;color:var(--ink3)}
+h1{font-size:23px;line-height:1.3;margin:6px 0 6px}
+.sub{font-size:13px;line-height:1.65;color:var(--ink2);margin:0 0 13px}
+.sub b{color:var(--ink)}
+
+.verdict{background:#fff8dc;border:2.5px solid var(--line);border-radius:13px;padding:11px 13px;
+ box-shadow:3px 3px 0 rgba(74,47,24,.14);font-size:13px;line-height:1.7;margin:0 0 13px}
+.verdict b{background:linear-gradient(transparent 62%, #ffd964 62%);padding:0 2px}
+
+.card{background:var(--card);border:2.5px solid var(--line);border-radius:14px;
+ box-shadow:4px 4px 0 rgba(74,47,24,.14);padding:14px;margin:0 0 12px}
+.card h2{margin:0 0 3px;font-size:14.5px;font-weight:900;display:flex;align-items:center;gap:6px}
+.card .hint{margin:0 0 11px;font-size:11.5px;color:var(--ink3);line-height:1.6}
+.card h2 .no{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;
+ background:var(--ink);color:#fff7e6;border-radius:7px;font-size:11.5px;flex:0 0 auto}
+
+/* 流程 */
+.flow{display:flex;gap:4px;margin:4px 0 12px;flex-wrap:wrap}
+.step{flex:1 1 30%;background:#fffef9;border:2px solid rgba(74,47,24,.18);border-radius:9px;
+ padding:7px 6px;text-align:center;font-size:11px;line-height:1.4;color:var(--ink2);font-weight:700}
+.step b{display:block;font-size:10px;color:var(--ink3);font-weight:800;letter-spacing:.06em}
+.step.on{background:var(--yellow);border-color:var(--line);color:var(--ink)}
+
+/* 四份 PDF */
+.pdfs{display:flex;flex-direction:column;gap:7px}
+.pdf{display:flex;gap:9px;align-items:flex-start;background:#fffef9;border:2px solid rgba(74,47,24,.18);
+ border-radius:10px;padding:9px 10px}
+.pdf .idx{flex:0 0 22px;height:22px;border-radius:6px;background:var(--green);border:1.5px solid rgba(74,47,24,.25);
+ font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.pdf .t{font-size:13.5px;font-weight:900;line-height:1.35}
+.pdf .m{font-size:11.5px;color:var(--ink2);line-height:1.55;margin-top:2px}
+.pdf .m code{background:#f4ecd8;padding:1px 5px;border-radius:4px;font-size:11px;word-break:break-all}
+
+/* 清单 */
+.item{display:flex;gap:9px;padding:8px 0;border-top:1px dashed #e8dfcc}
+.item:first-of-type{border-top:0}
+.item:last-child{padding-bottom:0}
+.chk{flex:0 0 20px;width:20px;height:20px;margin-top:2px;border:2.5px solid rgba(74,47,24,.40);
+ border-radius:6px;background:#fffef9;cursor:pointer;display:flex;align-items:center;justify-content:center;
+ font-size:13px;line-height:1;color:#2f7d4f;font-weight:900;user-select:none}
+.chk.on{background:var(--green);border-color:var(--line)}
+.item .body{flex:1;min-width:0}
+.item .nm{font-size:13.5px;font-weight:900;line-height:1.4}
+.item .ds{font-size:11.5px;color:var(--ink2);line-height:1.6;margin-top:2px}
+.item .ds em{font-style:normal;color:#a8381f;font-weight:700}
+.item.done .nm{text-decoration:line-through;text-decoration-thickness:1.5px;color:#8a7a5f}
+.item.done .ds{opacity:.55}
+
+/* 坑 */
+.pit{background:#fffef9;border-left:4px solid var(--red);border-radius:0 9px 9px 0;
+ padding:8px 10px;margin:0 0 7px;font-size:12.5px;line-height:1.62}
+.pit b{font-size:13px}
+.pit .src{display:block;font-size:10.5px;color:var(--ink3);margin-top:3px}
+
+/* 自评 */
+.meters{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.mt{background:#fffef9;border:2px solid rgba(74,47,24,.18);border-radius:10px;padding:8px 9px;cursor:pointer}
+.mt.on{background:var(--green);border-color:rgba(74,47,24,.42)}
+.mt .n{font-size:12.5px;font-weight:900}
+.mt .d{font-size:10.5px;color:var(--ink2);line-height:1.5;margin-top:1px}
+.mt.on .d{color:#3f5c2a}
+.sum{margin-top:10px;font-size:12.5px;line-height:1.7;background:#f4ecd8;border-radius:9px;padding:9px 11px}
+.sum b{font-size:15px}
+
+.btn{font:inherit;font-weight:900;font-size:13.5px;color:var(--ink);background:var(--yellow);
+ border:2.5px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;
+ box-shadow:3px 3px 0 rgba(74,47,24,.20);text-decoration:none;display:inline-block}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(74,47,24,.20)}
+.btn.g{background:var(--green)} .btn.b{background:var(--blue)}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:2px}
+.links .btn{width:100%;text-align:center;font-size:12.5px;padding:8px 6px}
+.foot{margin-top:16px;font-size:11px;color:var(--ink3);line-height:1.7;text-align:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);
+ background:var(--ink);color:#fff7e6;font-size:13px;font-weight:700;padding:9px 16px;border-radius:999px;
+ opacity:0;pointer-events:none;transition:.22s;z-index:9;white-space:nowrap}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:420px){
+ h1{font-size:20px}
+ .meters{grid-template-columns:1fr}
+ .links{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<main>
+
+<div class="top">
+  <a class="back" href="index.html">‹ 回农场</a>
+  <div class="who">许绮璇 · 美术</div>
+</div>
+
+<h1>职称评聘 · 材料台</h1>
+<p class="sub">宝安区中小学教师自主评聘。四份 PDF、一次签字、一套佐证——<b>每年被打回的人，八成不是材料不够，是对不上。</b></p>
+
+<div class="verdict">
+  <b>一句话：</b>评委不看你写得多漂亮，只看<b>每一条能不能对上证书、文件、系统</b>。论文那条尤其要小心——论文集、增刊、学会汇编，一律不算正式发表。<a href="career.html">哪些算、哪些不算 ›</a>
+</div>
+
+<!-- 流程 -->
+<div class="card">
+  <h2><span class="no">1</span>先看你走到哪一步</h2>
+  <p class="hint">按 2025 年度的真实节奏排的，2026 年度大概率同一个月令。</p>
+  <div class="flow">
+    <div class="step"><b>8月底</b>核对基础信息</div>
+    <div class="step"><b>9月上</b>系统填报</div>
+    <div class="step"><b>9月下</b>区里打回、重传</div>
+    <div class="step"><b>10月上</b>系统提交截止</div>
+    <div class="step"><b>10月中</b>纸质档归档</div>
+    <div class="step"><b>10月下</b>备案核对签字</div>
+  </div>
+  <div class="hint" style="margin:0">
+    2025 年度：9/28 市里把全区资料<b>统一打回</b>，10/8 系统还有 300 多人“未提交”，10/21–10/23 收纸质档、签备案。别把提交留到最后一天。
+  </div>
+</div>
+
+<!-- 四份 PDF -->
+<div class="card">
+  <h2><span class="no">2</span>四份 PDF，少一份都白干</h2>
+  <p class="hint">三份单独 + 一份整合，命名必须一字不差，四份都要私发给办公室梁晓婷存档。</p>
+  <div class="pdfs">
+    <div class="pdf">
+      <div class="idx">1</div>
+      <div>
+        <div class="t">评聘登记表</div>
+        <div class="m"><code>中小学教师职称（职务）评聘登记表（姓名）</code></div>
+      </div>
+    </div>
+    <div class="pdf">
+      <div class="idx">2</div>
+      <div>
+        <div class="t">佐证材料</div>
+        <div class="m"><code>佐证材料（姓名）</code>　—— 下面第 3 节逐项核对</div>
+      </div>
+    </div>
+    <div class="pdf">
+      <div class="idx">3</div>
+      <div>
+        <div class="t">A3 评审工作表</div>
+        <div class="m"><code>评审工作表（姓名）</code>　—— A3 纸型，别打成 A4</div>
+      </div>
+    </div>
+    <div class="pdf">
+      <div class="idx">4</div>
+      <div>
+        <div class="t">整合总 PDF</div>
+        <div class="m">前三份按顺序合成一个，扫描要正、要清晰，别用手机斜着拍</div>
+      </div>
+    </div>
+  </div>
+  <div class="hint" style="margin:10px 0 0">
+    <b style="color:#a8381f">手写签名 + 日期</b>：三份材料都要，日期不能空。2025 年度的口径是签在 12 月 31 日前。
+  </div>
+</div>
+
+<!-- 佐证清单 -->
+<div class="card">
+  <h2><span class="no">3</span>佐证材料清单（点一下打勾）</h2>
+  <p class="hint">勾选会存在这台设备上，下次打开还在。红色字是美术老师最常缺的。</p>
+
+  <div class="item"><div class="chk" data-k="c1">✓</div><div class="body">
+    <div class="nm">学历、学位证</div><div class="ds">最高学历即可；学信网备案表备一份。</div></div></div>
+
+  <div class="item"><div class="chk" data-k="c2">✓</div><div class="body">
+    <div class="nm">教师资格证</div><div class="ds">原件在科研处 A609（1 月统一注册盖章），要扫描件先去领。</div></div></div>
+
+  <div class="item"><div class="chk" data-k="c3">✓</div><div class="body">
+    <div class="nm">现任职称证 / 聘书</div><div class="ds">聘任年限从聘书起算，不是从评审通过那天算。</div></div></div>
+
+  <div class="item"><div class="chk" data-k="c4">✓</div><div class="body">
+    <div class="nm">班主任 / 年级组长 / 科组长年限</div><div class="ds"><em>最容易缺证明。</em>要任职文件或德育处盖章的年限表，光写“担任 3 年”不算。</div></div></div>
+
+  <div class="item"><div class="chk" data-k="c5">✓</div><div class="body">
+    <div class="nm">课时量证明（课表）</div><div class="ds"><em>课表上必须有你名字。</em>2025 年就卡过这一条，教学处重出了一版带姓名的课表。</div></div></div>
+
+  <div class="item"><div class="chk" data-k="c6">✓</div><div class="body">
+    <div class="nm">校级以上公开课 / 示范课</div><div class="ds">通知 + 教案 + 听课记录，三样齐全。只有照片不算。</div></div></div>
+
+  <div class="item"><div class="chk" data-k="c7">✓</div><div class="body">
+    <div class="nm">课题（立项 + 结题）</div><div class="ds">主持才算“主持”；参与者只算参与，别混填。校级课题也能用，但要结题。</div></div></div>
+
+  <div class="item"><div class="chk" data-k="c8">✓</div><div class="body">
+    <div class="nm">论文（封面 + 目录 + 正文 + 检索页）</div><div class="ds"><em>四样缺一不可。</em>要 CN/ISSN、三大网可查；论文集、增刊、学会汇编不认。</div></div></div>
+
+  <div class="item"><div class="chk" data-k="c9">✓</div><div class="body">
+    <div class="nm">本人获奖</div><div class="ds">政府 / 教育局 / 教研部门颁发的最硬；协会、机构、公司办的奖要慎填。</div></div></div>
+
+  <div class="item"><div class="chk" data-k="c10">✓</div><div class="body">
+    <div class="nm">指导学生获奖</div><div class="ds"><em>美术老师的主战场。</em>证书上要有你的名字（指导教师），没有就找主办方补或开证明。</div></div></div>
+
+  <div class="item"><div class="chk" data-k="c11">✓</div><div class="body">
+    <div class="nm">指导青年教师</div><div class="ds"><em>最隐蔽的坑：</em>你写了指导谁，被指导人的材料里也要写你，表格和系统两处都得对上。</div></div></div>
+
+  <div class="item"><div class="chk" data-k="c12">✓</div><div class="body">
+    <div class="nm">继续教育 / 公需课学时</div><div class="ds">系统里能查，截图要能看到姓名和年度。</div></div></div>
+
+  <div class="item"><div class="chk" data-k="c13">✓</div><div class="body">
+    <div class="nm">年度考核结果</div><div class="ds">近三年，合格以上；有优秀更好，要能对上备案表。</div></div></div>
+</div>
+
+<!-- 坑 -->
+<div class="card">
+  <h2><span class="no">4</span>2025 年被集体打回的 6 个坑</h2>
+  <p class="hint">这些不是猜的，是区里反馈后办公室逐条转述的。</p>
+
+  <div class="pit"><b>① 示范引领材料大片空白</b><br>区里 9 月 24 日才明确“示范引领作用”的参考意见，很多人前面根本没准备，整块空着。<span class="src">办公室 9-28 通知</span></div>
+
+  <div class="pit"><b>② 写了指导青年教师，被指导人那边没同步</b><br>“若佐证材料里加上了被指导教师的材料，则这个表格以及系统里就都要写上被指导老师的情况。”只写一头，等于没写。<span class="src">办公室 10-08 提醒</span></div>
+
+  <div class="pit"><b>③ 课表没有教师姓名</b><br>拿学期大课表直接交，上面只有班级和科目。教学处后来重新补了姓名才过关。<span class="src">办公室 9-30</span></div>
+
+  <div class="pit"><b>④ 三份材料忘手写签名和日期</b><br>打印得再漂亮，签名栏空着就是废件，而且日期有上限要求。<span class="src">办公室 9-29</span></div>
+
+  <div class="pit"><b>⑤ 系统拖到最后一天，全区 300 多人“未提交”</b><br>区里直接点名，当天必须提交，否则影响整校上报备案。<span class="src">区通知 10-08</span></div>
+
+  <div class="pit"><b>⑥ 备案信息不核对就签字</b><br>签字确认只有几小时窗口，签完再改要走更正流程。核对时重点看：职称名称、取得时间、聘任时间。<span class="src">办公室 10-23</span></div>
+</div>
+
+<!-- 自评 -->
+<div class="card">
+  <h2><span class="no">5</span>硬件齐不齐（不是打分，是查缺）</h2>
+  <p class="hint">八项里点亮几项，就知道明年申报前还差什么。点一下切换。</p>
+
+  <div class="meters" id="meters">
+    <div class="mt" data-m="m1"><div class="n">学历达标</div><div class="d">本科及以上</div></div>
+    <div class="mt" data-m="m2"><div class="n">任职年限够</div><div class="d">二级满 4 年 / 一级满 5 年</div></div>
+    <div class="mt" data-m="m3"><div class="n">班主任年限</div><div class="d">有盖章的年限证明</div></div>
+    <div class="mt" data-m="m4"><div class="n">课时量够</div><div class="d">课表带姓名</div></div>
+    <div class="mt" data-m="m5"><div class="n">校级公开课</div><div class="d">近三年至少 1 次</div></div>
+    <div class="mt" data-m="m6"><div class="n">课题</div><div class="d">主持或参与，已结题</div></div>
+    <div class="mt" data-m="m7"><div class="n">正式发表论文</div><div class="d">CN/ISSN + 三大网可查</div></div>
+    <div class="mt" data-m="m8"><div class="n">获奖（本人/指导学生）</div><div class="d">区级以上，证书有名字</div></div>
+  </div>
+
+  <div class="sum" id="sum">点亮你已有的项，这里会告诉你还缺什么。</div>
+</div>
+
+<!-- 补缺 -->
+<div class="card">
+  <h2><span class="no">6</span>缺的那块，去哪补</h2>
+  <p class="hint">站里现成的四个入口，不用再到处翻。</p>
+  <div class="links">
+    <a class="btn g" href="awards.html">获奖台账 ›</a>
+    <a class="btn b" href="career.html">发表与认定 ›</a>
+    <a class="btn" href="papers.html">论文与课题库 ›</a>
+    <a class="btn" href="lab.html">科研实操台 ›</a>
+  </div>
+</div>
+
+<div class="foot">
+  口径来源：办公室 / 职称评聘群 2026 年 8–10 月通知原文；论文认定见「发表与认定」页所引深人社与粤人社规〔2022〕30 号。<br>
+  具体条款以当年区教育局通知为准，这里只帮你别踩重复的坑。
+</div>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var K_CHK='xqx_title_chk_v1', K_M='xqx_title_m_v1';
+  function $(id){return document.getElementById(id)}
+  function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');
+    clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('on')},1600)}
+  function get(k){try{return JSON.parse(localStorage.getItem(k)||'{}')||{}}catch(e){return{}}}
+  function set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+
+  var chk=get(K_CHK);
+  [].forEach.call(document.querySelectorAll('.chk'),function(el){
+    var k=el.getAttribute('data-k');
+    if(chk[k]){el.classList.add('on');el.closest('.item').classList.add('done')}
+    el.addEventListener('click',function(){
+      chk[k]=!chk[k];
+      el.classList.toggle('on',!!chk[k]);
+      el.closest('.item').classList.toggle('done',!!chk[k]);
+      set(K_CHK,chk);
+      if(chk[k]) toast('打勾：'+el.closest('.item').querySelector('.nm').textContent);
+    });
+  });
+
+  var M={
+    m1:'学历',m2:'任职年限',m3:'班主任年限',m4:'课时量',
+    m5:'公开课',m6:'课题',m7:'正式发表论文',m8:'获奖'
+  };
+  var ms=get(K_M);
+  function renderSum(){
+    var on=Object.keys(M).filter(function(k){return ms[k]});
+    var off=Object.keys(M).filter(function(k){return !ms[k]});
+    var s='';
+    if(!on.length){ s='点亮你已有的项，这里会告诉你还缺什么。'; }
+    else{
+      s='已齐 <b>'+on.length+'/8</b>　'+on.map(function(k){return M[k]}).join('、');
+      if(off.length){
+        s+='<br><span style="color:#a8381f">还缺：'+off.map(function(k){return M[k]}).join('、')+'</span>';
+        if(!ms.m7) s+='<br>论文这块最慢，一篇从投到见刊常要 3–6 个月，按申报窗口往前倒推。';
+      }else{
+        s+='<br><span style="color:#2f7d4f">八项都齐，接下来只是把佐证按清单排好、别漏签名。</span>';
+      }
+    }
+    $('sum').innerHTML=s;
+  }
+  [].forEach.call(document.querySelectorAll('.mt'),function(el){
+    var k=el.getAttribute('data-m');
+    if(ms[k]) el.classList.add('on');
+    el.addEventListener('click',function(){
+      ms[k]=!ms[k]; el.classList.toggle('on',!!ms[k]); set(K_M,ms); renderSum();
+    });
+  });
+  renderSum();
+})();
+</script>
+</body>
+</html>
