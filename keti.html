@@ -46,6 +46,14 @@ h1{font-size:23px;line-height:1.3;margin:6px 0 6px}
 .track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#a9d47c,#5f9e33);border-radius:999px;transition:.35s}
 .bar .hint{font-size:11px;color:var(--ink3);margin-top:5px;line-height:1.5}
 
+/* 三类课题卡 */
+.pick{border:2px solid rgba(74,47,24,.14);border-radius:10px;background:#fffef9;padding:9px 10px;margin:0 0 7px}
+.pick .ph{display:flex;align-items:center;gap:7px;margin-bottom:3px}
+.pick .ph b{font-size:12.5px;font-weight:900;flex:1}
+.pick .pl{font-size:11.5px;line-height:1.72;color:var(--ink2);margin-top:2px}
+.pick .pl b{color:var(--ink)}
+.pick .pl i{font-style:normal;color:var(--ink3);font-weight:800;font-size:10.5px;margin-right:3px}
+
 /* 跳转 */
 .jump{position:sticky;top:0;z-index:6;background:var(--paper);display:flex;gap:6px;overflow-x:auto;
  padding:7px 0 8px;margin:-2px 0 4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
@@ -180,11 +188,12 @@ details.qa .qa-b b{color:var(--ink)}
 </div>
 
 <h1>课题作战室</h1>
-<p class="sub">这次全校只推上去 1 个，你被"接收为校级"。<b>名额问题不是能力问题</b>，但下一轮不能再靠运气——这一页把评审那 90 秒里看的东西，全部拆开给你。</p>
+<p class="sub">这次全校只中了 1 个，你被"接收为校级"。<b>但这不是"每校 1 个名额"</b>——区里的通知写得很清楚，一般课题不限职称、不限校额。这一页把三类课题的区别、五个会被直接作废的雷区、以及评审那一两分钟里看的东西，全拆开。</p>
 
 <div class="now">
   <h2>先认清一件事</h2>
-  <p>你报的是<span class="hl">青年教师专项</span>——这类专项全校名额常常只有 1 个，十几个人抢，中了是意外。<b>下一轮改报"一般课题"</b>，名额是专项的几倍，同样的本子命中率完全不同。</p>
+  <p><b>先纠正一个说法：没有"全校 1 个名额"这回事。</b>只有<span class="hl">重点课题</span>是"原则上每校最多立项 1 项"；<span class="hl">一般课题和专项课题都不限校额</span>，只受全区总量控制。全校只中 1 个，是区里评审的结果，不是学校只推了 1 个。</p>
+  <p>你报的是<span class="hl">青年教师专项</span>——35 岁以下都往这里挤，是竞争最集中的一条道。<b>下一轮报"一般课题"</b>：不限职称、申报人只需 1 名业务主持人，对没有副高的老师是最友好的一条路。</p>
   <p>第二件事：校级<b>不算"县级以上"</b>，七选二第 1 项不认。所以校级这一年的价值不在职称，在于<span class="hl">攒研究基础</span>——2027 年 9 月拿它升区级，那时候你手上有数据、有课例、有论文，本子厚度跟这次不是一个量级。</p>
   <p>这一页按这个顺序走：<b>先看评审怎么毙掉一份本子 → 再选一个能中的题 → 逐栏填 → 开题不被问倒 → 一年留痕 → 结题拿证</b>。</p>
 </div>
@@ -232,12 +241,54 @@ details.qa .qa-b b{color:var(--ink)}
     </tr>
   </table>
 
+  <div class="tagline">三类课题：你到底能报哪一类</div>
+  <div class="pick">
+    <div class="ph"><b>重点课题</b><span class="sc n">你报不了</span></div>
+    <div class="pl"><i>门槛</i>副高及以上职称，可由行政主持人和业务主持人各 1 名共同申报</div>
+    <div class="pl"><i>校额</i><b>原则上每校最多立项 1 项</b>——这才是"1 个名额"说法的来源</div>
+  </div>
+
+  <div class="pick" style="border-color:#7fa85a;background:#f4f9ec">
+    <div class="ph"><b>一般课题</b><span class="sc y">首选</span></div>
+    <div class="pl"><i>门槛</i>不限职称，只需 1 名业务主持人，有一定研究基础即可</div>
+    <div class="pl"><i>校额</i><b>不限校额</b>，只受全区总量控制</div>
+  </div>
+
+  <div class="pick">
+    <div class="ph"><b>青年教师专项</b><span class="sc m">可报</span></div>
+    <div class="pl"><i>门槛</i>35 周岁以下（1991-09-01 后出生）；<b>已主持完成过青年专项的不得再报</b></div>
+    <div class="pl"><i>校额</i>不限，但所有年轻老师都挤这条道，同类竞争最集中</div>
+  </div>
+  <p style="font-size:11px;color:var(--ink3);line-height:1.6;margin:5px 0 0">另外还有数字化转型、深化课程教学、STEM 等专项。评审阶段可能按选题内容把一般课题调剂成专项，属正常现象。</p>
+
+  <div class="tagline">四条限项铁律（撞一条就白写）</div>
+  <table class="tw">
+    <tr><th style="width:22px">#</th><th>规则</th></tr>
+    <tr><td>1</td><td>同一人<b>只能申报 1 项</b>区课题</td></tr>
+    <tr><td>2</td><td>作为成员参加其他项目<b>不超过 2 项</b>（含在研区课题）——挂名也要算在这一条里</td></tr>
+    <tr><td>3</td><td>现主持区级及以上课题<b>未结题</b>的，不得申报新课题</td></tr>
+    <tr><td>4</td><td>已立项 2026 年省、市级课题的主持人，<b>一律不得</b>申报区课题</td></tr>
+  </table>
+
   <div class="warn">
-    <b>这次最可能的三个原因，按可能性排：</b><br>
-    ① <b>名额</b>——专项全校就 1 个，这是主因，跟你本子质量关系不大；<br>
-    ② <b>类型选错</b>——专项名额最少，一般课题名额多，报错了赛道；<br>
-    ③ <b>本子缺"前期基础"</b>——青年教师最容易漏这一栏，评委看不到你能做的证据。<br>
-    <b>怎么确认：</b>问洪雅湘一句"这次全校报了几项、推了几项、评审有没有反馈意见"。有反馈就按反馈改，没反馈就按上面三条自查。
+    <b>五个雷区，每一个都直接判死，没有补救：</b><br>
+    ① <b>匿名活页写了名字或学校名 → 作废。</b>《课题设计论证》活页是匿名送审，任何时候不得出现真实人名、单位名、与主持人相关的信息。写"我校""航瑞中学""我班"都算。<b>这是最冤的一条，也是每年都有人栽的一条。</b><br>
+    ② <b>同主题重复立项 → 撤项。</b>同一个题目同时立项区级及以上课题，区级按撤项处理。<br>
+    ③ <b>报重点落选 → 不转一般。</b>重点课题未入围的，不参加一般课题评审，没有"保底"。<br>
+    ④ <b>命名不合规 → 退回。</b>五份材料统一按"单位+主持人姓名+课题类别"命名，例：航瑞中学许绮璇一般课题设计论证活页。<br>
+    ⑤ <b>科研诚信 → 三年禁报。</b>抄袭、造假一经查实，不予立项或撤项，三年内禁止申报区级及以上课题。
+  </div>
+
+  <div class="note">
+    <b>那这次为什么只中 1 个？</b>三种可能，问一句就能确认：<br>
+    ① <b>本子质量差在评审</b>——全区一起评，你的排名靠后（最常见，也最可改）；<br>
+    ② <b>活页违规被作废</b>——如果活页里出现过"我校""航瑞"，可能根本没进评审；<br>
+    ③ <b>选题撞车</b>——同主题已有人立项，按规则撤项。<br>
+    <b>怎么问：</b>"洪老师，这次区里评审有没有给反馈意见？我的活页有没有格式问题？"——这两句比"为什么没中"更容易得到真话。
+  </div>
+
+  <div class="ok">
+    <b>一个反常识的判断：</b>你这次没中，反而让下一轮更稳。因为校级这一年你能拿到"真实数据"——学生作品、前后测、课例录像。区级评审最认这个，而第一次申报的人恰恰没有。<b>校级不是降级，是给你一年时间攒证据。</b>
   </div>
 
   <div class="ok">
@@ -247,17 +298,17 @@ details.qa .qa-b b{color:var(--ink)}
   <div class="tagline">这次和下次的差别，就三行</div>
   <table>
     <tr><th style="width:70px">维度</th><th>这次（2026-09）</th><th>下次（2027-09 升区级）</th></tr>
-    <tr><td>赛道</td><td>青年教师专项，全校 1 个名额</td><td><b>一般课题</b>，名额多几倍</td></tr>
+    <tr><td>赛道</td><td>青年教师专项，35 岁以下集中竞争</td><td><b>一般课题</b>，不限职称、不限校额</td></tr>
     <tr><td>基础</td><td>从零开始写</td><td>有一年校级研究数据 + 结题证书</td></tr>
     <tr><td>成果</td><td>只能承诺</td><td>能拿出已完成的课例和论文</td></tr>
   </table>
 
   <div class="task"><div class="tk" data-k="k0a">✓</div><div class="c">
-    <div class="n">问洪雅湘：全校报几项、推几项、有无评审反馈<em class="hard">本周</em></div>
-    <div class="d">这一句决定你按"名额问题"还是"本子问题"来准备。有反馈就要反馈原文。</div></div></div>
+    <div class="n">问洪雅湘：区里评审有无反馈、我的活页有无格式问题<em class="hard">本周</em></div>
+    <div class="d">重点问活页——如果里面出现过"我校""航瑞"，可能直接被判作废，那就不是质量问题是规则问题。</div></div></div>
   <div class="task"><div class="tk" data-k="k0b">✓</div><div class="c">
-    <div class="n">确认下一轮报"一般课题"，不是专项</div>
-    <div class="d">问一句"明年一般课题和专项各几个名额"，按名额多的报。</div></div></div>
+    <div class="n">下一轮报"一般课题"，并确认自己没撞限项</div>
+    <div class="d">查三件事：手上有没有未结题的区级课题、有没有已立项的省市级课题、有没有已经在 2 个课题组里挂名。</div></div></div>
 </div>
 
 <!-- ============ 1 ============ -->
@@ -688,7 +739,7 @@ details.qa .qa-b b{color:var(--ink)}
 
 <div class="foot">
   依据：粤人社规〔2022〕30 号第四十三条 · 学校科研处 2026-09/11 通知原文 · 广东省课题管理常规<br>
-  申报书栏目与字数为常见区间，以当年下发的模板为准 · 版本 v174 · 2026-12-05
+  申报书栏目与字数为常见区间，以当年下发的模板为准 · 版本 v175 · 2026-12-05
 </div>
 
 </main>

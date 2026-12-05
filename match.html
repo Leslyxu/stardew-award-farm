@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>赛事雷达 · 哪个能报、报了顶哪条</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{
+ --ink:#3a2a18; --ink2:#6b5638; --ink3:#a08c6c;
+ --line:#4a2f18; --paper:#fdf6e5; --card:#fffdf6;
+ --yellow:#ffd964; --green:#cdeaa5; --blue:#c3e2f7; --red:#e05a3a;
+ --g:#2f7d4f;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);
+ font:16px/1.62 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+ padding:14px 0 40px;-webkit-font-smoothing:antialiased;
+ background-image:radial-gradient(rgba(74,47,24,.045) 1px,transparent 1px);background-size:14px 14px}
+main{max-width:620px;margin:0 auto;padding:0 16px}
+a{color:#8a5a2b}
+.top{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 10px}
+.back{font-size:12.5px;color:var(--ink3);text-decoration:none;font-weight:700}
+.who{font-size:12.5px;color:var(--ink3)}
+h1{font-size:23px;line-height:1.3;margin:6px 0 6px}
+.sub{font-size:13px;line-height:1.7;color:var(--ink2);margin:0 0 12px}
+.sub b{color:var(--ink)}
+
+.now{background:var(--ink);color:#fff7e6;border-radius:14px;padding:15px 15px 14px;margin:0 0 12px;
+ box-shadow:5px 5px 0 rgba(74,47,24,.22)}
+.now h2{margin:0 0 8px;font-size:14px;color:#ffd964;letter-spacing:.04em}
+.now p{margin:0 0 8px;font-size:13.5px;line-height:1.75}
+.now p:last-child{margin-bottom:0}
+.now b{color:#fff}
+.now .hl{color:#ffd964;font-weight:900}
+
+.bar{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:0 0 12px}
+.st{background:var(--card);border:2.5px solid var(--line);border-radius:12px;padding:9px 6px 8px;
+ box-shadow:3px 3px 0 rgba(74,47,24,.14);text-align:center}
+.st .n{font-size:20px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
+.st .l{font-size:9.5px;color:var(--ink3);margin-top:2px;white-space:nowrap}
+.st.o .n{color:#a8381f} .st.n .n{color:#2c5075}
+.st.w .n{color:#7a6440} .st.p .n{color:#8c8c8c}
+
+.jump{position:sticky;top:0;z-index:6;background:var(--paper);display:flex;gap:6px;overflow-x:auto;
+ padding:7px 0 8px;margin:-2px 0 4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.jump::-webkit-scrollbar{display:none}
+.jump a{flex:0 0 auto;font-size:11.5px;font-weight:900;color:var(--ink);background:#fffef9;
+ border:2px solid rgba(74,47,24,.28);border-radius:999px;padding:4px 10px;text-decoration:none}
+.jump a:active{background:var(--yellow)}
+
+.card{scroll-margin-top:60px;background:var(--card);border:2.5px solid var(--line);border-radius:14px;
+ box-shadow:4px 4px 0 rgba(74,47,24,.14);padding:14px;margin:0 0 12px}
+.card h2{margin:0 0 3px;font-size:14.5px;font-weight:900;display:flex;align-items:center;gap:6px}
+.card .hint{margin:0 0 10px;font-size:11.5px;color:var(--ink3);line-height:1.6}
+.no{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;
+ background:var(--ink);color:#fff7e6;border-radius:7px;font-size:11.5px;flex:0 0 auto}
+
+.fseg{display:flex;gap:6px;margin:0 0 10px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.fseg::-webkit-scrollbar{display:none}
+.fseg button{flex:0 0 auto;font:inherit;font-size:11.5px;font-weight:900;padding:6px 11px;border-radius:999px;
+ cursor:pointer;border:2px solid rgba(74,47,24,.22);background:#fffef9;color:var(--ink2)}
+.fseg button.on{background:var(--ink);color:#ffd964;border-color:var(--ink)}
+
+/* 赛事卡 */
+.ev{border:2px solid rgba(74,47,24,.18);border-radius:11px;background:#fffef9;padding:10px 11px;margin:0 0 8px}
+.ev.past{opacity:.62}
+.ev.checked{border-color:#5f9e33;background:#f5faee}
+.ev .eh{display:flex;align-items:flex-start;gap:7px}
+.ev .cb{flex:0 0 19px;width:19px;height:19px;margin-top:2px;border:2.5px solid rgba(74,47,24,.35);border-radius:5px;
+ background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;
+ font-size:11px;color:transparent;font-weight:900;user-select:none;line-height:1}
+.ev .cb.on{background:var(--green);border-color:var(--line);color:#2f7d4f}
+.ev .en{font-size:13px;font-weight:900;line-height:1.45;flex:1;min-width:0}
+.ev .lv{font-size:9.5px;font-weight:900;border-radius:4px;padding:1px 5px;white-space:nowrap;flex:0 0 auto;margin-top:2px}
+.lv.g{background:#fbdcd4;color:#a8381f}   /* 国家 */
+.lv.s{background:#e7eef7;color:#2c5075}   /* 省 */
+.lv.c{background:#e0eecb;color:#3f6b25}   /* 市 */
+.lv.d{background:#ffeec2;color:#8a5a10}   /* 区 */
+.ev .ed{font-size:11.5px;line-height:1.72;color:var(--ink2);margin-top:5px}
+.ev .ed b{color:var(--ink)}
+.ev .due{display:inline-block;font-size:10.5px;font-weight:900;background:#fff3c9;color:#7a4a10;
+ border-radius:5px;padding:1px 6px;margin-top:5px;margin-right:4px}
+.ev .due.hot{background:#fbdcd4;color:#a8381f}
+.ev .due.off{background:#eee;color:#8c8c8c}
+.ev .use{font-size:11.5px;line-height:1.65;margin-top:6px;color:#3a5222;background:#eef6e3;
+ border-radius:7px;padding:5px 8px}
+.ev .use b{color:#2c4018}
+
+.copybar{display:flex;gap:7px;margin:10px 0 0}
+.cp{flex:1;font:inherit;font-size:11.5px;font-weight:900;padding:9px;border-radius:9px;cursor:pointer;
+ border:2px solid var(--line);background:var(--yellow);color:#4a3010;box-shadow:2px 2px 0 rgba(74,47,24,.16)}
+.cp:active{transform:translate(1px,1px);box-shadow:1px 1px 0 rgba(74,47,24,.16)}
+.cp.ghost{background:#fffef9;box-shadow:none;font-weight:800;color:var(--ink2);border-color:rgba(74,47,24,.22)}
+.cpaste{font-size:10.5px;color:var(--g);font-weight:900;margin-top:6px;min-height:14px}
+
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:7px 6px;border-bottom:1px solid #e8dfcc;text-align:left;line-height:1.5;vertical-align:top}
+th{font-size:11px;color:var(--ink3);font-weight:900;letter-spacing:.03em}
+td b{font-weight:900}
+tr:last-child td{border-bottom:0}
+.tw th:first-child,.tw td:first-child{white-space:nowrap}
+
+.note{background:#fff8dc;border:1.5px dashed rgba(74,47,24,.28);border-radius:9px;padding:9px 10px;
+ font-size:11.5px;line-height:1.7;color:#5c4515;margin:9px 0}
+.note b{color:#3a2a18}
+.warn{background:#fdece7;border:1.5px solid #e8b7a8;border-radius:9px;padding:9px 10px;
+ font-size:11.5px;line-height:1.7;color:#8a2f18;margin:9px 0}
+.warn b{color:#5f1d0e}
+.ok{background:#eef6e3;border:1.5px solid #bcd79a;border-radius:9px;padding:9px 10px;
+ font-size:11.5px;line-height:1.7;color:#2c4018;margin:9px 0}
+
+.tagline{font-size:11.5px;font-weight:900;color:var(--ink);margin:13px 0 6px;
+ padding-left:8px;border-left:3px solid var(--yellow);letter-spacing:.02em}
+.tagline:first-child{margin-top:2px}
+
+/* 项目通道 */
+.pj{border:2px solid rgba(74,47,24,.16);border-radius:10px;background:#fffef9;padding:9px 10px;margin:0 0 8px}
+.pj .ph{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-bottom:3px}
+.pj .pn{font-size:12.5px;font-weight:900;flex:1;line-height:1.4}
+.pj .pt{font-size:9.5px;font-weight:900;background:#e7eef7;color:#2c5075;border-radius:4px;padding:1px 5px;white-space:nowrap}
+.pj .pd{font-size:11.5px;line-height:1.72;color:var(--ink2)}
+.pj .pd b{color:var(--ink)}
+
+.foot{margin:16px 0 0;font-size:10.5px;color:var(--ink3);line-height:1.8;text-align:center}
+@media (max-width:430px){
+ h1{font-size:21px}
+ table{font-size:11.5px}
+ th,td{padding:6px 5px}
+ .bar{gap:5px}
+ .st .n{font-size:18px}
+ .st .l{font-size:9px}
+}
+</style>
+</head>
+<body>
+<main>
+
+<div class="top">
+  <a class="back" href="index.html">‹ 回农场</a>
+  <span class="who">赛事雷达</span>
+</div>
+
+<h1>赛事雷达</h1>
+<p class="sub">把你 11 月整理的那 26 项重新洗了一遍：<b>删掉 6 项外市比赛</b>（报了也不收）、<b>合并 3 组重复</b>，再补上群里今年真实发过的 6 项。只留你能报的。</p>
+
+<div class="now">
+  <h2>三句话概括</h2>
+  <p><b>① 现在真正开着口的只有 5 个。</b>文创大赛、美术教育成果、畅想未来宝安、市级书法大赛、省级翰墨青春。前三个都在 12 月上中旬截止。</p>
+  <p><b>② 别报外市的。</b>广州、珠海、惠州、中山、东莞那 6 项，只收本市学籍，报了不进评审。之前那版标了"好参加 5★"，是错的。</p>
+  <p>③ <span class="hl">比赛不是主线，是佐证。</span>它只顶"指导学生获奖"和"教学比赛奖"两条。真正决定你 2027 年过不过的，还是论文和课题。但比赛是唯一"一年能攒好几次"的东西，所以别放过。</p>
+</div>
+
+<div class="bar">
+  <div class="st o"><div class="n" id="c-open">0</div><div class="l">现在能报</div></div>
+  <div class="st n"><div class="n" id="c-next">0</div><div class="l">明年上半年</div></div>
+  <div class="st w"><div class="n" id="c-wait">0</div><div class="l">等通知</div></div>
+  <div class="st p"><div class="n" id="c-past">0</div><div class="l">已截止</div></div>
+</div>
+
+<div class="jump">
+  <a href="#s3">↓ 三条项目通道（比比赛值钱）</a><a href="#s4">↓ 交稿硬规矩</a><a href="#s5">↓ 删掉了什么</a>
+</div>
+
+<!-- 0 -->
+<div class="card" id="s0">
+  <h2><span class="no">0</span>赛事清单</h2>
+  <p class="hint">这几项都在这两周。勾上你要报的，最后可以一键复制成清单。下面的筛选可以只看某一类。</p>
+
+  <div class="fseg">
+    <button class="on" data-f="all">全部</button>
+    <button data-f="open">现在能报</button>
+    <button data-f="next">明年上半年</button>
+    <button data-f="wait">等通知</button>
+    <button data-f="past">已截止</button>
+  </div>
+
+  <div id="list-open"></div>
+
+  <div class="copybar">
+    <button class="cp" id="cpPick">复制我勾选的清单</button>
+    <button class="cp ghost" id="cpAll">复制全部能报的</button>
+  </div>
+  <div class="cpaste" id="cpmsg"></div>
+</div>
+
+<!-- 1 -->
+<div class="card" id="s1">
+  <h2><span class="no">1</span>明年上半年（2027-01 至 07）</h2>
+  <p class="hint">这些不用现在动，但要记在日历上。上半年是你攒"指导奖"的主战场。</p>
+  <div class="note">
+    <b>为什么上半年最关键：</b>2027 年 5 月要交职称材料，上半年拿到的奖刚好赶得上。<b>3 月前投出去的，才算数。</b>
+  </div>
+  <div id="list-next"></div>
+</div>
+
+<!-- 2 -->
+<div class="card" id="s2">
+  <h2><span class="no">2</span>等通知（常年有，时间不定）</h2>
+  <p class="hint">这几项每年都办，但发文时间不固定。看到通知就要在 3 天内动，因为校内往往只留一周。</p>
+  <div id="list-wait"></div>
+  <div class="tagline">今年已截止的（明年照这个时间盯）</div>
+  <div id="list-past"></div>
+</div>
+
+<!-- 3 -->
+<div class="card" id="s3">
+  <h2><span class="no">3</span>不是比赛，但比比赛值钱：三条项目通道</h2>
+  <p class="hint">比赛顶的是"指导奖"，这三条顶的是"课题"和"资源被采用"——七选二里的硬项。</p>
+
+  <div class="pj">
+    <div class="ph"><span class="pn">深圳市"每周半天计划"课程开发项目</span><span class="pt">市级·无名额限制</span></div>
+    <div class="pd">
+      <b>为什么最值得：</b>2026 年全市评出 <b>1000 项</b>，我校一次中 3 项。没有校额限制，只要课程设计过关就立项。<br>
+      <b>你能报哪类：</b>"一校一馆"学习空间课程（把学校场馆做成课程）、新增实践基地课程（把美术馆、古村落做成课）。<br>
+      <b>时间：</b>4 月底前报送，8 月公示，开发周期一年。<br>
+      <b>验收后：</b>课程资源上传深圳校外教育平台，<b>颁项目结项证书</b>，全市学校可用。<br>
+      <b>顶哪条：</b>七选二第 5 项"资源被市级以上教育行政部门采用"——这就是最干净的证据。
+    </div>
+  </div>
+
+  <div class="pj">
+    <div class="ph"><span class="pn">深圳市教育科学规划课题（一般项目）</span><span class="pt">市级</span></div>
+    <div class="pd">
+      <b>名额：</b>一般项目名额分配到区，宝安区近年是 <b>65 项</b>（全市 500 项）。<br>
+      <b>比区级难在哪：</b>要跟全区所有学段竞争，本子要更硬。但市级课题对职称是加分，不是必需。<br>
+      <b>什么时候：</b>一般年底发文、次年评审。看到通知再准备就晚了，<b>提前两个月定题</b>。
+    </div>
+  </div>
+
+  <div class="pj">
+    <div class="ph"><span class="pn">宝安区教育科学规划课题（一般课题）</span><span class="pt">区级·不限职称</span></div>
+    <div class="pd">
+      <b>今年：</b>9 月 20 日截止，你报的青年教师专项没中，转校级。<br>
+      <b>明年：</b>改报<b>一般课题</b>——不限职称、不限校额，只需 1 名业务主持人。同样 9 月截止，7 月就要定题。<br>
+      <b>细节看：</b><a href="keti.html">课题作战室 ›</a>
+    </div>
+  </div>
+
+  <div class="ok">
+    <b>一条换算：</b>一个市级项目结项证书 ≈ 三项区级指导奖。因为前者顶的是"课题/资源"硬项，后者只是"获奖"里的加分。<b>如果时间只够做一件，做项目，不做比赛。</b>
+  </div>
+</div>
+
+<!-- 4 -->
+<div class="card" id="s4">
+  <h2><span class="no">4</span>交稿的四条硬规矩</h2>
+  <p class="hint">这四条不看水平，只看细不细。每年都有人栽在这里。</p>
+
+  <table class="tw">
+    <tr><th style="width:22px">#</th><th style="width:78px">规矩</th><th>为什么</th></tr>
+    <tr><td>1</td><td>不能代笔</td><td>初评会查重、会比对学生平时作业。代笔一旦发现，取消资格，还进黑名单</td></tr>
+    <tr><td>2</td><td>证书上要有你的名字</td><td><b>这是职称唯一认的东西。</b>集体奖、学校奖不算，必须是"指导教师：许绮璇"</td></tr>
+    <tr><td>3</td><td>单位写全称</td><td>必须是"深圳市宝安区航瑞中学"，与公章一致。写"航瑞中学"可能被退回</td></tr>
+    <tr><td>4</td><td>提前 3 天收齐</td><td>盖章、扫描、上传、补材料，都要时间。卡最后一天的人，年年有</td></tr>
+  </table>
+
+  <div class="warn">
+    <b>最容易被忽略的一条：</b>证书发下来，<b>当天拍照存进「获奖台账」</b>。很多人到申报时才发现证书找不到、或名字写错。<br>
+    台账在这：<a href="awards.html">获奖台账 ›</a>
+  </div>
+
+  <div class="tagline">指导学生参赛的标准动作（照做就行）</div>
+  <p style="font-size:12px;color:var(--ink2);line-height:1.9;margin:0">
+    ① 群里发通知 + 截止日，说清"要交什么、交给谁"<br>
+    ② 截止前 3 天，逐个私信没交的（不要群里催，私信才有效）<br>
+    ③ 收齐后当天：贴报名表 → 编号 → 拍高清图 → 统一盖章<br>
+    ④ 报送后，把"作品名/学生/班级/你"记进台账，标"待评"<br>
+    ⑤ 出结果后，改状态、存证书照片
+  </p>
+</div>
+
+<!-- 5 -->
+<div class="card" id="s5">
+  <h2><span class="no">5</span>删掉了什么，为什么</h2>
+  <p class="hint">你之前那版 26 项，有 9 项是无效的。删掉不是嫌多，是它们真的报不了或重复。</p>
+
+  <table class="tw">
+    <tr><th style="width:88px">删掉的</th><th>原因</th></tr>
+    <tr><td>羊城学校美育节</td><td>广州市教育局主办，只收广州学籍</td></tr>
+    <tr><td>广州规范汉字书写大赛</td><td>同上</td></tr>
+    <tr><td>珠海中小学生书画评选</td><td>只收珠海学籍</td></tr>
+    <tr><td>惠州中小学生书画展示</td><td>只收惠州学籍</td></tr>
+    <tr><td>中山师生现场书法</td><td>只收中山学籍</td></tr>
+    <tr><td>东莞中小学生艺术展演</td><td>只收东莞学籍</td></tr>
+    <tr><td>翰墨青春（×3 条）</td><td>同一比赛重复登记，合并为 1 条</td></tr>
+    <tr><td>全国绘画书法（×3 条）</td><td>同一比赛的不同赛区/届次，合并为 1 条</td></tr>
+  </table>
+
+  <div class="note">
+    <b>一条判断标准：</b>看主办单位。区教育局、市教育局、省教育厅、教育部白名单——这四个层级能报。<br>
+    别的市的教育局主办，只收本市学生，深圳学籍报了也不进评审。<b>以后看到"XX 市"开头的比赛，先看是不是深圳。</b>
+  </div>
+
+  <div class="ok">
+    <b>关于"教育部白名单"：</b>白名单赛事是教育部每年公布的允许举办的竞赛清单，共 30–40 项。白名单里的比赛，<b>获奖证书在职称里认可度最高</b>，也最不容易被质疑。今年清单里跟美术有关的，这一页都标了。
+  </div>
+</div>
+
+<div class="foot">
+  赛事信息来自群内通知与各主办方公开文件 · 截止时间以当年正式通知为准<br>
+  版本 v175 · 2026-12-05
+</div>
+
+</main>
+
+<script>
+(function(){
+  var DATA=[
+    /* ===== 现在能报 ===== */
+    {id:'wc', name:'创艺宝安·学子有礼 宝安区中小学生文创设计大赛', lv:'区', st:'open',
+     due:'12 月 7 日（家长通知）／12 月 16 日（学生通知）', hot:true,
+     body:'宝安元素五选一（历史人文／自然生态／民俗风情／地标建筑／非遗文化），200 字设计说明，成品长宽高各不超 25cm。实物交 A613，背贴报名表。',
+     use:'指导学生获奖 + 育人材料。这是你已经在推的，别断。'},
+
+    {id:'ms', name:'宝安区中小学校美术教育成果作品征集', lv:'区', st:'open',
+     due:'12 月 10 日', hot:true,
+     body:'区教科院主办，学生作品 + 指导教师。走区教学资源平台，需学校账号登录。',
+     use:'既算指导奖，也算"资源被区级采用"。一次两份。'},
+
+    {id:'cx', name:'「畅想未来宝安」绘画·征文·演讲大赛', lv:'区', st:'open',
+     due:'报名 12 月 6 日', hot:true,
+     body:'宝安日报社 + 团区委主办。现场绘画，获奖有现金奖励，优秀作品线下展出。问卷星报名。',
+     use:'区级指导奖，还有媒体曝光。现场赛的形式，含金量比投稿类高。'},
+
+    {id:'sf', name:'深圳市中小学生主题书法大赛（第十四届·经典传学）', lv:'市', st:'open',
+     due:'12 月 31 日',
+     body:'市教育局 + 市书协主办。分小学硬笔／小学毛笔／中学硬笔／中学毛笔，学校选拔推荐。',
+     use:'市级指导奖。书法类里最正规的一项，一年一次。'},
+
+    {id:'hm', name:'「翰墨青春·传承岭南」广东青少年书画大赛（第十届）', lv:'省', st:'open',
+     due:'12 月 31 日',
+     body:'省美协 + 省书协 + 新快报主办，省白名单。设书法组／美术组／当代艺术组（含 AI 辅助创作）。官方通道或学校集体报名。',
+     use:'省级指导奖——这是你现在能拿到的最高一档。有 AI 组，跟你那个 AI 选题正好接上。'},
+
+    /* ===== 明年上半年 ===== */
+    {id:'wl', name:'深圳市学生网络夏令营宝安区选拔赛·电脑绘画', lv:'区', st:'next',
+     due:'2027 年 2 月 23 日',
+     body:'仅限小学组、初中组。宝教通报送，区教育局选拔。',
+     use:'区级指导奖，门槛低。数字绘画方向，跟平板教学能结合。'},
+
+    {id:'qh', name:'全国中小学生绘画书法作品比赛（第三十一届）', lv:'国', st:'next',
+     due:'2027 年 3 月 31 日',
+     body:'中国儿童中心主办，教育部白名单。绘画（含绘本）／书法／摄影／造型／数字美术五个赛项。学校统一报送。',
+     use:'国家级指导奖，白名单里资历最老的一个。含金量高、渠道正规。'},
+
+    {id:'yq', name:'「粤见花开」广东省青少年美育成果展示大展', lv:'省', st:'next',
+     due:'2027 年 6 月 30 日',
+     body:'省青少年宫协会主办，省白名单第 29 项。书画／手作／展演综合，学生 + 教师。',
+     use:'省级展示类，适合把学生作品集整体送。作品展的现成素材。'},
+
+    {id:'hy', name:'全国青少年海洋文化创意设计大赛', lv:'国', st:'next',
+     due:'2027 年 6 月 30 日',
+     body:'中国海洋发展基金会 + 中国海洋大学主办，教育部白名单。创意设计／绘画／数字艺术，学校集体报名。',
+     use:'国家级白名单。主题窄但竞争小，适合做跨学科（美术+地理/科学）。'},
+
+    {id:'ai', name:'全国青少年人工智能辅助生成数字艺术创作者大赛', lv:'国', st:'next',
+     due:'2027 年 6 月 30 日',
+     body:'文化和旅游部艺术发展中心主办，教育部白名单。AI 辅助生成数字艺术，学校集体报名。',
+     use:'国家级白名单，<b>跟你「AI 绘画边界」那个课题直接对应</b>。课题成果 + 比赛，一鱼两吃。'},
+
+    {id:'gzf', name:'学校美育助力行动·青少年视觉艺术传承与创新工作坊展示', lv:'国', st:'next',
+     due:'2027 年 6 月 30 日',
+     body:'中国艺术教育促进会主办，教育部白名单。工作坊 / 传承创新展示，学生作品 + 指导教师，学校或区选拔推荐。',
+     use:'国家级白名单。要"工作坊"形态，适合把社团做成展示项目。'},
+
+    {id:'zx', name:'「致敬英雄」全国青少年文化艺术创作主题教育竞赛', lv:'国', st:'next',
+     due:'2027 年 7 月 31 日',
+     body:'中国少年儿童文化艺术基金会主办，白名单第 42 项。绘画／书法／征文／演讲，学校统一报送。',
+     use:'国家级，主题类。适合结合德育活动做，学校层面好推动。'},
+
+    {id:'xw', name:'「希望颂」全国青少年书画艺术大展', lv:'国', st:'next',
+     due:'2027 年 7 月 31 日',
+     body:'中国国际书画艺术研究会主办。绘画／书法／摄影／雕塑／剪纸，学校集体报名。',
+     use:'国家级，门类最全（含剪纸、雕塑）。作品形式自由，适合特长学生。'},
+
+    /* ===== 等通知 ===== */
+    {id:'szys', name:'深圳市中小学艺术展演（艺术作品类）', lv:'市', st:'wait',
+     due:'每年一次，等通知',
+     body:'市教育局主办，宝安区教育局推荐报送。绘画／书法／手工艺。',
+     use:'市级艺术展演是深圳最正规的学生艺术赛事，<b>能进这个，指导奖含金量高</b>。但要区里推荐，得先在校内做出来。'},
+
+    {id:'gdys', name:'广东省中小学生艺术展演（艺术作品类）', lv:'省', st:'wait',
+     due:'等通知',
+     body:'省教育厅主办，市/区教育局组织选送。绘画／书法篆刻／摄影／手工艺。',
+     use:'省级最高规格。含金量 5 星，但名额层层选拔，要先在市里出线。'},
+
+    {id:'gfb', name:'深圳市中小学规范汉字书写大赛', lv:'市', st:'wait',
+     due:'等通知',
+     body:'市教育局 + 市语委主办。硬笔／软笔，学生 + 教师。',
+     use:'市级，写字类。门槛低、组织规范，适合整班参加。'},
+
+    {id:'xcf', name:'宝安区中小学生现场书法大赛（第九届）', lv:'区', st:'past',
+     due:'2026 年 11 月 20 日（已过）',
+     body:'区教科院 / 区书法教研主办。现场书写，学校初选后报送。',
+     use:'区级现场赛，含金量高于投稿类。今年已过，明年 11 月盯紧。'},
+
+    {id:'jd', name:'宝安区中小学生禁毒绘画创作比赛', lv:'区', st:'past',
+     due:'2026 年 6 月 20 日（已过）',
+     body:'区禁毒办 + 区教育局主办。禁毒主题绘画，学校政教处统一报送。',
+     use:'区级，主题类。每年 6 月，配合禁毒教育做，容易组织。'},
+
+    {id:'js', name:'深圳市预防近视作品征集（第七届）', lv:'市', st:'past',
+     due:'2026 年 10 月 16 日（已过）',
+     body:'市教育局主办。绘画 / 海报类，线上上传。',
+     use:'市级，健康主题。每年 9–10 月，适合开学第一课结合。'},
+
+    {id:'apec', name:'「APEC 深圳之约·我为深圳代言」创意作品征集', lv:'市', st:'past',
+     due:'2026 年 11 月 15 日（已过）',
+     body:'南方报业深圳分社主办，公益不收费。绘画类，配中英双语创作说明，南方+ 投稿。',
+     use:'市级公益赛事，有官方媒体展呈。双语说明是个亮点，能做跨学科。'},
+
+    {id:'lj', name:'宝安青年廉洁主题作品征集（AI 创作）', lv:'区', st:'past',
+     due:'2026 年 9 月（已过）',
+     body:'团区委主办。AI 辅助创作，零门槛。',
+     use:'区级主题赛，AI 方向。每年 9 月，跟你 AI 选题能接。'}
+  ];
+
+  var KEY='match_v1', picked={};
+  try{ picked=JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ picked={}; }
+
+  var listEl=document.getElementById('list');
+  var filter='all';
+
+  function lvClass(lv){ return lv==='国'?'g':lv==='省'?'s':lv==='市'?'c':'d'; }
+  function lvName(lv){ return lv==='国'?'国家级':lv==='省'?'省级':lv==='市'?'市级':'区级'; }
+
+  var BOX={open:'list-open', next:'list-next', wait:'list-wait', past:'list-past'};
+
+  function cardOf(el){
+    var n=el;
+    while(n && n !== document.body){
+      if(n.classList && n.classList.contains('card')) return n;
+      n=n.parentNode;
+    }
+    return null;
+  }
+
+  function render(){
+    ['open','next','wait','past'].forEach(function(k){
+      var box=document.getElementById(BOX[k]);
+      if(!box) return;
+      var show=(filter==='all'||filter===k);
+      var sub=DATA.filter(function(d){ return d.st===k; });
+      if(!show||!sub.length){
+        box.innerHTML='';
+        var c=cardOf(box);
+        if(c && k!=='open') c.style.display='none';
+        return;
+      }
+      var c2=cardOf(box);
+      if(c2) c2.style.display='';
+      box.innerHTML=sub.map(function(d){
+        var on=!!picked[d.id];
+        return '<div class="ev '+(d.st==='past'?'past ':'')+(on?'checked':'')+'" data-id="'+d.id+'">'
+          +'<div class="eh">'
+          +'<div class="cb '+(on?'on':'')+'" data-pick="'+d.id+'">✓</div>'
+          +'<div class="en">'+d.name+'</div>'
+          +'<span class="lv '+lvClass(d.lv)+'">'+lvName(d.lv)+'</span>'
+          +'</div>'
+          +'<div class="ed">'+d.body+'</div>'
+          +'<div><span class="due '+(d.st==='past'?'off':(d.hot?'hot':''))+'">截止 '+d.due+'</span></div>'
+          +'<div class="use"><b>顶哪条：</b>'+d.use+'</div>'
+          +'</div>';
+      }).join('');
+    });
+
+    [].slice.call(document.querySelectorAll('[data-pick]')).forEach(function(el){
+      el.addEventListener('click',function(){
+        var id=el.getAttribute('data-pick');
+        picked[id]=!picked[id];
+        try{ localStorage.setItem(KEY,JSON.stringify(picked)); }catch(e){}
+        render();
+      });
+    });
+  }
+
+  function updateCount(){
+    var c={open:0,next:0,wait:0,past:0};
+    DATA.forEach(function(d){ c[d.st]=(c[d.st]||0)+1; });
+    document.getElementById('c-open').textContent=c.open;
+    document.getElementById('c-next').textContent=c.next;
+    document.getElementById('c-wait').textContent=c.wait;
+    document.getElementById('c-past').textContent=c.past;
+  }
+
+  [].slice.call(document.querySelectorAll('.fseg button')).forEach(function(b){
+    b.addEventListener('click',function(){
+      [].slice.call(document.querySelectorAll('.fseg button')).forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on'); filter=b.getAttribute('data-f'); render();
+    });
+  });
+
+  function copyText(txt,msgId){
+    var msg=document.getElementById(msgId||'cpmsg');
+    function done(){ if(msg){ msg.textContent='已复制 ✓'; setTimeout(function(){msg.textContent='';},2600); } }
+    function fb(){
+      var ta=document.createElement('textarea');
+      ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); done(); }catch(e){ if(msg) msg.textContent='复制失败，请长按选择'; }
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done).catch(fb);
+    } else fb();
+  }
+
+  document.getElementById('cpPick').addEventListener('click',function(){
+    var sel=DATA.filter(function(d){return picked[d.id];});
+    if(!sel.length){ document.getElementById('cpmsg').textContent='还没勾选，先点左边的方框'; return; }
+    var txt='我要报的比赛（'+sel.length+' 项）\n\n'+sel.map(function(d,i){
+      return (i+1)+'. '+d.name+'（'+lvName(d.lv)+'）\n   截止：'+d.due+'\n   要交：'+d.body.replace(/<[^>]+>/g,'');
+    }).join('\n\n');
+    copyText(txt);
+  });
+
+  document.getElementById('cpAll').addEventListener('click',function(){
+    var sel=DATA.filter(function(d){return d.st==='open'||d.st==='next';});
+    var txt='接下来 7 个月能报的（'+sel.length+' 项）\n\n'+sel.map(function(d,i){
+      return (i+1)+'. '+d.name+'（'+lvName(d.lv)+'）\n   截止：'+d.due+'\n   顶哪条：'+d.use.replace(/<[^>]+>/g,'');
+    }).join('\n\n');
+    copyText(txt);
+  });
+
+  render(); updateCount();
+})();
+</script>
+</body>
+</html>
