@@ -76,6 +76,21 @@ h1{font-size:23px;line-height:1.3;margin:6px 0 6px}
 .ev .en{font-size:13px;font-weight:900;line-height:1.45;flex:1;min-width:0}
 .ev .cf{font-style:normal;font-size:9px;font-weight:900;color:#8a5a10;background:#ffeec2;
  border-radius:3px;padding:0 4px;margin-left:3px;vertical-align:1px;white-space:nowrap}
+/* 主办方性质徽章 */
+.og{display:inline-block;font-size:9px;font-weight:900;border-radius:3px;padding:0 5px;
+ margin-top:3px;letter-spacing:.02em;white-space:nowrap}
+.og.gov{background:#dff0d8;color:#2c5e1a;border:1px solid #b7d8a4}
+.og.list{background:#fbdcd4;color:#a8381f;border:1px solid #e8b7a8}
+.og.assoc{background:#eee9e0;color:#6b5638;border:1px solid #d8cdb8}
+.og.media{background:#e2eef7;color:#2c5075;border:1px solid #b8d4e8}
+.og.unk{background:#fff;color:#8a5a10;border:1px dashed #d8b060}
+/* 官方性说明卡 */
+.orglist{border-top:1px dashed #e8dfcc;padding:9px 0 7px}
+.orglist:first-of-type{border-top:0;padding-top:2px}
+.orglist .oh{display:flex;align-items:center;gap:6px;margin-bottom:3px;flex-wrap:wrap}
+.orglist .on2{font-size:12px;font-weight:900}
+.orglist .od{font-size:11.5px;line-height:1.7;color:var(--ink2)}
+.orglist .od b{color:var(--ink)}
 .ev .lv{font-size:9.5px;font-weight:900;border-radius:4px;padding:1px 5px;white-space:nowrap;flex:0 0 auto;margin-top:2px}
 .lv.g{background:#fbdcd4;color:#a8381f}   /* 国家 */
 .lv.s{background:#e7eef7;color:#2c5075}   /* 省 */
@@ -163,17 +178,18 @@ tr:last-child td{border-bottom:0}
 
 <div class="top">
   <a class="back" href="index.html">‹ 回农场</a>
-  <span class="who">赛事雷达 v176</span>
+  <span class="who">赛事雷达 v177</span>
 </div>
 
 <h1>赛事雷达</h1>
-<p class="sub">把 11 月那版 26 项重新洗了一遍：删掉 6 项外市（报了不收）、合并 3 组重复，补进群里今年真实发过的，再<b>把漏掉的一半补上——你自己能报的教师赛</b>。现在共 <b>38 项</b>：学生赛 28 项、教师赛 10 项。</p>
+<p class="sub">把 11 月那版 26 项重新洗了一遍：删掉 6 项外市（报了不收）、合并 3 组重复，补进群里今年真实发过的。现在共 <b>38 项</b>：学生赛 28 项、教师赛 10 项。并且<b>按主办单位重新分了级</b>——级别高不等于官方，这一条之前没标清楚。</p>
 
 <div class="now">
   <h2>三句话说清</h2>
   <p><b>① 现在真正开着口的只有 5 个。</b>文创大赛、美术教育成果、畅想未来宝安、市书法大赛、省翰墨青春。前三个 12 月上中旬就截止，只剩几天。</p>
   <p><b>② 你一直在报学生赛，这是一半。</b>另一半是教师赛——教学能力大赛、信息化交流、基本功展示，<b>这些才是"教学比赛奖"的正身</b>，含金量比指导学生高，而且不用带学生、不用家长签字、不占周末。</p>
   <p>③ <span class="hl">比赛不是主线，是佐证。</span>它顶"指导学生获奖"和"教学比赛奖"两条。决定你 2027 年过不过的还是论文和课题。但比赛是唯一"一年能攒好几次"的东西，别放过。</p>
+  <p><b>④ 但先看清主办单位。</b>38 项里只有 <b>28 项是官方</b>（学生赛 21 + 教师赛 7），另外 10 项是协会、基金会、媒体办的。<span class="hl">"国家级"三个字不等于官方</span>——一个全国性协会办的比赛，在职称里可能不如市教育局办的一项。</p>
 </div>
 
 <div class="bar">
@@ -184,16 +200,17 @@ tr:last-child td{border-bottom:0}
 </div>
 
 <div class="jump">
-  <a href="#s0">↓ 学生赛</a><a href="#s1">↓ 教师赛</a><a href="#s2">↓ 全年节奏</a><a href="#s3">↓ 含金量</a><a href="#s4">↓ 材料包</a><a href="#s5">↓ 交稿规矩</a><a href="#s6">↓ 删减</a><a href="#s7">↓ 去哪找</a>
+  <a href="#s0">↓ 学生赛</a><a href="#s1">↓ 教师赛</a><a href="#s2">↓ 全年节奏</a><a href="#s3">↓ 含金量</a><a href="#s4">↓ 材料包</a><a href="#s5">↓ 交稿规矩</a><a href="#s6">↓ 官方性</a><a href="#s7">↓ 删减</a><a href="#s8">↓ 去哪找</a>
 </div>
 
 <!-- 0 学生赛 -->
 <div class="card" id="s0">
   <h2><span class="no">0</span>学生赛 · 28 项</h2>
-  <p class="hint">勾上你要报的，最后可以一键复制成清单。右上角「待确认」= 往年确实办过、今年发文还没见到，别当准数。</p>
+  <p class="hint">勾上你要报的，最后可以一键复制成清单。筛选只作用于本节。<b>绿色「官方」</b>= 教育局/厅/部委办；<b>红色「白名单」</b>= 教育部竞赛名单在列；<b>灰色「协会」</b>= 学会、协会、基金会办；<b>黄色虚线「待核实」</b>= 主办方没查清，别急着报。</p>
 
   <div class="fseg">
     <button class="on" data-f="all">全部</button>
+    <button data-f="gov">只看官方</button>
     <button data-f="open">现在能报</button>
     <button data-f="next">明年上半年</button>
     <button data-f="wait">等通知</button>
@@ -363,9 +380,52 @@ tr:last-child td{border-bottom:0}
   </p>
 </div>
 
-<!-- 6 删减 -->
+<!-- 6 官方性 -->
 <div class="card" id="s6">
-  <h2><span class="no">6</span>删掉了什么，为什么</h2>
+  <h2><span class="no">6</span>官方性：这 38 项，职称到底认哪些</h2>
+  <p class="hint">这一节是这次补的，也是之前最大的错。上一版只标了"国家级/省级"，把"级别"当成了"官方"。这两件事不是一回事。</p>
+
+  <div class="warn" style="margin-top:0">
+    <b>一句话记住：</b>级别看的是<b>谁来参加</b>，官方性看的是<b>谁来主办</b>。<br>
+    一个"全国XX杯"由协会办，和一项"深圳市中小学生书法大赛"由市教育局办——<b>后者在职称里更硬</b>。别被"全国"两个字唬住。
+  </div>
+
+  <div class="tagline">五类主办方，认可度差四档</div>
+  <table class="tw">
+    <tr><th style="width:112px">主办方</th><th style="width:36px">项数</th><th>职称里怎么看</th></tr>
+    <tr><td>教育部白名单</td><td><b>4</b></td><td><b>最硬。</b>名单由教育部每年公布，评审看到编号不会问"这比赛正规吗"</td></tr>
+    <tr><td>教育行政部门</td><td><b>19</b></td><td><b>硬。</b>教育局/教育厅/教育部及其直属单位，看文件就认</td></tr>
+    <tr><td>其他部委·党委部门</td><td><b>5</b></td><td>正规，但<b>不属教育口</b>。文旅、生态环境、团委办的，认但要多解释一句</td></tr>
+    <tr><td>学会 / 协会 / 基金会</td><td><b>8</b></td><td>看评委认不认。<b>省美协、省书协的还认，其他协会的要谨慎</b></td></tr>
+    <tr><td>媒体 / 公益</td><td><b>1</b></td><td>只能作辅助材料，<b>别当主证据</b></td></tr>
+    <tr><td>查不到主办</td><td><b>1</b></td><td><b>不报。</b>连主办单位都写不清的赛事，证书也没人认</td></tr>
+  </table>
+
+  <div class="note">
+    <b>为什么"协会办"会打折：</b>职称评审看的是"教育行政部门认可的专业业绩"。协会奖证明你水平不差，但<b>不能替代行政认定</b>。同样是一等奖，市教育局的可以直接写进表格，省美协的要附上主办方资质说明。
+  </div>
+
+  <div class="tagline">30 秒判断一个比赛是不是官方</div>
+  <table class="tw">
+    <tr><th style="width:22px">#</th><th style="width:76px">看什么</th><th>怎么判断</th></tr>
+    <tr><td>1</td><td>主办单位全称</td><td>有没有"教育局""教育厅""教育部"这几个字。<b>写"XX 委员会""XX 中心""XX 协会"的，往下看第 2 条</b></td></tr>
+    <tr><td>2</td><td>白名单</td><td>搜"教育部 面向中小学生的全国性竞赛活动名单"，<b>逐字对名字</b>。名单每年 2–3 月更新，以最新一年为准</td></tr>
+    <tr><td>3</td><td>收不收费</td><td><b>要报名费、评审费、证书工本费的一律不报。</b>官方赛事由财政出钱，不向学生收费，这条几乎不会错</td></tr>
+    <tr><td>4</td><td>证书长什么样</td><td>有公章、有编号、有落款日期。<b>只有电子图、没有公章、编号查不到的，别往材料里放</b></td></tr>
+  </table>
+
+  <div class="ok">
+    <b>给你一个动作：</b>把本页标「协会」「媒体」「待核实」的 10 项，<b>单独列成一个"备选池"</b>。时间够就报，时间紧就放弃——它们不是你 2027 年的主力。主力是那 23 项：白名单 4 项 + 教育行政部门 19 项。另外 5 项是文旅、生态环境、团委办的，正规，但不属教育口。
+  </div>
+
+  <div class="warn">
+    <b>反过来也有个坑：</b>不是"官方"就一定值得报。区教育局办的禁毒绘画、防近视征集，官方但主题窄、年年一样，<b>拿奖容易、写进材料却不加分</b>。真正该投入的是：教育行政主办 + 有选拔层级（区→市→省）+ 一年只有一次。三个条件都满足的，本页不超过 8 项。
+  </div>
+</div>
+
+<!-- 7 删减 -->
+<div class="card" id="s7">
+  <h2><span class="no">7</span>删掉了什么，为什么</h2>
   <p class="hint">原来那版 26 项，有 9 项是无效的。删掉不是嫌多，是它们真的报不了或重复。</p>
 
   <table class="tw">
@@ -389,9 +449,9 @@ tr:last-child td{border-bottom:0}
   </div>
 </div>
 
-<!-- 7 渠道 -->
-<div class="card" id="s7">
-  <h2><span class="no">7</span>去哪找赛事：七个必看的地方</h2>
+<!-- 8 渠道 -->
+<div class="card" id="s8">
+  <h2><span class="no">8</span>去哪找赛事：七个必看的地方</h2>
   <p class="hint">大部分比赛不是你没能力，是<b>你压根没看见通知</b>。通知到你手上时，往往只剩 3 天。</p>
 
   <div class="ch"><div class="cn">① 学校教务处的收文</div><div class="cd">正式文件一定走这条。<b>最权威，也最晚</b>——文件到教务处，往往距截止只剩一周。跟教务干事说一句"美术类的文件帮我留一份"，能省很多事。</div></div>
@@ -409,7 +469,7 @@ tr:last-child td{border-bottom:0}
 
 <div class="foot">
   赛事信息来自群内通知与各主办方公开文件 · 截止时间以当年正式通知为准<br>
-  「待确认」项请以今年发文为准 · 版本 v176 · 2026-12-05
+  「待确认」项请以今年发文为准 · 版本 v177 · 2026-12-05
 </div>
 
 </main>
@@ -419,145 +479,145 @@ tr:last-child td{border-bottom:0}
   /* ========== 学生赛 28 项 ========== */
   var STU=[
     /* ---- 现在能报 ---- */
-    {id:'wc', track:'stu', name:'创艺宝安·学子有礼 宝安区中小学生文创设计大赛', lv:'区', st:'open', c:1,
+    {id:'wc', org:'unk', track:'stu', name:'创艺宝安·学子有礼 宝安区中小学生文创设计大赛', lv:'区', st:'open', c:1,
      due:'12/7（家长通知）· 12/16（学生通知）', hot:true,
      body:'宝安元素五选一（历史人文／自然生态／民俗风情／地标建筑／非遗文化），200 字设计说明，成品长宽高各不超 25cm。实物交 A613，背贴报名表。',
      use:'指导学生获奖 + 育人材料。这是你已经在推的，别断。'},
 
-    {id:'ms', track:'stu', name:'宝安区中小学校美术教育成果作品征集', lv:'区', st:'open', c:1,
+    {id:'ms', org:'gov', track:'stu', name:'宝安区中小学校美术教育成果作品征集', lv:'区', st:'open', c:1,
      due:'12/10', hot:true,
      body:'区教科院主办，学生作品 + 指导教师。走区教学资源平台，需学校账号登录。',
      use:'既算指导奖，也算"资源被区级采用"。一次两份。'},
 
-    {id:'cx', track:'stu', name:'「畅想未来宝安」绘画·征文·演讲大赛', lv:'区', st:'open', c:1,
+    {id:'cx', org:'gov', track:'stu', name:'「畅想未来宝安」绘画·征文·演讲大赛', lv:'区', st:'open', c:1,
      due:'报名 12/6', hot:true,
      body:'宝安日报社 + 团区委主办。现场绘画，获奖有现金奖励，优秀作品线下展出。问卷星报名。',
      use:'区级指导奖，还有媒体曝光。现场赛含金量高于投稿类。'},
 
-    {id:'sf', track:'stu', name:'深圳市中小学生主题书法大赛（第十四届·经典传学）', lv:'市', st:'open', c:1,
+    {id:'sf', org:'gov', track:'stu', name:'深圳市中小学生主题书法大赛（第十四届·经典传学）', lv:'市', st:'open', c:1,
      due:'12/31',
      body:'市教育局 + 市书协主办。分小学硬笔／小学毛笔／中学硬笔／中学毛笔，学校选拔推荐。',
      use:'市级指导奖。书法类里最正规的一项，一年一次。'},
 
-    {id:'hm', track:'stu', name:'「翰墨青春·传承岭南」广东青少年书画大赛（第十届）', lv:'省', st:'open', c:1,
+    {id:'hm', org:'assoc', track:'stu', name:'「翰墨青春·传承岭南」广东青少年书画大赛（第十届）', lv:'省', st:'open', c:1,
      due:'12/31',
-     body:'省美协 + 省书协 + 新快报主办，省白名单。设书法组／美术组／当代艺术组（含 AI 辅助创作）。官方通道或学校集体报名。',
+     body:'省美协 + 省书协 + 新快报主办（<b>文联系统 + 媒体，非教育厅</b>）。设书法组／美术组／当代艺术组（含 AI 辅助创作）。官方通道或学校集体报名。',
      use:'省级指导奖——你现在能拿到的最高一档。有 AI 组，跟你那个 AI 选题正好接上。'},
 
     /* ---- 明年上半年 ---- */
-    {id:'wl', track:'stu', name:'深圳市学生网络夏令营宝安区选拔赛·电脑绘画', lv:'区', st:'next', c:1,
+    {id:'wl', org:'gov', track:'stu', name:'深圳市学生网络夏令营宝安区选拔赛·电脑绘画', lv:'区', st:'next', c:1,
      due:'2027/2/23',
      body:'仅限小学组、初中组。宝教通报送，区教育局选拔。',
      use:'区级指导奖，门槛低。数字绘画方向，跟平板教学能结合。'},
 
-    {id:'qh', track:'stu', name:'全国中小学生绘画书法作品比赛（第三十一届）', lv:'国', st:'next', c:1,
+    {id:'qh', org:'list', track:'stu', name:'全国中小学生绘画书法作品比赛（第三十一届）', lv:'国', st:'next', c:1,
      due:'2027/3/31',
-     body:'中国儿童中心主办，教育部白名单。绘画（含绘本）／书法／摄影／造型／数字美术五个赛项。学校统一报送。',
+     body:'中国儿童中心主办（<b>教育部白名单在列</b>）。绘画（含绘本）／书法／摄影／造型／数字美术五个赛项。学校统一报送。',
      use:'国家级指导奖，白名单里资历最老的一个。含金量高、渠道正规。'},
 
-    {id:'mzgc', track:'stu', name:'「笔墨中国」汉字书写大赛（中华经典诵写讲大赛子项）', lv:'国', st:'next', c:0,
+    {id:'mzgc', org:'list', track:'stu', name:'「笔墨中国」汉字书写大赛（中华经典诵写讲大赛子项）', lv:'国', st:'next', c:0,
      due:'2027/5 前后（省赛选拔）',
      body:'教育部 + 国家语委主办，白名单第 1 类。硬笔／毛笔，学生组分小学、中学。需提交作品 + 书写讲解短视频（1–3 分钟）。',
      use:'国家级白名单里<b>唯一专攻写字</b>的赛项。要录讲解视频，正好练"教学语言"。'},
 
-    {id:'yq', track:'stu', name:'「粤见花开」广东省青少年美育成果展示大展', lv:'省', st:'next', c:1,
+    {id:'yq', org:'assoc', track:'stu', name:'「粤见花开」广东省青少年美育成果展示大展', lv:'省', st:'next', c:1,
      due:'2027/6/30',
-     body:'省青少年宫协会主办，省白名单第 29 项。书画／手作／展演综合，学生 + 教师。',
+     body:'省青少年宫协会主办（<b>协会类，非省教育厅</b>）。书画／手作／展演综合，学生 + 教师。',
      use:'省级展示类，适合把学生作品集整体送。作品展的现成素材。'},
 
-    {id:'hy', track:'stu', name:'全国青少年海洋文化创意设计大赛', lv:'国', st:'next', c:1,
+    {id:'hy', org:'assoc', track:'stu', name:'全国青少年海洋文化创意设计大赛', lv:'国', st:'next', c:1,
      due:'2027/6/30',
-     body:'中国海洋发展基金会 + 中国海洋大学主办，教育部白名单。创意设计／绘画／数字艺术，学校集体报名。',
+     body:'中国海洋发展基金会 + 中国海洋大学主办（基金会 + 高校，<b>不在教育部白名单</b>）。创意设计／绘画／数字艺术，学校集体报名。',
      use:'国家级白名单。主题窄但竞争小，适合做跨学科（美术 + 地理/科学）。'},
 
-    {id:'ai', track:'stu', name:'全国青少年人工智能辅助生成数字艺术创作者大赛', lv:'国', st:'next', c:1,
+    {id:'ai', org:'gov', track:'stu', name:'全国青少年人工智能辅助生成数字艺术创作者大赛', lv:'国', st:'next', c:1,
      due:'2027/6/30',
-     body:'文化和旅游部艺术发展中心主办，教育部白名单。AI 辅助生成数字艺术，学校集体报名。',
+     body:'文化和旅游部艺术发展中心主办（<b>部属事业单位，不是教育口</b>）。AI 辅助生成数字艺术，学校集体报名。',
      use:'国家级白名单，<b>跟你「AI 绘画边界」那个课题直接对应</b>。课题成果 + 比赛，一鱼两吃。'},
 
-    {id:'gzf', track:'stu', name:'学校美育助力行动·青少年视觉艺术传承与创新工作坊展示', lv:'国', st:'next', c:1,
+    {id:'gzf', org:'assoc', track:'stu', name:'学校美育助力行动·青少年视觉艺术传承与创新工作坊展示', lv:'国', st:'next', c:1,
      due:'2027/6/30',
-     body:'中国艺术教育促进会主办，教育部白名单。工作坊 / 传承创新展示，学生作品 + 指导教师，学校或区选拔推荐。',
+     body:'中国艺术教育促进会主办（<b>学会类，不在教育部白名单</b>）。工作坊 / 传承创新展示，学生作品 + 指导教师，学校或区选拔推荐。',
      use:'国家级白名单。要"工作坊"形态，适合把社团做成展示项目。'},
 
-    {id:'zx', track:'stu', name:'「致敬英雄」全国青少年文化艺术创作主题教育竞赛', lv:'国', st:'next', c:1,
+    {id:'zx', org:'list', track:'stu', name:'「致敬英雄」全国青少年文化艺术创作主题教育竞赛', lv:'国', st:'next', c:1,
      due:'2027/7/31',
-     body:'中国少年儿童文化艺术基金会主办，白名单第 42 项。绘画／书法／征文／演讲，学校统一报送。',
+     body:'中国少年儿童文化艺术基金会主办（<b>基金会类</b>，往年曾列入白名单，<b>以当年名单为准</b>）。绘画／书法／征文／演讲，学校统一报送。',
      use:'国家级，主题类。适合结合德育活动做，学校层面好推动。'},
 
-    {id:'xw', track:'stu', name:'「希望颂」全国青少年书画艺术大展', lv:'国', st:'next', c:1,
+    {id:'xw', org:'assoc', track:'stu', name:'「希望颂」全国青少年书画艺术大展', lv:'国', st:'next', c:1,
      due:'2027/7/31',
      body:'中国国际书画艺术研究会主办。绘画／书法／摄影／雕塑／剪纸，学校集体报名。',
      use:'国家级，门类最全（含剪纸、雕塑）。作品形式自由，适合特长学生。'},
 
-    {id:'hb', track:'stu', name:'全国中小学生「环境健康杯」征文绘画比赛', lv:'国', st:'next', c:0,
+    {id:'hb', org:'gov', track:'stu', name:'全国中小学生「环境健康杯」征文绘画比赛', lv:'国', st:'next', c:0,
      due:'2027/4（往年）',
      body:'生态环境部宣教中心 + 中国疾控中心主办。绘画／征文，主题每年变（气候、水质、室内空气）。线上提交。',
      use:'国家级，主题类，<b>竞争比其他国赛小</b>。适合跟科学课做跨学科。'},
 
-    {id:'fy', track:'stu', name:'广东省「非遗少年说」展示活动', lv:'省', st:'next', c:0,
+    {id:'fy', org:'gov', track:'stu', name:'广东省「非遗少年说」展示活动', lv:'省', st:'next', c:0,
      due:'2027/4–5（往年）',
      body:'省文化和旅游厅 + 省非遗保护中心。非遗技艺展示／短视频／作品，学生个人或小组。',
      use:'省级，非遗方向。<b>宝安本地就有非遗资源</b>，跟你"地方资源进课堂"那条论文能打通。'},
 
     /* ---- 等通知 ---- */
-    {id:'szys', track:'stu', name:'深圳市中小学艺术展演（艺术作品类）', lv:'市', st:'wait', c:1,
+    {id:'szys', org:'gov', track:'stu', name:'深圳市中小学艺术展演（艺术作品类）', lv:'市', st:'wait', c:1,
      due:'每年一次，等通知',
      body:'市教育局主办，宝安区教育局推荐报送。绘画／书法／手工艺。',
      use:'深圳最正规的学生艺术赛事，<b>能进这个，指导奖含金量高</b>。但要区里推荐，得先在校内做出来。'},
 
-    {id:'gdys', track:'stu', name:'广东省中小学生艺术展演（艺术作品类）', lv:'省', st:'wait', c:1,
+    {id:'gdys', org:'gov', track:'stu', name:'广东省中小学生艺术展演（艺术作品类）', lv:'省', st:'wait', c:1,
      due:'三年一届，等通知',
      body:'省教育厅主办，市/区教育局组织选送。绘画／书法篆刻／摄影／手工艺。',
      use:'省级最高规格，含金量 5 星。名额层层选拔，要先在市里出线。'},
 
-    {id:'gfb', track:'stu', name:'深圳市中小学规范汉字书写大赛', lv:'市', st:'wait', c:1,
+    {id:'gfb', org:'gov', track:'stu', name:'深圳市中小学规范汉字书写大赛', lv:'市', st:'wait', c:1,
      due:'等通知（往年 5–6 月）',
      body:'市教育局 + 市语委主办。硬笔／软笔，学生 + 教师。',
      use:'市级，写字类。门槛低、组织规范，适合整班参加。<b>教师组你也能报。</b>'},
 
-    {id:'qsn', track:'stu', name:'广东省少儿艺术花会（美术书法摄影类）', lv:'省', st:'wait', c:0,
+    {id:'qsn', org:'gov', track:'stu', name:'广东省少儿艺术花会（美术书法摄影类）', lv:'省', st:'wait', c:0,
      due:'三年一届，等通知',
      body:'省文化和旅游厅主办，群众文化系统最高规格少儿赛事。美术／书法／摄影，需区文化馆选送。',
      use:'省级，三年一次，<b>规格比教育系统的展演还高</b>。走文化馆通道，不是教育局通道——很多人不知道。'},
 
-    {id:'kh', track:'stu', name:'深圳市青少年科技创新大赛·科幻绘画', lv:'市', st:'wait', c:1,
+    {id:'kh', org:'gov', track:'stu', name:'深圳市青少年科技创新大赛·科幻绘画', lv:'市', st:'wait', c:1,
      due:'往年 10 月',
      body:'市科协 + 市教育局主办。科幻绘画是独立赛项，作品尺寸 4 开，需附 200 字创意说明。',
      use:'市级，但<b>这是唯一有"市→省→国"完整上升通道的美术赛事</b>。市一等奖可推省赛，省赛再推国赛。'},
 
-    {id:'khs', track:'stu', name:'广东省青少年科技创新大赛·科幻绘画', lv:'省', st:'wait', c:1,
+    {id:'khs', org:'gov', track:'stu', name:'广东省青少年科技创新大赛·科幻绘画', lv:'省', st:'wait', c:1,
      due:'往年 12 月（市赛晋级）',
      body:'省科协 + 省教育厅主办。市赛一等奖作品由市科协统一报送。',
      use:'省级。<b>不用自己报名——市赛出线就自动进</b>。这是最省力的一条省级通道。'},
 
-    {id:'khg', track:'stu', name:'全国青少年科技创新大赛·科幻绘画', lv:'国', st:'wait', c:1,
+    {id:'khg', org:'gov', track:'stu', name:'全国青少年科技创新大赛·科幻绘画', lv:'国', st:'wait', c:1,
      due:'次年 8 月（省赛晋级）',
      body:'中国科协 + 教育部等主办。省赛一等奖推荐参加全国赛。',
      use:'国家级。走通这一条，等于<b>用一幅画连拿市、省、国三级</b>。'},
 
     /* ---- 已截止 ---- */
-    {id:'xcf', track:'stu', name:'宝安区中小学生现场书法大赛（第九届）', lv:'区', st:'past', c:1,
+    {id:'xcf', org:'gov', track:'stu', name:'宝安区中小学生现场书法大赛（第九届）', lv:'区', st:'past', c:1,
      due:'2026/11/20 已过 · 明年 11 月盯',
      body:'区教科院 / 区书法教研主办。现场书写，学校初选后报送。',
      use:'区级现场赛，含金量高于投稿类。今年已过，明年 11 月盯紧。'},
 
-    {id:'jd', track:'stu', name:'宝安区中小学生禁毒绘画创作比赛', lv:'区', st:'past', c:1,
+    {id:'jd', org:'gov', track:'stu', name:'宝安区中小学生禁毒绘画创作比赛', lv:'区', st:'past', c:1,
      due:'2026/6/20 已过 · 每年 6 月',
      body:'区禁毒办 + 区教育局主办。禁毒主题绘画，学校政教处统一报送。',
      use:'区级，主题类。每年 6 月，配合禁毒教育做，容易组织。'},
 
-    {id:'js', track:'stu', name:'深圳市预防近视作品征集（第七届）', lv:'市', st:'past', c:1,
+    {id:'js', org:'gov', track:'stu', name:'深圳市预防近视作品征集（第七届）', lv:'市', st:'past', c:1,
      due:'2026/10/16 已过 · 每年 9–10 月',
      body:'市教育局主办。绘画 / 海报类，线上上传。',
      use:'市级，健康主题。每年 9–10 月，适合开学第一课结合。'},
 
-    {id:'apec', track:'stu', name:'「APEC 深圳之约·我为深圳代言」创意作品征集', lv:'市', st:'past', c:1,
+    {id:'apec', org:'media', track:'stu', name:'「APEC 深圳之约·我为深圳代言」创意作品征集', lv:'市', st:'past', c:1,
      due:'2026/11/15 已过',
      body:'南方报业深圳分社主办，公益不收费。绘画类，配中英双语创作说明，南方+ 投稿。',
      use:'市级公益赛事，有官方媒体展呈。双语说明是亮点，能做跨学科。'},
 
-    {id:'lj', track:'stu', name:'宝安青年廉洁主题作品征集（AI 创作）', lv:'区', st:'past', c:1,
+    {id:'lj', org:'gov', track:'stu', name:'宝安青年廉洁主题作品征集（AI 创作）', lv:'区', st:'past', c:1,
      due:'2026/9 已过 · 每年 9 月',
      body:'团区委主办。AI 辅助创作，零门槛。',
      use:'区级主题赛，AI 方向。每年 9 月，跟你 AI 选题能接。'}
@@ -565,52 +625,52 @@ tr:last-child td{border-bottom:0}
 
   /* ========== 教师赛 10 项 ========== */
   var TEA=[
-    {id:'t1', track:'tea', name:'广东省中小学美育教师基本功展示活动', lv:'省', st:'tea', c:0,
+    {id:'t1', org:'gov', track:'tea', name:'广东省中小学美育教师基本功展示活动', lv:'省', st:'tea', c:0,
      due:'往年 5–7 月（需市里选拔）',
      body:'省教育厅主办。美术教师考三项：<b>命题创作</b>（现场 3 小时）+ <b>课堂教学展示</b>（15 分钟微型课）+ <b>美育案例</b>（3000 字）。分小学、初中、高中组。',
      use:'<b>省级教学比赛奖，这是美术老师能拿到的最高一档。</b>三项里你有两项能打（创作 + 案例），微型课要练。'},
 
-    {id:'t2', track:'tea', name:'广东省中小学青年教师教学能力大赛（美术学科）', lv:'省', st:'tea', c:1,
+    {id:'t2', org:'gov', track:'tea', name:'广东省中小学青年教师教学能力大赛（美术学科）', lv:'省', st:'tea', c:1,
      due:'两年一届，往年 5–6 月省赛',
      body:'省总工会 + 省教育厅联合主办。40 周岁以下。赛制：教学设计 + 现场上课 + 说课答辩。区赛→市赛→省赛三级。',
      use:'省级教学比赛奖。<b>特等奖可申报省五一劳动奖章</b>，是广东教师赛事的最高荣誉之一。'},
 
-    {id:'t3', track:'tea', name:'深圳市中小学青年教师教学能力大赛（美术）', lv:'市', st:'tea', c:1,
+    {id:'t3', org:'gov', track:'tea', name:'深圳市中小学青年教师教学能力大赛（美术）', lv:'市', st:'tea', c:1,
      due:'每年，区赛 3–4 月 · 市赛 5 月',
      body:'市教科院主办，分学科。区里先选拔，通常每区推 1–2 人进市赛。',
      use:'市级教学比赛奖，<b>也是进省赛的必经</b>。就算市赛没拿奖，"区赛第一名"本身也是业绩。'},
 
-    {id:'t4', track:'tea', name:'广东省「双融双创」教师教育教学信息化交流活动', lv:'省', st:'tea', c:1,
+    {id:'t4', org:'gov', track:'tea', name:'广东省「双融双创」教师教育教学信息化交流活动', lv:'省', st:'tea', c:1,
      due:'往年 4–6 月',
      body:'省教育厅主办。四个项目：<b>微课</b>（5–10 分钟）、<b>课件</b>、<b>融合创新应用教学案例</b>（1500 字 + 课堂实录片段）、<b>数字化学习工具</b>。',
      use:'省级教学比赛奖 + 可作"资源被省级采用"旁证。<b>你用平板上课的现成课例，改一改就能报</b>，是投入产出比最高的一项。'},
 
-    {id:'t5', track:'tea', name:'深圳市教师教育教学信息化交流活动', lv:'市', st:'tea', c:1,
+    {id:'t5', org:'gov', track:'tea', name:'深圳市教师教育教学信息化交流活动', lv:'市', st:'tea', c:1,
      due:'每年，往年 3–5 月',
      body:'市教育信息技术中心主办。项目同省级，区里先评再推市。',
      use:'市级教学比赛奖。<b>先报市赛练手，中了再打磨报省赛</b>——同一份课例可以两年用。'},
 
-    {id:'t6', track:'tea', name:'「笔墨中国」汉字书写大赛·教师组', lv:'国', st:'tea', c:0,
+    {id:'t6', org:'list', track:'tea', name:'「笔墨中国」汉字书写大赛·教师组', lv:'国', st:'tea', c:0,
      due:'往年 5–7 月',
      body:'教育部 + 国家语委主办，中华经典诵写讲大赛子项。教师组硬笔／毛笔，作品 + 3 分钟书写讲解视频。',
      use:'<b>国家级教师作品奖</b>，白名单第 1 类。美术老师报书法组，比学生组更有优势——讲解视频就是你的课堂语言。'},
 
-    {id:'t7', track:'tea', name:'广东省中小学优秀教学论文评选（美术）', lv:'省', st:'tea', c:0,
+    {id:'t7', org:'assoc', track:'tea', name:'广东省中小学优秀教学论文评选（美术）', lv:'省', st:'tea', c:0,
      due:'往年 6–9 月',
      body:'省教育学会 / 省教研院主办，分学科评审。4000–6000 字，未公开发表亦可。',
      use:'省级论文奖。<b>跟你正在写的那篇是同一篇</b>——先投评选，中了再投期刊，两边都算业绩。'},
 
-    {id:'t8', track:'tea', name:'深圳市中小学优秀教学论文评选', lv:'市', st:'tea', c:0,
+    {id:'t8', org:'gov', track:'tea', name:'深圳市中小学优秀教学论文评选', lv:'市', st:'tea', c:0,
      due:'每年，往年 5–7 月',
      body:'市教科院主办，区里初评后推市。',
      use:'市级论文奖。作为"论文"这条的补充证据，<b>但不能替代正式发表</b>（七选二要求"发表或宣读"）。'},
 
-    {id:'t9', track:'tea', name:'全国中小学美术教师基本功大赛', lv:'国', st:'tea', c:0,
+    {id:'t9', org:'assoc', track:'tea', name:'全国中小学美术教师基本功大赛', lv:'国', st:'tea', c:0,
      due:'两年一届，往年 9–11 月',
      body:'中国教育学会美术教育专业委员会主办。四项：命题创作、手工制作、教学设计、说课。',
      use:'国家级教学比赛奖，<b>美术学科最权威的教师业务比赛</b>。门槛高，但一旦入围就是硬通货。'},
 
-    {id:'t10', track:'tea', name:'广东省中小学美术教师作品展 / 写生作品展', lv:'省', st:'tea', c:0,
+    {id:'t10', org:'assoc', track:'tea', name:'广东省中小学美术教师作品展 / 写生作品展', lv:'省', st:'tea', c:0,
      due:'往年 9–11 月',
      body:'省美协 + 省教研院主办。教师个人创作，入选即算省级展览入选。',
      use:'专业业绩。<b>不直接顶七选二，但在"教育教学业绩"栏里有分量</b>——证明你还在画画，不是只会教。'}
@@ -636,6 +696,8 @@ tr:last-child td{border-bottom:0}
     return null;
   }
 
+  var ORG={gov:'官方',list:'白名单',assoc:'协会',media:'媒体',unk:'待核实'};
+
   function evHTML(d){
     var on=!!picked[d.id];
     return '<div class="ev '+(d.st==='past'?'past ':'')+(d.track==='tea'?'tea ':'')+(on?'checked':'')+'" data-id="'+d.id+'">'
@@ -645,17 +707,24 @@ tr:last-child td{border-bottom:0}
       +'<span class="lv '+lvClass(d.lv)+'">'+lvName(d.lv)+'</span>'
       +'</div>'
       +'<div class="ed">'+d.body+'</div>'
-      +'<div><span class="due '+(d.st==='past'?'off':(d.hot?'hot':''))+'">'+(d.st==='past'?'':'截止 ')+d.due+'</span></div>'
+      +'<div><span class="due '+(d.st==='past'?'off':(d.hot?'hot':''))+'">'+(d.st==='past'?'':'截止 ')+d.due+'</span>'
+      +'<span class="og '+(d.org||'unk')+'">'+(ORG[d.org]||'待核实')+'</span></div>'
       +'<div class="use"><b>顶哪条：</b>'+d.use+'</div>'
       +'</div>';
+  }
+
+  function matchFilter(d,k){
+    if(d.st!==k) return false;
+    if(filter==='gov') return d.org==='gov'||d.org==='list';
+    return true;
   }
 
   function renderStu(){
     ['open','next','wait','past'].forEach(function(k){
       var box=document.getElementById(BOX[k]);
       if(!box) return;
-      var show=(filter==='all'||filter===k);
-      var sub=STU.filter(function(d){ return d.st===k; });
+      var show=(filter==='all'||filter==='gov'||filter===k);
+      var sub=STU.filter(function(d){ return matchFilter(d,k); });
       if(!show||!sub.length){
         box.innerHTML='';
         var c=cardOf(box);
