@@ -162,36 +162,6 @@ ol.traps li b{display:block;font-weight:900;margin-bottom:2px}
 .qfeed .qbar span{font-size:10.8px;color:#6a8ba1}
 .qtag{display:inline-block;font-size:10px;font-weight:800;padding:1px 6px;border-radius:5px;background:#4a90bf;color:#fff;margin-right:5px}
 
-
-@media print{
- .ubnav,.ubtools,.picks,.fseg,.sbox,.rfbar,.icsbtn,.back,.ubnav-css{display:none!important}
- html,body{background:#fff!important;color:#000!important}
- .card,.row,.it,.det,.sec{break-inside:avoid;box-shadow:none!important}
- a{color:#000!important;text-decoration:none}
- a[href^="http"]:after{content:" (" attr(href) ")";font-size:9px;color:#555}
- #hero,.cal{break-inside:avoid}
-}
-
-/* 键盘可见焦点：无障碍 */
-button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #c98b2d;outline-offset:2px;border-radius:4px}
-</style>
-
-<style id="ubnav-css">
-body{padding-bottom:calc(74px + env(safe-area-inset-bottom))!important}
-.ubnav{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:flex;align-items:stretch;
- background:#fffdf6;border-top:2px solid #4a2f18;box-shadow:0 -5px 18px rgba(74,47,24,.14);
- padding:5px 2px calc(5px + env(safe-area-inset-bottom))}
-.ubnav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
- text-decoration:none;color:#6b5638;font-size:10px;font-weight:800;line-height:1.15;padding:5px 0;border-radius:10px}
-.ubnav a .ic{font-size:18px;line-height:1}
-.ubnav a.on{color:#3a2a18;background:#ffd964}
-.ubnav a.on .ic{transform:translateY(-1px)}
-.ubtools{display:flex;gap:6px;overflow-x:auto;padding:0 16px 9px;margin:0 -16px;
- scrollbar-width:none;-webkit-overflow-scrolling:touch;border-bottom:1.5px dashed rgba(74,47,24,.22)}
-.ubtools::-webkit-scrollbar{display:none}
-.ubtools a{flex:0 0 auto;font-size:11.5px;font-weight:800;text-decoration:none;color:#6b5638;
- background:#fffdf6;border:1.5px solid rgba(74,47,24,.28);border-radius:999px;padding:4px 11px;white-space:nowrap}
-.ubtools a.on{background:#ffd964;border-color:#4a2f18;color:#3a2a18}
 </style>
 </head>
 <body>
@@ -231,13 +201,12 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))!important}
 
 <h2 id="type">★ 按课堂类型评课<span>依据《义务教育艺术课程标准（2022 年版）》四类艺术实践 · 每类含课标定位/12 项观察点/问题诊断/评课话术/完整示范 · 展开即复制</span></h2>
 <div class="lead" style="background:var(--blue)">
- <p><b>先看这节课属于哪一类，再用那一套标准评。课标原文称「四类艺术实践」（欣赏·评述 / 造型·表现 / 设计·应用 / 综合·探索），评课口语常叫四大课型，二者指同一件事。</b></p>
- <p>这四类各有各的命门：造型·表现看「表达有没有个人痕迹」，设计·应用看「有没有在限制下做选择并改进」，欣赏·评述看「学生有没有说出自己的判断」，综合·探索看「是不是真的在解决真实问题」。用错尺子，好课也会被评歪。每类展开都有 12 项观察点、4 条问题诊断、3 句可直接念的话术、1 段完整评课记录，照着用即可。</p>
+ <p>先判断这节课属于哪一类，再往下找对应的评法。课标原文叫「四类艺术实践」（欣赏·评述 / 造型·表现 / 设计·应用 / 综合·探索），评课时习惯叫四大课型，是一回事。</p>
+ <p>四类课看的东西不一样：造型·表现看学生有没有自己的表达，设计·应用看有没有在限制下做选择和修改，欣赏·评述看学生说不说得出自己的判断，综合·探索看是不是真在解决一个问题。每类下面有 12 条观察点、4 条常见问题、3 句可以直接念的话术，还有一段完整的评课记录。</p>
 </div>
 
 <div class="lead" style="background:#fff8e6;border-left:4px solid #d99b00">
- <p><b>先破「以偏概全」：评课要三维定位，不能只靠课型。</b></p>
- <p>同一节「造型·表现」课，一年级看「敢不敢下笔」，九年级看「能不能用媒介表达主题」——只用一套标准从一年级套到九年级，就是把好课评歪。评课前先定三维：① <b>课型</b>（四类艺术实践，决定用哪把尺子）；② <b>学段</b>（1-2 / 3-5 / 6-7 / 8-9 年级，决定尺子的刻度）；③ <b>维度</b>（目标 / 内容 / 方法 / 过程 / 效果 / 素养，决定看哪几格）。下面四张卡是「课型 × 维度」的细节，下面这两张表是「课型 × 学段」的刻度和「课型 × 维度」的打分尺。</p>
+ <p>光看课型还不够。同样是造型·表现课，一年级看敢不敢下笔，九年级看能不能用材料表达主题，用一套标准从头评到尾会失真。所以这里加了三个坐标：<b>课型</b>决定按哪套标准看，<b>学段</b>决定看到什么程度，<b>维度</b>决定从哪几个角度切入。下面的卡片按课型给出观察点，两张表分别按学段和维度做了对照。</p>
 </div>
 <table style="width:100%;border-collapse:collapse;font-size:12px;margin:8px 0 12px"><caption style="text-align:left;font-weight:700;padding:6px 0;font-size:13px">📊 表一 分学段评课刻度表（同一课型，不同学段看不同的点；不是一套标准套到底）</caption><thead><tr><th style="border:1px solid #dde4d6;padding:5px 7px;width:13%;background:#eef3e8;text-align:left">课型 ＼ 学段</th><th style="border:1px solid #dde4d6;padding:5px 7px;width:21%;background:#eef3e8;text-align:left">1-2 年级</th><th style="border:1px solid #dde4d6;padding:5px 7px;width:22%;background:#eef3e8;text-align:left">3-5 年级</th><th style="border:1px solid #dde4d6;padding:5px 7px;width:22%;background:#eef3e8;text-align:left">6-7 年级</th><th style="border:1px solid #dde4d6;padding:5px 7px;width:22%;background:#eef3e8;text-align:left">8-9 年级</th></tr></thead><tbody><tr><td style="border:1px solid #dde4d6;padding:5px 7px;vertical-align:top;line-height:1.5"><b>A 造型·表现</b></td><td style="border:1px solid #dde4d6;padding:5px 7px;vertical-align:top;line-height:1.5">看敢不敢下笔、画面有没有自己的想法；<b>不评像不像</b>，教师示范要短、重联想</td><td style="border:1px solid #dde4d6;padding:5px 7px;vertical-align:top;line-height:1.5">看有没有从临摹转向观察；能否说出「我为什么这样画」；重点看形状/色彩的观察方法</td><td style="border:1px solid #dde4d6;padding:5px 7px;vertical-align:top;line-height:1.5">看构图取舍、色彩情绪、空间表现；有没有为表达主题而主动调整</td><td style="border:1px solid #dde4d6;padding:5px 7px;vertical-align:top;line-height:1.5">看主题与媒介是否匹配、有无个人风格雏形；能否说清创作意图与修改理由</td></tr><tr><td style="border:1px solid #dde4d6;padding:5px 7px;vertical-align:top;line-height:1.5"><b>B 设计·应用</b></td><td style="border:1px solid #dde4d6;padding:5px 7px;vertical-align:top;line-height:1.5">看是不是「带着目的做」——给谁做、做什么用；<b>不评精细度</b></td><td style="border:1px solid #dde4d6;padding:5px 7px;vertical-align:top;line-height:1.5">看是否走完「想—画—做」简单流程，材料选择有没有理由</td><td style="border:1px solid #dde4d6;padding:5px 7px;vertical-align:top;line-height:1.5">看限制条件下有没有多方案比较与优选，成品功能能不能用</td><td style="border:1px solid #dde4d6;padding:5px 7px;vertical-align:top;line-height:1.5">看用户意识、测试—改进闭环，纹样/技法背后的文化含义</td></tr><tr><td style="border:1px solid #dde4d6;padding:5px 7px;vertical-align:top;line-height:1.5"><b>C 欣赏·评述</b></td><td style="border:1px solid #dde4d6;padding:5px 7px;vertical-align:top;line-height:1.5">看能否说「喜欢／不喜欢」并给出<b>一个简单理由</b></td><td style="border:1px solid #dde4d6;padding:5px 7px;vertical-align:top;line-height:1.5">看能否用色彩、形状、线条等美术语言描述作品</td><td style="border:1px solid #dde4d6;padding:5px 7px;vertical-align:top;line-height:1.5">看评述能否走完「描述→分析→解释→评价」四层</td><td style="border:1px solid #dde4d6;padding:5px 7px;vertical-align:top;line-height:1.5">看能否联系时代/地域/文化背景，形成自己的判断并论证</td></tr><tr><td style="border:1px solid #dde4d6;padding:5px 7px;vertical-align:top;line-height:1.5"><b>D 综合·探索</b></td><td style="border:1px solid #dde4d6;padding:5px 7px;vertical-align:top;line-height:1.5">看是不是在「玩中探索材料」，有没有真实体验</td><td style="border:1px solid #dde4d6;padding:5px 7px;vertical-align:top;line-height:1.5">看能否用两种以上媒介完成一个具体小任务</td><td style="border:1px solid #dde4d6;padding:5px 7px;vertical-align:top;line-height:1.5">看小组有无真实分工、是否围绕一个问题持续探究</td><td style="border:1px solid #dde4d6;padding:5px 7px;vertical-align:top;line-height:1.5">看是否解决真实问题，有成果展示与反思迁移</td></tr></tbody></table><details class="sect">
  <summary><span class="no">A</span>造型·表现课<span class="mini">画画、手工、雕塑——看「表达」而非「画得像不像」</span></summary>
@@ -251,8 +220,8 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))!important}
   <div class="obs"><b>介入方式<i>教</i></b><span>巡回指导时会忍不住上手改学生作品吗？记下每次介入是：代画／追问／给支架／只观察。代画一次，学生就少一次判断。</span></div>
   <div class="obs"><b>讲解与实操配比<i>教</i></b><span>记录教师讲授分钟数与学生动笔分钟数。造型课学生动手时间应占大头；讲得多、画得少，基本盘就偏了。</span></div>
 <div class="keypoint"><b>② 看学生（学的证据）</b></div>
-  <div class="obs"><b>表达多样性<i>学</i></b><span>扫一遍全班作品：是否各有各的样子？都像范画，说明表达被统一了；出现不同的构图、配色、造型选择，才是表现。</span></div>
-  <div class="obs"><b>修改痕迹<i>学</i></b><span>作品有没有改过？问学生「你哪里改了、为什么改」。有改动痕迹、说得清理由，就是判断在发生。</span></div>
+  <div class="obs"><b>表达多样性<i>学</i></b><span>扫一遍全班作品：是否各有各的样子？都像范画，说明表达被统一了；出现不同的构图、配色、造型选择，说明学生在做自己的表达。</span></div>
+  <div class="obs"><b>修改痕迹<i>学</i></b><span>作品有没有改过？问学生「你哪里改了、为什么改」。有改动痕迹、说得清理由，说明学生在判断。</span></div>
   <div class="obs"><b>困难应对<i>学</i></b><span>卡住的学生最后怎么解决的？自己试出来、问同学、照教师改，还是放弃？记下具体学生的具体做法。</span></div>
   <div class="obs"><b>材料探索<i>学</i></b><span>有没有学生主动尝试不同工具、材料、画法？还是全程一种材料画到底。</span></div>
   <div class="obs"><b>能否讲自己的作品<i>学</i></b><span>抽 2—3 名学生说「我画的是什么、为什么这样画」。说得出的，是表达；说不出全是「老师让画的」，那是复制。</span></div>
@@ -263,7 +232,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))!important}
   <div class="obs"><b>范画统治<i>诊</i></b><span>全班作品一个样，连细节错误都一致——范画给得太早太细，学生没机会做选择。</span></div>
   <div class="obs"><b>教师代笔<i>诊</i></b><span>巡回时教师上手改了某处，那部分就不是学生的表达了。记录改了哪几笔。</span></div>
   <div class="obs"><b>技能训练代替表达<i>诊</i></b><span>整节课练排线、调色、临摹，下课没形成一幅有想法的作品——这是技法课，不是造型表现课。</span></div>
-  <div class="obs"><b>评价只看像不像<i>诊</i></b><span>「画得真像」是低阶评价；「你用冷暖对比把情绪画出来了」才是素养导向。</span></div>
+  <div class="obs"><b>评价只看像不像<i>诊</i></b><span>「画得真像」是低阶评价；「你用冷暖对比把情绪画出来了」是在评素养。</span></div>
 <div class="keypoint"><b>⑤ 评课话术（可直接照念，证据→判断→建议）</b></div>
   <div class="obs"><b>说亮点<i>话</i></b><span>「第 12 分钟，X 同学在试了颜色叠压后自己改了方法（证据），说明他做了自己的判断，这比画得像范画更值钱（判断）。」</span></div>
   <div class="obs"><b>说问题<i>话</i></b><span>「我数了一下，全班 28 幅有 21 幅构图相同（证据），说明示范给了唯一答案，学生的表达空间被压窄了（判断）。」</span></div>
@@ -298,7 +267,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))!important}
   <div class="obs"><b>只求好看不管用<i>诊</i></b><span>作品漂亮但功能失效（标识看不懂、结构站不稳），说明「应用」没落地。</span></div>
   <div class="obs"><b>无改进环节<i>诊</i></b><span>做完就交，没有测试与回改——学生学到的是「一次成型」，不是设计思维。</span></div>
 <div class="keypoint"><b>⑤ 评课话术（可直接照念）</b></div>
-  <div class="obs"><b>说亮点<i>话</i></b><span>「小组做书签时先各自画了 3 个方案、再选一个制作（证据），这就是设计的构思—优选过程（判断），比直接发模板做有价值得多。」</span></div>
+  <div class="obs"><b>说亮点<i>话</i></b><span>「小组做书签时先各自画了 3 个方案、再选一个制作（证据），这是设计的构思—优选过程（判断），比直接发模板做有价值得多。」</span></div>
   <div class="obs"><b>说问题<i>话</i></b><span>「任务卡写了「做一枚书签」，但没说给谁用、有什么限制（证据），学生就按自己想法随便做，设计情境没有真正建立（判断）。」</span></div>
   <div class="obs"><b>提建议<i>话</i></b><span>「建议结尾加 2 分钟交换试用，让他们根据同学反馈再改一版——这样「测试—改进」就闭环了（建议）。」</span></div>
 <div class="keypoint"><b>⑥ 完整评课记录示范</b></div>
@@ -320,7 +289,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))!important}
   <div class="obs"><b>能否说出理由<i>学</i></b><span>学生能否用自己的话说「为什么觉得美/不美」，而不是只说「好看」「不知道」。记下原话当证据。</span></div>
   <div class="obs"><b>描述—分析—解释—评价<i>学</i></b><span>学生的评述是否走过四个层次：看到什么（描述）→怎么构成（分析）→什么意思（解释）→我怎么看（评价）。只停在第一层，就没进入评述。</span></div>
   <div class="obs"><b>多元观点<i>学</i></b><span>同一作品有没有出现不同解读？教师有没有接纳不同看法，而不是只有一个正确答案。</span></div>
-  <div class="obs"><b>用语变化<i>学</i></b><span>下课时学生能否用上色彩、构图、肌理等美术语言？从「好看」到「冷暖对比让画面很紧张」，就是学习发生的证据。</span></div>
+  <div class="obs"><b>用语变化<i>学</i></b><span>下课时学生能否用上色彩、构图、肌理等美术语言？从「好看」到「冷暖对比让画面很紧张」，是学习发生的证据。</span></div>
   <div class="obs"><b>文化理解<i>学</i></b><span>涉及文化背景时，学生能否说出作品与时代、地域、生活的关系，而不是只记住作者名字。</span></div>
 <div class="keypoint"><b>③ 看成果与评价</b></div>
   <div class="obs"><b>评述成果<i>果</i></b><span>有没有留下可看的成果：一句话评述、评述卡、小标签、思维导图？欣赏课不能只停在口头。</span></div>
@@ -331,7 +300,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))!important}
   <div class="obs"><b>标准答案<i>诊</i></b><span>教师把专家结论当唯一答案，学生不同看法被纠正——多元解读的空间被关掉。</span></div>
   <div class="obs"><b>没有美术语言<i>诊</i></b><span>整节课不用色彩、构图、肌理等词，学生的评述停留在生活语言层面。</span></div>
 <div class="keypoint"><b>⑤ 评课话术（可直接照念）</b></div>
-  <div class="obs"><b>说亮点<i>话</i></b><span>「老师抛出「画里哪处最打动你」后停了 8 秒，有学生说「那只手」并讲出了理由（证据）——这就是审美判断在发生（判断）。」</span></div>
+  <div class="obs"><b>说亮点<i>话</i></b><span>「老师抛出「画里哪处最打动你」后停了 8 秒，有学生说「那只手」并讲出了理由（证据）——这是审美判断在发生（判断）。」</span></div>
   <div class="obs"><b>说问题<i>话</i></b><span>「作品出示后 5 秒教师就开始讲解（证据），学生还没来得及自己看，感受就被替代了（判断）。」</span></div>
   <div class="obs"><b>提建议<i>话</i></b><span>「建议先给 1 分钟静看、每人写一句「我看到…」，再交流——让每个学生都先有自己的判断（建议）。」</span></div>
 <div class="keypoint"><b>⑥ 完整评课记录示范</b></div>
@@ -372,10 +341,10 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))!important}
  </div>
 </details>
 <table style="width:100%;border-collapse:collapse;font-size:12px;margin:8px 0 12px"><caption style="text-align:left;font-weight:700;padding:6px 0;font-size:13px">📐 表二 四大课型评价量规（每格 4 分制，可直接打进听课本）</caption><thead><tr><th style="border:1px solid #dde4d6;padding:5px 7px;width:13%;background:#eef3e8;text-align:left">评价维度</th><th style="border:1px solid #dde4d6;padding:5px 7px;width:22%;background:#eef3e8;text-align:left">A 造型·表现（4 分达成标准）</th><th style="border:1px solid #dde4d6;padding:5px 7px;width:22%;background:#eef3e8;text-align:left">B 设计·应用（4 分达成标准）</th><th style="border:1px solid #dde4d6;padding:5px 7px;width:22%;background:#eef3e8;text-align:left">C 欣赏·评述（4 分达成标准）</th><th style="border:1px solid #dde4d6;padding:5px 7px;width:21%;background:#eef3e8;text-align:left">D 综合·探索（4 分达成标准）</th></tr></thead><tbody><tr><td style="border:1px solid #dde4d6;padding:5px 7px;vertical-align:top;line-height:1.5"><b>① 目标与达成</b></td><td style="border:1px solid #dde4d6;padding:5px 7px;vertical-align:top;line-height:1.5">目标落在「表达个人想法」；全班作品各不相同、说得清意图</td><td style="border:1px solid #dde4d6;padding:5px 7px;vertical-align:top;line-height:1.5">目标落在「做出有用又好看的物件」；成品能用且说得清设计理由</td><td style="border:1px solid #dde4d6;padding:5px 7px;vertical-align:top;line-height:1.5">目标落在「形成自己的判断」；学生有依据地说，不是齐声附和</td><td style="border:1px solid #dde4d6;padding:5px 7px;vertical-align:top;line-height:1.5">目标落在「解决真实问题」；成果对得上开课时的真实需求</td></tr><tr><td style="border:1px solid #dde4d6;padding:5px 7px;vertical-align:top;line-height:1.5"><b>② 过程与方法</b></td><td style="border:1px solid #dde4d6;padding:5px 7px;vertical-align:top;line-height:1.5">先试后示范、有分层支架、教师不代笔</td><td style="border:1px solid #dde4d6;padding:5px 7px;vertical-align:top;line-height:1.5">经历构思—草图—选材—制作—测试—改进，有方案比较</td><td style="border:1px solid #dde4d6;padding:5px 7px;vertical-align:top;line-height:1.5">给足静看时间、教「怎么看」、追问「为什么」、允许不同解读</td><td style="border:1px solid #dde4d6;padding:5px 7px;vertical-align:top;line-height:1.5">项目拆成里程碑、跨学科为真问题服务、教师当顾问</td></tr><tr><td style="border:1px solid #dde4d6;padding:5px 7px;vertical-align:top;line-height:1.5"><b>③ 学生主体</b></td><td style="border:1px solid #dde4d6;padding:5px 7px;vertical-align:top;line-height:1.5">学生动笔时间占大头，作品有个人痕迹和修改</td><td style="border:1px solid #dde4d6;padding:5px 7px;vertical-align:top;line-height:1.5">学生自己做选择，能说「为什么选这个方案/材料」</td><td style="border:1px solid #dde4d6;padding:5px 7px;vertical-align:top;line-height:1.5">学生是判断主体，评述有证据、有美术语言</td><td style="border:1px solid #dde4d6;padding:5px 7px;vertical-align:top;line-height:1.5">学生有真实分工，能说清媒介选择与探究过程</td></tr><tr><td style="border:1px solid #dde4d6;padding:5px 7px;vertical-align:top;line-height:1.5"><b>④ 评价与迁移</b></td><td style="border:1px solid #dde4d6;padding:5px 7px;vertical-align:top;line-height:1.5">点评看「想法与尝试」而非「像不像」，有展示交流</td><td style="border:1px solid #dde4d6;padding:5px 7px;vertical-align:top;line-height:1.5">评价「好用」先于「好看」，有试用反馈和回改</td><td style="border:1px solid #dde4d6;padding:5px 7px;vertical-align:top;line-height:1.5">有落笔的评述成果，能给一幅新画自己看自己说</td><td style="border:1px solid #dde4d6;padding:5px 7px;vertical-align:top;line-height:1.5">有真实观众与展示，能答「换个主题你怎么做」</td></tr></tbody></table><p class="mini" style="background:#f5f7f2;padding:8px 10px;border-radius:6px;line-height:1.7">
- <b>量规用法：</b>每格 4 分制——完全达成写 4 分、大部分达成 3 分、部分达成 2 分、基本没有 1 分；四维相加满分 16 分，<b>14+ 优 / 12-13 良 / 10-11 合格 / 10 以下待改进</b>。<b>分数只是辅助，旁边必须写一条学生证据</b>（谁、第几分钟、做了什么），否则量规就变成打分游戏。同一节课可先用表一定学段刻度，再用表二打分，最后展开对应课型卡写评课记录。
+ <b>量规用法：</b>每格 4 分制——完全达成写 4 分、大部分达成 3 分、部分达成 2 分、基本没有 1 分；四维相加满分 16 分，<b>14+ 优 / 12-13 良 / 10-11 合格 / 10 以下待改进</b>。<b>打分之外，每条都要附一句学生证据</b>（谁、第几分钟、做了什么）。光打分不写证据，这张表就没意义了。同一节课可先用表一定学段刻度，再用表二打分，最后展开对应课型卡写评课记录。
 </p>
 <div class="lead" style="background:var(--green);font-size:12.5px">
- <p><b>四类通用底线：</b>不管哪一类，都看学生有没有经历「判断—尝试—修正」的完整过程。一张全班都一样的「干净作品」，往往说明学生没做过自己的判断；有改动痕迹、有「我原来想错了」的课，才是素养在发生。</p>
+ <p><b>四类课的共同点：</b>看学生有没有经历判断、尝试、修改的过程。全班作品都一样工整，多半是学生没自己做判断；有改动痕迹、能说出哪里改了为什么改的，学习就在发生。</p>
  <p><b>说明：</b>四类课型的划分与名称出自《义务教育艺术课程标准（2022 年版）》美术学科；下面每类的观察点、问题诊断、话术与示范是按课标精神整理的评课实操建议，非课标原文。</p>
  <p><b>拿不准属于哪一类？</b>看这节课学生主要在干什么：在画/做形象 → A 造型·表现；按用途设计制作 → B 设计·应用；看、谈、评作品 → C 欣赏·评述；围绕真实项目跨媒介探究 → D 综合·探索。一节课可能跨类，就抓「主要活动」那一类来评。</p>
 </div>
@@ -764,7 +733,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))!important}
 </div>
 
 <div class="foot">
- <a href="papers.html">去论文课题库（348 条）</a>
+ <a href="papers.html">去论文课题库（34 条）</a>
  <a href="theory.html">看理论前沿</a>
  <a href="index.html">回这周能投的</a>
 </div>
@@ -798,7 +767,7 @@ document.addEventListener('click',function(e){
 </script>
 
 <script>
-var BUILD='2026-12-05 11:57',VER='175';
+var BUILD='2026-12-05 20:40',VER='148';
 document.getElementById('dt').textContent='v'+VER+' · '+BUILD.slice(5);
 
 /* 评课每日一招：按日期自动轮换，隔天真会变；同一天固定（不会乱跳） */
@@ -856,7 +825,7 @@ function renderQ(isUser){
  set('qtitle',qEsc(q.title||'')+' · '+qEsc(q.date||''));
  set('qq','<span class="qtag">'+qEsc(q.tag||'观点')+'</span>'+qEsc(q.q));
  set('qd',q.data?'<b>数据/要点：</b>'+qEsc(q.data):'');
- set('qsrc','出处：'+qEsc(q.src||'')+(q.url?'　<a href="'+qEsc(q.url)+'" target="_blank" rel="noopener">'+(q.urlLabel||'核对来源')+' ›</a>':''));
+ set('qsrc','出处：'+qEsc(q.src||''));
  set('qmeta','云端 #'+(QDATA._seq||'?')+' · '+(QDATA._updated||'')+' · 共 '+qs.length+' 条');
  var c=document.getElementById('qcount'); if(c)c.textContent='第 '+(QIDX%qs.length+1)+' / '+qs.length+' 条';
  var cp=document.getElementById('qcp');
@@ -911,35 +880,6 @@ var LASTSEQ=null,RN=0;
  }
  b.onclick=function(){b.disabled=true;var o=b.textContent;b.textContent='拉取中…';Promise.all([pull(true),pullQ(true)]).then(function(){b.textContent='✓已同步';setTimeout(function(){b.disabled=false;b.textContent=o},1300)})};
  pull(false);setInterval(function(){pull(false)},30000);
-})();
-</script>
-
-<script id="ubnav-js">
-(function(){
-var HERE=(location.pathname.split('/').pop()||'index.html').split('?')[0]||'index.html';
-var PRIMARY=[['index.html','首页','home'],['papers.html','科研','book'],['world.html','国际','globe'],['mindmap.html','导图','tree'],['pingke.html','评课','pen']];
-var SECOND=[['papers.html','论文库'],['lab.html','科研实操台'],['world.html','国际库'],['mindmap.html','思维导图'],['theory.html','理论前沿'],['map.html','研究趋势'],['career.html','发表认定']];
-var ICON={home:'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',
- book:'M4 4.5h11a2 2 0 0 1 2 2V20H6a2 2 0 0 1-2-2z M4 4.5a2 2 0 0 1 2-2h9v2 M8 8h6 M8 12h6',
- globe:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20 M2 12h20 M12 2c3 3 3 17 0 20 M12 2c-3 3-3 17 0 20',
- tree:'M12 3v5 M12 8 5 13 M12 8l7 5 M5 13v4 M19 13v4 M3 17h4v4H3z M17 17h4v4h-4z M10 1h4v4h-4z',
- pen:'M4 20h4L19 9l-4-4L4 16z M14 6l4 4'};
-function svg(name){var d=ICON[name]||ICON.home;return '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>';}
-function build(){
- var nav=document.createElement('nav');nav.className='ubnav';
- nav.innerHTML=PRIMARY.map(function(p){var isSci=p[1]==='科研'&&['papers.html','theory.html','map.html','career.html'].indexOf(HERE)>=0;var on=(p[0]===HERE||isSci)?' on':'';
-   return '<a href="'+p[0]+'" class="'+on.trim()+'"><span class="ic">'+svg(p[2])+'</span><span>'+p[1]+'</span></a>'}).join('');
- document.body.appendChild(nav);
- if(SECOND.some(function(s){return s[0]===HERE})){
-   var bar=document.createElement('div');bar.className='ubtools';
-   bar.innerHTML=SECOND.map(function(s){var on=s[0]===HERE?' on':'';
-     return '<a href="'+s[0]+'" class="'+on.trim()+'">'+s[1]+'</a>'}).join('');
-   var anchor=document.querySelector('header')||document.querySelector('main')||document.body.firstChild;
-   if(anchor&&anchor!==document.body){anchor.insertAdjacentElement('afterend',bar)}
-   else{document.body.insertBefore(bar,document.body.firstChild)}
- }
-}
-if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',build)}else{build()}
 })();
 </script>
 </body>
