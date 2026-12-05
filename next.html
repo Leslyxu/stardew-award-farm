@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>未来 10 个月 · 到 2027 年 9 月</title>
+<title>未来 6 个月 · 到 2027 年 6 月申报</title>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 :root{
@@ -17,47 +17,77 @@ body{background:var(--paper);color:var(--ink);
  font:16px/1.62 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
  padding:14px 0 40px;-webkit-font-smoothing:antialiased;
  background-image:radial-gradient(rgba(74,47,24,.045) 1px,transparent 1px);background-size:14px 14px}
-main{max-width:600px;margin:0 auto;padding:0 16px}
+main{max-width:620px;margin:0 auto;padding:0 16px}
 a{color:#8a5a2b}
 .top{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 10px}
 .back{font-size:12.5px;color:var(--ink3);text-decoration:none;font-weight:700}
 .who{font-size:12.5px;color:var(--ink3)}
 h1{font-size:23px;line-height:1.3;margin:6px 0 6px}
-.sub{font-size:13px;line-height:1.65;color:var(--ink2);margin:0 0 12px}
+.sub{font-size:13px;line-height:1.7;color:var(--ink2);margin:0 0 12px}
 .sub b{color:var(--ink)}
 
-.verdict{background:#fff8dc;border:2.5px solid var(--line);border-radius:13px;padding:11px 13px;
- box-shadow:3px 3px 0 rgba(74,47,24,.14);font-size:13px;line-height:1.7;margin:0 0 12px}
+.verdict{background:#fff8dc;border:2.5px solid var(--line);border-radius:13px;padding:12px 13px;
+ box-shadow:3px 3px 0 rgba(74,47,24,.14);font-size:13px;line-height:1.75;margin:0 0 12px}
 .verdict b{background:linear-gradient(transparent 62%,#ffd964 62%);padding:0 2px}
 
-.card{background:var(--card);border:2.5px solid var(--line);border-radius:14px;
+.card{scroll-margin-top:60px;background:var(--card);border:2.5px solid var(--line);border-radius:14px;
  box-shadow:4px 4px 0 rgba(74,47,24,.14);padding:14px;margin:0 0 12px}
 .card h2{margin:0 0 3px;font-size:14.5px;font-weight:900;display:flex;align-items:center;gap:6px}
 .card .hint{margin:0 0 10px;font-size:11.5px;color:var(--ink3);line-height:1.6}
 .no{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;
  background:var(--ink);color:#fff7e6;border-radius:7px;font-size:11.5px;flex:0 0 auto}
 
-/* 现在三件 */
-.now{background:var(--ink);color:#fff7e6;border-radius:14px;padding:15px 15px 13px;margin:0 0 12px;
+/* 跳转 */
+.jump{position:sticky;top:0;z-index:6;background:var(--paper);display:flex;gap:6px;overflow-x:auto;padding:7px 0 8px;margin:-2px 0 4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.jump::-webkit-scrollbar{display:none}
+.jump a{flex:0 0 auto;font-size:11.5px;font-weight:900;color:var(--ink);background:#fffef9;
+ border:2px solid rgba(74,47,24,.28);border-radius:999px;padding:4px 10px;text-decoration:none}
+.jump a:active{background:var(--yellow)}
+
+/* 核心判断 */
+.now{background:var(--ink);color:#fff7e6;border-radius:14px;padding:15px 15px 14px;margin:0 0 12px;
  box-shadow:5px 5px 0 rgba(74,47,24,.22)}
-.now h2{margin:0 0 9px;font-size:14px;color:#ffd964;letter-spacing:.04em}
-.now ol{margin:0;padding-left:19px}
-.now li{font-size:13.5px;line-height:1.7;margin-bottom:5px}
-.now li:last-child{margin-bottom:0}
-.now li b{color:#fff}
+.now h2{margin:0 0 8px;font-size:14px;color:#ffd964;letter-spacing:.04em}
+.now p{margin:0 0 8px;font-size:13.5px;line-height:1.75}
+.now p:last-child{margin-bottom:0}
+.now b{color:#fff}
+.now .hl{color:#ffd964;font-weight:900}
 .now .mine,.now .you{display:inline-block;font-size:10px;font-weight:900;background:var(--green);color:#243b12;
  border-radius:5px;padding:1px 5px;margin-left:3px;vertical-align:1px}
 .now .you{background:var(--yellow);color:#5a3a10}
 
+/* 分支 */
+.br{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.brc{border:2px solid rgba(74,47,24,.18);border-radius:11px;padding:10px 11px;background:#fffef9}
+.brc .bt{font-size:12.5px;font-weight:900;display:flex;align-items:center;gap:6px;margin-bottom:3px}
+.brc .dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+.brc.a .dot{background:#5f9e33} .brc.b .dot{background:var(--red)} .brc.c .dot{background:#e0a11f}
+.brc .bd{font-size:11.5px;line-height:1.65;color:var(--ink2)}
+.brc .bd b{color:var(--ink)}
+
+/* 法条 */
+.law{border-left:3px solid var(--ink);padding:1px 0 1px 10px;margin:9px 0;font-size:12px;line-height:1.7;color:var(--ink2)}
+.law .lb{display:block;font-size:10.5px;font-weight:900;color:var(--ink3);letter-spacing:.04em;margin-bottom:1px}
+.law b{color:var(--ink);background:#fff3c9;padding:0 2px}
+
+/* 表格 */
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:7px 6px;border-bottom:1px solid #e8dfcc;text-align:left;line-height:1.5;vertical-align:top}
+th{font-size:11px;color:var(--ink3);font-weight:900;letter-spacing:.03em}
+td b{font-weight:900}
+.tw th:first-child,.tw td:first-child{white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.sc{display:inline-block;font-size:9.5px;font-weight:900;border-radius:4px;padding:0 4px;white-space:nowrap}
+.sc.y{background:#e0eecb;color:#3f6b25} .sc.n{background:#fbdcd4;color:#a8381f}
+.sc.m{background:#ffeec2;color:#8a5a10}
+
 /* 月份 */
 details.mo{border:2.5px solid var(--line);border-radius:13px;background:var(--card);
  box-shadow:3px 3px 0 rgba(74,47,24,.13);margin:0 0 9px;overflow:hidden}
-details.mo[open]{box-shadow:4px 4px 0 rgba(74,47,24,.16)}
-details.mo summary{list-style:none;cursor:pointer;padding:10px 12px;display:flex;align-items:center;gap:9px;
- background:#fffef9}
+details.mo summary{list-style:none;cursor:pointer;padding:10px 12px;display:flex;align-items:center;gap:9px;background:#fffef9}
 details.mo summary::-webkit-details-marker{display:none}
 details.mo.cur summary{background:var(--yellow)}
-.mo .m{font-size:12px;font-weight:900;letter-spacing:.03em;flex:0 0 66px;color:#8a5a2b}
+.mo .m{font-size:12px;font-weight:900;letter-spacing:.03em;flex:0 0 68px;color:#8a5a2b}
 .mo.cur .m{color:#5a3a10}
 .mo .t{font-size:13px;font-weight:800;flex:1;line-height:1.4}
 .mo .ar{font-size:13px;color:var(--ink3);transition:.2s;flex:0 0 auto}
@@ -67,7 +97,7 @@ details.mo.cur summary{background:var(--yellow)}
 .mo.cur .pg{background:#fffdf6}
 .mo .body{padding:4px 12px 10px}
 
-.task{display:flex;gap:9px;padding:7px 0;border-top:1px dashed #e8dfcc}
+.task{display:flex;gap:9px;padding:8px 0;border-top:1px dashed #e8dfcc}
 .task:first-child{border-top:0}
 .tk{flex:0 0 19px;width:19px;height:19px;margin-top:3px;border:2.5px solid rgba(74,47,24,.38);border-radius:5px;
  background:#fffef9;cursor:pointer;display:flex;align-items:center;justify-content:center;
@@ -79,46 +109,63 @@ details.mo.cur summary{background:var(--yellow)}
  vertical-align:1px;background:#f0e8d4;color:#7a6440}
 .task .n em.hard{background:#fbdcd4;color:#a8381f}
 .task .n em.mine{background:var(--green);color:#2a4a12}
-.task .d{font-size:11.5px;color:var(--ink2);line-height:1.55;margin-top:2px}
+.task .d{font-size:11.5px;color:var(--ink2);line-height:1.6;margin-top:3px}
 .task.done .n{text-decoration:line-through;text-decoration-thickness:1.5px;color:#8a7a5f}
 .task.done .d{opacity:.5}
 
-/* 期刊 */
-.jt{display:flex;flex-direction:column;gap:7px;margin-bottom:4px}
-.jr{background:#fffef9;border:2px solid rgba(74,47,24,.18);border-radius:10px;padding:9px 10px}
-.jr .h{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
-.jr .nm{font-size:14px;font-weight:900}
-.jr .lv{font-size:10.5px;font-weight:900;border-radius:999px;padding:1px 7px}
-.lv.a{background:#e0eecb;color:#3f6b25} .lv.b{background:#dbe9f7;color:#2a5f96}
-.lv.x{background:#fbdcd4;color:#a8381f}
-.jr .d{font-size:11.5px;color:var(--ink2);line-height:1.6;margin-top:3px}
-.jr .d b{color:var(--ink)}
-.tagline{font-size:12px;font-weight:900;color:var(--ink2);margin:10px 0 6px;display:flex;align-items:center;gap:6px}
-.tagline:before{content:"";width:7px;height:7px;border-radius:2px;background:var(--ink);display:inline-block}
-.warn{background:#fbdcd4;border-radius:10px;padding:9px 11px;font-size:12px;line-height:1.65;color:#7a2a18;margin-top:8px}
-.warn b{color:#5c1d10}
+/* 选题卡 */
+details.tp{border:2px solid rgba(74,47,24,.16);border-radius:10px;background:#fffef9;margin:0 0 7px;overflow:hidden}
+details.tp summary{list-style:none;cursor:pointer;padding:9px 10px;display:flex;gap:7px;align-items:flex-start}
+details.tp summary::-webkit-details-marker{display:none}
+.tp .tn{font-size:9.5px;font-weight:900;background:#f0e8d4;color:#7a6440;border-radius:4px;padding:1px 5px;flex:0 0 auto;margin-top:2px}
+.tp .tt{font-size:12.5px;font-weight:800;line-height:1.5;flex:1}
+details.tp[open] .tt{color:#8a5a2b}
+.tp .tb{padding:0 10px 10px;font-size:11.5px;line-height:1.7;color:var(--ink2);border-top:1px dashed #e8dfcc;margin-top:0;padding-top:8px}
+.tp .tb p{margin:0 0 5px}
+.tp .tb p:last-child{margin-bottom:0}
+.tp .tb b{color:var(--ink);font-weight:900}
+.tp .tb .q{color:#8a4a2b}
 
-/* 对照 */
-table{width:100%;border-collapse:collapse;font-size:12px}
-th,td{padding:6px 6px;border-bottom:1px solid #e8dfcc;text-align:left;line-height:1.5;vertical-align:top}
-th{font-size:11px;color:var(--ink3);font-weight:900;letter-spacing:.03em}
-td b{font-weight:900}
-tr:last-child td{border-bottom:0}
+/* 赛事 */
+.ev{background:#fffef9;border:2px solid rgba(74,47,24,.18);border-radius:10px;padding:9px 10px;margin-bottom:7px}
+.ev .eh{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.ev .en{font-size:13px;font-weight:900;flex:1;line-height:1.45}
+.ev .et{font-size:9.5px;font-weight:900;background:#f0e8d4;color:#7a6440;border-radius:4px;padding:1px 6px;white-space:nowrap}
+.ev .ed{font-size:11.5px;color:var(--ink2);line-height:1.65;margin-top:3px}
+.ev .eu{font-size:11.5px;line-height:1.65;margin-top:4px;color:#3a5222;background:#eef6e3;border-radius:7px;padding:4px 7px}
+.ev .eu b{color:#2c4018}
+
+/* 期刊 */
+.jr{background:#fffef9;border:2px solid rgba(74,47,24,.18);border-radius:10px;padding:9px 10px;margin-bottom:7px}
+.jr .h{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.jr .nm{font-size:13.5px;font-weight:900}
+.jr .lv{font-size:10px;font-weight:900;border-radius:999px;padding:1px 7px}
+.lv.a{background:#e0eecb;color:#3f6b25} .lv.b{background:#dbe9f7;color:#2a5f96}
+.lv.c{background:#ffeec2;color:#8a5a10}
+.jr .d{font-size:11.5px;color:var(--ink2);line-height:1.65;margin-top:4px}
+.jr .d b{color:var(--ink)}
+.tagline{font-size:12px;font-weight:900;color:var(--ink2);margin:12px 0 7px;display:flex;align-items:center;gap:6px}
+.tagline:before{content:"";width:7px;height:7px;border-radius:2px;background:var(--ink);display:inline-block}
+.warn{background:#fbdcd4;border-radius:10px;padding:9px 11px;font-size:12px;line-height:1.7;color:#7a2a18;margin-top:9px}
+.warn b{color:#5c1d10}
+.note{background:#eef6e3;border-radius:10px;padding:9px 11px;font-size:11.5px;line-height:1.7;color:#3a5222;margin-top:9px}
+.note b{color:#2c4018}
 
 .btnrow{display:flex;gap:8px;margin-top:10px}
 .btn{font:inherit;font-weight:900;font-size:13px;color:var(--ink);background:var(--yellow);
  border:2.5px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;text-decoration:none;
  box-shadow:2px 2px 0 rgba(74,47,24,.18);flex:1;text-align:center}
 .btn.b{background:var(--blue)} .btn.g{background:var(--green)}
-.foot{margin-top:16px;font-size:11px;color:var(--ink3);line-height:1.7;text-align:center}
+.foot{margin-top:16px;font-size:11px;color:var(--ink3);line-height:1.75;text-align:center}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);
  background:var(--ink);color:#fff7e6;font-size:13px;font-weight:700;padding:9px 16px;border-radius:999px;
  opacity:0;pointer-events:none;transition:.22s;z-index:9;white-space:nowrap}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 @media (max-width:420px){
  h1{font-size:20px}
- .mo .m{flex:0 0 58px;font-size:11px}
+ .mo .m{flex:0 0 60px;font-size:11px}
  .btnrow{flex-direction:column}
+ th,td{padding:6px 4px;font-size:11.5px}
 }
 </style>
 </head>
@@ -130,212 +177,663 @@ tr:last-child td{border-bottom:0}
   <div class="who">许绮璇 · 美术</div>
 </div>
 
-<h1>未来 10 个月</h1>
-<p class="sub">从今天到 2027 年 9 月申报。不看过去交了什么，只看<b>接下来每个月动哪一下</b>。九个月后，材料是这十个月长出来的，不是最后一个月凑出来的。</p>
-
-<div class="verdict">
-  <b>顺序不能反：</b>论文先走，因为只有它不受你控制——投稿到见刊 3–6 个月，见刊到知网收录再 1–2 个月。<b>12 月不投，明年 9 月就没有。</b>课题第二，比赛和获奖是平时顺手攒的。
-</div>
+<h1>未来 6 个月</h1>
+<p class="sub">先说一个时间上的更正：2026 年这轮不是 9 月启动。真实节奏是 <b>5 月 29 日科研处收审核资料、6 月 1 日交纸质、6 月 26 日系统关闭、9 月全区打回重传、10 月备案归档</b>。下一轮照这个走，你的准备期是 6 个月，不是 10 个月。</p>
 
 <div class="now">
-  <h2>这个月（12 月）只做三件</h2>
-  <ol>
-    <li><b>定论文</b>：从你上过的课里挑一节，改成 5000 字。<span class="mine">我来写</span></li>
-    <li><b>定刊</b>：稳投 2 本 + 冲 1 本，查最新三期目录。<span class="mine">我来查</span></li>
-    <li><b>录获奖</b>：本学期学生证书拍照，进台账，10 分钟。<span class="you">你做</span></li>
-  </ol>
+  <h2>一句话：高级的门槛不是"优秀"，是"七选二"</h2>
+  <p>《广东省中小学教师职称评价标准条件》初中高级，教研科研是<b>七项里具备两项</b>。七项中，中学美术老师真正够得着的只有两条：<span class="hl">县级以上课题（已结题）</span>、<span class="hl">2 篇论文（1 篇育人）</span>。</p>
+  <p>剩下五项——专著、市教学成果二等奖、省级教研基地、正式教材、政策文件转化——不是努力能解决的，是机会和资源。所以未来 6 个月你只做两件事：<b>把论文凑够 2 篇</b>，<b>把课题的"结题"落到纸面</b>。</p>
+  <p>这两件之外的所有忙碌，对这次评审都不加分。</p>
 </div>
 
-<!-- 月度 -->
-<div class="card">
-  <h2><span class="no">1</span>按月排</h2>
-  <p class="hint">点方块打勾，存在本机。灰色是顺手做的，红色是硬节点。</p>
-
-  <details class="mo cur" open>
-    <summary><span class="m">2026-12</span><span class="t">把论文投出去</span><span class="pg" data-pg="m202612">0/3</span><span class="ar">›</span></summary>
-    <div class="body">
-      <div class="task"><div class="tk" data-k="d1">✓</div><div class="c">
-        <div class="n">选题定稿：一节自己上过的课<em class="mine">我来写</em></div>
-        <div class="d">优先选有学生作品、有前后对比的课，比如《神奇瑞兽》。这种有过程材料的课，比纯理论好发得多。</div></div></div>
-      <div class="task"><div class="tk" data-k="d2">✓</div><div class="c">
-        <div class="n">查刊：新闻出版署 + 知网，确认 CN/ISSN<em class="hard">硬节点</em></div>
-        <div class="d">只看两件事：新闻出版署能查到、知网能检索到。两条都过再谈投稿。</div></div></div>
-      <div class="task"><div class="tk" data-k="d3">✓</div><div class="c">
-        <div class="n">投出，记下投稿日期和刊名</div>
-        <div class="d">寒假前投，编辑假期慢。投完在台账里记一条，免得三个月后忘了投过哪本。</div></div></div>
-    </div>
-  </details>
-
-  <details class="mo">
-    <summary><span class="m">2027-01</span><span class="t">期末归档 + 等审稿</span><span class="pg" data-pg="m202701">0/2</span><span class="ar">›</span></summary>
-    <div class="body">
-      <div class="task"><div class="tk" data-k="d4">✓</div><div class="c">
-        <div class="n">本学期公开课、听课记录归档</div>
-        <div class="d">评职称看近三年。教案、通知、听课记录三样放一个文件夹，别等要用时翻群聊。</div></div></div>
-      <div class="task"><div class="tk" data-k="d5">✓</div><div class="c">
-        <div class="n">年度考核结果确认<em class="hard">高级要看</em></div>
-        <div class="d">优秀对高级有用，合格是底线。结果出来存一份截图。</div></div></div>
-    </div>
-  </details>
-
-  <details class="mo">
-    <summary><span class="m">2027-02</span><span class="t">寒假：课题定题</span><span class="pg" data-pg="m202702">0/2</span><span class="ar">›</span></summary>
-    <div class="body">
-      <div class="task"><div class="tk" data-k="d6">✓</div><div class="c">
-        <div class="n">被拒就改投下一本，不停</div>
-        <div class="d">第一次被拒是常态。改格式、换一本，别回头重写。</div></div></div>
-      <div class="task"><div class="tk" data-k="d7">✓</div><div class="c">
-        <div class="n">课题选题：300 字说明<em class="mine">我来写</em></div>
-        <div class="d">从你课上真实的问题里长出来，别写“核心素养视域下”这种大词。3 月申报要用。</div></div></div>
-    </div>
-  </details>
-
-  <details class="mo">
-    <summary><span class="m">2027-03</span><span class="t">区课题申报</span><span class="pg" data-pg="m202703">0/3</span><span class="ar">›</span></summary>
-    <div class="body">
-      <div class="task"><div class="tk" data-k="d8">✓</div><div class="c">
-        <div class="n">区课题申报书交上去<em class="hard">硬节点</em><em class="mine">我来写</em></div>
-        <div class="d">3–4 月窗口，错过等一年。冲高级要“主持”，参与者不算。</div></div></div>
-      <div class="task"><div class="tk" data-k="d9">✓</div><div class="c">
-        <div class="n">论文跟进：录用 / 清样</div>
-        <div class="d">两个月没回音就发一封礼貌询问，同时准备下一本。</div></div></div>
-      <div class="task"><div class="tk" data-k="d10">✓</div><div class="c">
-        <div class="n">区艺术展演 / 比赛报名盯通知</div>
-        <div class="d">上半年是美术比赛集中期，区通知一般走科研处大群。</div></div></div>
-    </div>
-  </details>
-
-  <details class="mo">
-    <summary><span class="m">2027-04</span><span class="t">比赛 + 公开课</span><span class="pg" data-pg="m202704">0/2</span><span class="ar">›</span></summary>
-    <div class="body">
-      <div class="task"><div class="tk" data-k="d11">✓</div><div class="c">
-        <div class="n">区美术教师教学比赛 / 基本功<em class="hard">硬节点</em></div>
-        <div class="d">上半年集中。拿了区级奖，比十张校级证书都管用。</div></div></div>
-      <div class="task"><div class="tk" data-k="d12">✓</div><div class="c">
-        <div class="n">校级公开课 1 次，全程留档</div>
-        <div class="d">录像、教案、听课记录、签到表，四样齐。</div></div></div>
-    </div>
-  </details>
-
-  <details class="mo">
-    <summary><span class="m">2027-05</span><span class="t">学生作品展 = 获奖孵化</span><span class="pg" data-pg="m202705">0/2</span><span class="ar">›</span></summary>
-    <div class="body">
-      <div class="task"><div class="tk" data-k="d13">✓</div><div class="c">
-        <div class="n">办一次作品展（线上也行）<em class="mine">我来做页面</em></div>
-        <div class="d">展览不是终点，是挑作品去比赛的池子。展完直接选送。</div></div></div>
-      <div class="task"><div class="tk" data-k="d14">✓</div><div class="c">
-        <div class="n">论文见刊，存封面+目录+正文+检索页</div>
-        <div class="d">四样缺一不可，这是职称佐证的原件。</div></div></div>
-    </div>
-  </details>
-
-  <details class="mo">
-    <summary><span class="m">2027-06</span><span class="t">收口：课题、获奖、学时</span><span class="pg" data-pg="m202706">0/3</span><span class="ar">›</span></summary>
-    <div class="body">
-      <div class="task"><div class="tk" data-k="d15">✓</div><div class="c">
-        <div class="n">课题结题材料（去年立项的）</div>
-        <div class="d">结题证书比立项书值钱，评委会看“已结题”。</div></div></div>
-      <div class="task"><div class="tk" data-k="d16">✓</div><div class="c">
-        <div class="n">本学期获奖全部录入台账</div>
-        <div class="d">趁证书还在手上，别拖到九月。</div></div></div>
-      <div class="task"><div class="tk" data-k="d17">✓</div><div class="c">
-        <div class="n">继续教育 / 公需课学时核对</div>
-        <div class="d">系统里截图，要能看到姓名和年度。</div></div></div>
-    </div>
-  </details>
-
-  <details class="mo">
-    <summary><span class="m">2027-07/08</span><span class="t">暑假：把材料先摆出来</span><span class="pg" data-pg="m202707">0/3</span><span class="ar">›</span></summary>
-    <div class="body">
-      <div class="task"><div class="tk" data-k="d18">✓</div><div class="c">
-        <div class="n">四份表先填草稿</div>
-        <div class="d">登记表、佐证、评审工作表、整合 PDF，九月只是改日期，不是从零写。</div></div></div>
-      <div class="task"><div class="tk" data-k="d19">✓</div><div class="c">
-        <div class="n">所有佐证扫描一遍，按清单编号</div>
-        <div class="d">论文、课题、获奖、公开课、班主任年限，一样一个文件夹。</div></div></div>
-      <div class="task"><div class="tk" data-k="d20">✓</div><div class="c">
-        <div class="n">查缺：这时发现缺，还来得及补</div>
-        <div class="d">九月才发现缺，基本没救。</div></div></div>
-    </div>
-  </details>
-
-  <details class="mo">
-    <summary><span class="m">2027-09</span><span class="t">申报启动</span><span class="pg" data-pg="m202709">0/3</span><span class="ar">›</span></summary>
-    <div class="body">
-      <div class="task"><div class="tk" data-k="d21">✓</div><div class="c">
-        <div class="n">系统填报，别拖到最后一天<em class="hard">硬节点</em></div>
-        <div class="d">2025 年全区 300 多人卡在“未提交”，最后一天系统必崩。</div></div></div>
-      <div class="task"><div class="tk" data-k="d22">✓</div><div class="c">
-        <div class="n">单位审核、公示</div>
-        <div class="d">有问题会在这步退回，留出修改时间。</div></div></div>
-      <div class="task"><div class="tk" data-k="d23">✓</div><div class="c">
-        <div class="n">纸质档交办公室归档</div>
-        <div class="d">三份材料手写签名 + 日期，签名栏空着就是废件。</div></div></div>
-    </div>
-  </details>
+<div class="jump">
+  <a href="#s0">你在哪条线</a><a href="#s1">硬标准</a><a href="#s2">七选二</a>
+  <a href="#s3">论文</a><a href="#s4">课题</a><a href="#s5">赛事</a>
+  <a href="#s6">按月排</a><a href="#s7">20 条铁律</a>
 </div>
 
-<!-- 期刊 -->
-<div class="card">
-  <h2><span class="no">2</span>投哪些刊（主流、能查、职称认）</h2>
-  <p class="hint">判断标准只有两条：新闻出版署能查到 CN/ISSN，知网能检索到。两条都过，才叫“主流”。</p>
-
-  <div class="tagline">稳投档（中学美术老师现实能发）</div>
-  <div class="jt">
-    <div class="jr"><div class="h"><span class="nm">《中国中小学美术》</span><span class="lv a">国家级</span></div>
-      <div class="d"><b>人民美术出版社</b>主办，面向中小学美术教师。课例、教学设计类最对口，你手上的课直接能改。</div></div>
-    <div class="jr"><div class="h"><span class="nm">《美术教育研究》</span><span class="lv a">省级</span></div>
-      <div class="d"><b>安徽出版集团</b>主办，知网收录，出版周期相对快。中学老师发得最多的一本，认它是认“正式发表”。</div></div>
-    <div class="jr"><div class="h"><span class="nm">《美与时代 · 美术学刊》</span><span class="lv a">省级</span></div>
-      <div class="d"><b>河南</b>，知网收录。偏美术理论与教学，字数要求不高，适合第一篇练手。</div></div>
-    <div class="jr"><div class="h"><span class="nm">《广东教育》</span><span class="lv a">省级</span></div>
-      <div class="d"><b>广东省教育厅</b>主管。本省认可度高，综合教育刊，有美术教学栏目。</div></div>
+<!-- 0 位置 -->
+<div class="card" id="s0">
+  <h2><span class="no">0</span>先确认你在哪条线上</h2>
+  <p class="hint">群里 6 月那张名单上，你的现有职称写的是中学一级。如果这轮报的是高级，下面三条线对你成立；如果报的是别的，跟我说一句，我把这页重排。结果一般 12 月到次年 1 月出。</p>
+  <div class="br">
+    <div class="brc a"><div class="bt"><span class="dot"></span>A · 这次过了</div>
+      <div class="bd">高级到手。接下来 6 个月的目标换掉：<b>聘后第一年不出事</b>（年度考核合格、课时达标），同时开始攒正高的料——正高要 <b>3 篇论文，至少 1 篇近 3 年</b>，还要主持市级以上课题。现在写的东西全部能复用，不浪费。</div></div>
+    <div class="brc b"><div class="bt"><span class="dot"></span>B · 没过</div>
+      <div class="bd">2027 年 5 月再交一次，只剩 6 个月。<b>先看打回意见落在哪一条</b>：是"教研科研不够两项"，还是"示范引领空白"，还是"材料形式"。前者要补论文/课题，后者照第 7 节 20 条铁律改。两条都要动手，别等。</div></div>
+    <div class="brc c"><div class="bt"><span class="dot"></span>C · 还不知道</div>
+      <div class="bd"><b>按 B 准备。</b>论文、课题、公开课、获奖，这些就算过了也用得上——正高要用，聘期考核要用，名师评选也要用。唯一不做的，是重新填一遍表。</div></div>
   </div>
+  <div class="note"><b>这周就能问清的一句话：</b>「梁老师，我这次评聘的结果大概什么时候公示？如果没过，打回意见会发给我吗？」问这一句，比猜三个月有用。</div>
+</div>
 
-  <div class="tagline">冲一档（有了第一篇再投）</div>
-  <div class="jt">
-    <div class="jr"><div class="h"><span class="nm">《中国美术教育》</span><span class="lv b">国家级 · 专业刊</span></div>
-      <div class="d"><b>南京师范大学</b>主办，美术教育领域最正的一本。审稿慢、要求高，但中了含金量明显不一样。</div></div>
-    <div class="jr"><div class="h"><span class="nm">《艺术教育》</span><span class="lv b">国家级</span></div>
-      <div class="d"><b>文化和旅游部</b>主管。偏理论，适合有课题支撑的稿子，纯课例不好中。</div></div>
+<!-- 1 硬标准 -->
+<div class="card" id="s1">
+  <h2><span class="no">1</span>硬标准：初中高级要过五道门</h2>
+  <p class="hint">粤人社规〔2022〕30 号，第四十条到第四十四条。原文要点，不是转述。点开看。</p>
+
+  <details class="tp"><summary><span class="tn">门 1</span><span class="tt">学历资历：一级岗位满 5 年</span></summary>
+    <div class="tb">
+      <p><b>原文（第四十条）：</b>本科或硕士，并在一级教师岗位任教 <b>5 年以上</b>；博士 2 年；大专累计从教 15 年且一级满 5 年。</p>
+      <p><b>你的状态：</b>已满足（2026 年这轮能报，说明年限已过审）。留一份职称证书和聘任文件扫描件，明年直接用。</p>
+    </div></details>
+
+  <details class="tp"><summary><span class="tn">门 2</span><span class="tt">班主任：从教 8 年 + 任现职 3 年</span></summary>
+    <div class="tb">
+      <p><b>原文（第四十一条）：</b>从教以来担任班主任 <b>8 年以上</b>，其中任现职以来 <b>3 年以上</b>；且任现职以来所带班级获校级以上表彰 <b>2 次以上</b>，或个人获德育（班主任）相关 <b>县级以上</b>荣誉。</p>
+      <p><b>这是美术老师最容易空的一块。</b>美术科任一般不带班，年限从哪来？三条路：</p>
+      <p>① 班主任年限按实际带班算，科任不算，别硬填；<br>② 用"所带班级获奖"补——你指导的班级作品获奖、班级文化布置评比，盖德育处章；<br>③ 用"德育相关荣誉"补——优秀指导教师、社团优秀辅导员，看颁发单位是不是县级以上。</p>
+      <p><b>现在要做：</b>翻一遍 2021 年以来的班级获奖和指导教师证书，够 2 次就扫描存档；不够，这学期争取 1 次校级班级荣誉（班级文化评比最容易）。</p>
+    </div></details>
+
+  <details class="tp"><summary><span class="tn">门 3</span><span class="tt">课程教学：每年 1 次校级公开课</span></summary>
+    <div class="tb">
+      <p><b>原文（第四十二条）：</b>周课时量达标；初中循环教学 1 次以上，或毕业班把关 3 年以上；<b>每年承担校级以上公开课 1 次以上</b>，或任现职以来县级以上示范课/观摩课 1 次，或获县级以上教学比赛奖；提交<b>近 1 年学情分析报告 1 份</b>；学生满意度高。</p>
+      <p><b>你已经在做：</b>2026 年 4 月你上过公开课（李志坤在群里通知"许老师公开课"）。问题不是上没上，是<b>留没留档</b>。</p>
+      <p><b>四样缺一不可：</b>通知或安排表、教案、听课记录（含签到）、现场照片或录像。四样放一个文件夹，命名"2026春 公开课《课题》"。</p>
+      <p><b>学情分析报告</b>是很多人漏的：1 份，近 1 年，写一个班的美术学习情况——基础、兴趣、作品水平分布、三次作业的变化。1500 字就够，我可以帮你从学生作品里倒推。</p>
+    </div></details>
+
+  <details class="tp"><summary><span class="tn">门 4</span><span class="tt">教研科研：七选二（核心）</span></summary>
+    <div class="tb">
+      <p><b>原文（第四十三条）：</b>除上述条件外，还需具备以下七项中的<b>两项</b>。七项逐条见下一节。</p>
+      <p><b>这一条是唯一能用 6 个月改变的。</b>其他四道门是存量，这一道是增量。</p>
+    </div></details>
+
+  <details class="tp"><summary><span class="tn">门 5</span><span class="tt">示范引领：县级以上发挥作用 + 指导青年教师</span></summary>
+    <div class="tb">
+      <p><b>原文（第四十四条）：</b>积极承担县级以上教研活动任务并获好评；能发挥带头人作用，在县（区）级以上教师队伍建设中发挥作用，<b>正确指导青年教师</b>开展教研并取得明显成效；获县级以上政府/教育行政部门/教研部门表彰者同等条件优先。</p>
+      <p><b>2025 年这轮全区打回，很大一批就卡在这</b>：区里 9 月 24 日才明确"示范引领"参考口径，之前交的整块空白。</p>
+      <p><b>美术老师怎么写实：</b>① 带 1 名青年教师（陈栩欣就是现成的同科组对象），有结对协议、听课记录、她公开课的指导痕迹；② 承担区级教研任务——2026 年 4 月区里办过"人机共创·美育向新"AI 赋能教学教研活动，你参加过就有记录；③ 校内开讲座、做分享，留通知和照片。</p>
+      <p class="q"><b>最容易翻车的地方：</b>你写了"指导陈栩欣"，但她那边的材料（被指导教师情况）没同步写你，两头对不上，直接判不实。2026 年 10 月 8 日办公室专门提醒过这一条。</p>
+    </div></details>
+</div>
+
+<!-- 2 七选二 -->
+<div class="card" id="s2">
+  <h2><span class="no">2</span>七选二：你只能选这两条</h2>
+  <p class="hint">初中高级第四十三条第（二）款。逐项标了难度和你的可行性，别在不可能的项目上耗时间。</p>
+  <table>
+    <tr><th style="width:26px">#</th><th>项目</th><th style="width:64px">难度</th><th style="width:78px">你</th></tr>
+    <tr><td>1</td><td><b>县级以上课题</b>，主持或参与（除主持人外前 6 名），<b>通过结题验收或成果鉴定</b>，成果能转化到教学</td><td><span class="sc m">中</span></td><td><span class="sc y">够得着</span></td></tr>
+    <tr><td>2</td><td>正式出版本学科教育教学<b>著作 1 部</b>，本人撰写 ≥4 万字</td><td><span class="sc n">极高</span></td><td><span class="sc n">不现实</span></td></tr>
+    <tr><td>3</td><td>教学/教研成果获<b>市教学成果二等奖、省三等奖以上</b>（主持或前 6）</td><td><span class="sc n">极高</span></td><td><span class="sc m">可遇</span></td></tr>
+    <tr><td>4</td><td><b>论文 2 篇</b>，其中 <b>1 篇育人方面</b>，至少 1 篇在正式刊物发表或在县级以上学术会议宣读（附主办方证明）</td><td><span class="sc m">中</span></td><td><span class="sc y">最可控</span></td></tr>
+    <tr><td>5</td><td>参与<b>省级教研基地</b>项目并有贡献；或设计的教育教学资源被<b>市级以上</b>教育行政/教研部门采用</td><td><span class="sc n">高</span></td><td><span class="sc m">看机会</span></td></tr>
+    <tr><td>6</td><td>主编或参编<b>正式出版教材</b>、国家/省级审定教参 1 部</td><td><span class="sc n">极高</span></td><td><span class="sc n">不现实</span></td></tr>
+    <tr><td>7</td><td>研究成果转化为<b>市级以上政策文件</b>或决策参考</td><td><span class="sc n">极高</span></td><td><span class="sc n">不现实</span></td></tr>
+  </table>
+
+  <div class="note">
+    <b>结论：</b>现实组合只有 <b>1 + 4</b>（课题 + 论文）。备选 <b>4 + 3</b>（论文 + 教学成果奖），但 3 要市级二等奖以上，区级奖不算，基本靠运气。<br>
+    <b>所以：</b>把 100% 的科研精力放在论文上，课题只做"够到结题"这一件事。
   </div>
 
   <div class="warn">
-    <b>这几种别碰，群里的口径就是不认：</b><br>
-    ① 学会征文汇编、论文集、会议集——评职称明确“论文集不予认可”；<br>
-    ② 增刊、专刊、特刊——多数评审直接剔除；<br>
-    ③ 只上龙源、不上知网万方的“教育论坛”类；<br>
-    ④ 承诺“包发”“一周见刊”的中介——钱花了，刊号是套的。
+    <b>课题有个死结，必须现在看清：</b>第 1 项要求"<b>通过结题验收</b>"，不是"立项"。区级课题研究期 1 年，2026 年 9 月申报、10 月立项的，要到 2027 年 10 月才能结题——<b>晚于 2027 年 5 月申报</b>，用不上。<br>
+    也就是说：<b>这一轮你手上没有"已结题的县级以上课题"，第 1 项就走不通。</b>那就只剩"论文 + 另一项"。最现实的是把第 4 项做扎实（2 篇，1 篇育人），再搏第 5 项（资源被市级采用，比如微课大赛获奖后被教研部门收录）。<br>
+    <b>反过来：如果 2026 年 9 月你已经在那个区级课题里挂了名（前 6），或者科组里有 2025 年立项、2026 年已结题的课题，立刻把结题证书找出来——这张纸值一整年。</b>
   </div>
 </div>
 
-<!-- 对照 -->
-<div class="card">
-  <h2><span class="no">3</span>中一 vs 高级，差在哪</h2>
-  <p class="hint">你对号入座，差的那几行就是接下来要补的。</p>
+<!-- 3 论文 -->
+<div class="card" id="s3">
+  <h2><span class="no">3</span>论文：2 篇，一篇教学、一篇育人</h2>
+  <p class="hint">法条写的是"2 篇，其中 1 篇育人方面"。很多人写了两篇教学课例，形式审查就卡住。这两篇必须分工。</p>
+
+  <div class="law"><span class="lb">第四十三条第 4 项 · 原文</span>
+    "独立完成本学科相关教育教学论文 <b>2 篇</b>，其中 <b>1 篇育人方面的论文</b>，至少 1 篇专业论文须在<b>正式刊物上发表</b>，或在县级以上学术会议上宣读（附主办单位的证明材料）。"</div>
+
+  <p style="font-size:12px;color:var(--ink2);margin:10px 0 6px"><b>两篇怎么分工：</b></p>
+  <table class="tw">
+    <tr><th style="width:52px"></th><th>篇一 · 教学</th><th>篇二 · 育人</th></tr>
+    <tr><td><b>写什么</b></td><td>一节课/一个单元怎么教，学生作品有什么变化</td><td>一个学生/一个社团/一次展览，人怎么变了</td></tr>
+    <tr><td><b>证据</b></td><td>学生作品前后对比、作业样本、课堂实录</td><td>个案记录、出勤变化、作品数量、学生自述</td></tr>
+    <tr><td><b>投哪本</b></td><td>《中国中小学美术》《美术教育研究》</td><td>《广东教育》《美与时代》《中国美术教育》</td></tr>
+    <tr><td><b>先写哪篇</b></td><td><b>先写这篇</b>，材料最全，中了就有底气</td><td>第二篇，等第一篇投出再动笔</td></tr>
+  </table>
+
+  <div class="tagline">教学类 · 8 个能直接开写的题（点开看结构）</div>
+
+  <details class="tp"><summary><span class="tn">J1</span><span class="tt">从"画得像"到"讲得出"：初中美术鉴赏课的语言支架设计</span></summary>
+    <div class="tb">
+      <p><b>真问题：</b>学生会看不会说，鉴赏课变成教师独白。</p>
+      <p><b>五段：</b>① 现象：一次鉴赏课，全班只有 3 个人举手（用你的课堂记录）；② 原因：缺描述词、缺句式、怕说错；③ 做法：给三张"句式卡"（我看到…/它让我想到…/如果我是作者…）；④ 证据：三轮课的学生发言字数、作品分析作业对比；⑤ 反思：支架要撤。</p>
+      <p><b>手上要有：</b>2–3 节鉴赏课的教案、学生书面分析作业、课堂照片。</p>
+      <p><b>投：</b>《中国中小学美术》课例栏目。</p>
+    </div></details>
+
+  <details class="tp"><summary><span class="tn">J2</span><span class="tt">一节课的三种改法："造型·表现"单元的同课异构复盘</span></summary>
+    <div class="tb">
+      <p><b>真问题：</b>同一节课，三个班上出三种结果，差在哪。</p>
+      <p><b>五段：</b>① 同一课题、同一课件，三个班作品差异（放图）；② 差异不在学生，在三个变量：示范时长、任务开放度、评价方式；③ 逐变量改一次；④ 作品完成度与原创度对比；⑤ 结论：示范 8 分钟是分水岭。</p>
+      <p><b>手上要有：</b>三个班同一课题的作品照片（这是最硬的材料，别人抄不走）。</p>
+      <p><b>投：</b>《美术教育研究》教学研究栏目。</p>
+    </div></details>
+
+  <details class="tp"><summary><span class="tn">J3</span><span class="tt">材料受限下的美术课堂：校园废旧材料再造单元</span></summary>
+    <div class="tb">
+      <p><b>真问题：</b>学校美术材料经费有限，学生自带材料参差，课开不齐。</p>
+      <p><b>五段：</b>① 现实约束（一学期 2 张 A4 的油印额度，这是真事）；② 材料清单重构：纸、包装、旧衣、落叶；③ 四课时单元设计；④ 作品与成本对照表；⑤ 可复制性：其他学校怎么抄。</p>
+      <p><b>亮点：</b>"低成本"是编辑喜欢的角度，也是乡村教师培训能用上的。</p>
+      <p><b>投：</b>《中国中小学美术》或《美术大观》。</p>
+    </div></details>
+
+  <details class="tp"><summary><span class="tn">J4</span><span class="tt">从作业到作品：初中美术单元作业的分层设计与评价量表</span></summary>
+    <div class="tb">
+      <p><b>真问题：</b>作业收上来一半是敷衍，评价只有"优/良/中"。</p>
+      <p><b>五段：</b>① 作业现状（收齐率、完成度数据）；② 三层任务设计（保底/进阶/挑战）；③ 评价量表（构图、色彩、创意、完成度，各 5 分）；④ 一学期前后收齐率对比；⑤ 量表怎么让学生自己用。</p>
+      <p><b>手上要有：</b>作业收交记录、评价表、学生互评单。</p>
+      <p><b>投：</b>《中小学课堂教学研究》。</p>
+    </div></details>
+
+  <details class="tp"><summary><span class="tn">J5</span><span class="tt">AI 进美术课堂的边界：图像生成辅助"构成"教学</span></summary>
+    <div class="tb">
+      <p><b>真问题：</b>AI 一秒钟出图，学生还要不要动手。</p>
+      <p><b>五段：</b>① 一次实验课：先 AI 生成，再手绘；② 学生作品对比：AI 组构图更整、手绘组细节更强；③ 三种用法（找参考/改方案/做变体），三种禁用（代替创作/代替写生/代替评价）；④ 学生问卷；⑤ 边界结论。</p>
+      <p><b>为什么现在写：</b>2026 年 4 月区里刚办"人机共创·美育向新"AI 赋能教学教研活动，这个题有时效性，编辑正缺稿。</p>
+      <p><b>投：</b>《中国美术教育》（冲）或《美术教育研究》（稳）。</p>
+    </div></details>
+
+  <details class="tp"><summary><span class="tn">J6</span><span class="tt">大单元不是拼盘：初中美术"中国传统色"单元的结构化设计</span></summary>
+    <div class="tb">
+      <p><b>真问题：</b>大单元流行，但多数是把四节课捆在一起，没有主线。</p>
+      <p><b>五段：</b>① 什么是"假大单元"（举两个反例）；② 主线：一个真实任务（给学校做一套传统色导视）；③ 四课时拆解，每课时的角色；④ 学生成果；⑤ 结构化设计的三个检验问题。</p>
+      <p><b>投：</b>《中国中小学美术》单元教学栏目。</p>
+    </div></details>
+
+  <details class="tp"><summary><span class="tn">J7</span><span class="tt">课堂里的 15 分钟：美术技能示范的"少讲"策略</span></summary>
+    <div class="tb">
+      <p><b>真问题：</b>示范讲太细，全班画得一模一样；讲太少，学生不会。</p>
+      <p><b>五段：</b>① 两种失败课堂；② 示范时长与作品原创度的关系（三个班的实测）；③ "15 分钟规则"：讲 8 分、留 7 分；④ 三种示范法（全示范/局部示范/错误示范）；⑤ 什么时候必须全示范。</p>
+      <p><b>投：</b>《美术教育研究》。</p>
+    </div></details>
+
+  <details class="tp"><summary><span class="tn">J8</span><span class="tt">从临摹到创作：初中生美术学习动机的三次转折</span></summary>
+    <div class="tb">
+      <p><b>真问题：</b>七年级爱画，九年级不画了，断在哪。</p>
+      <p><b>五段：</b>① 三个年级的作业提交率与题材变化；② 三次转折点：怕画不像、怕被笑、怕耽误学习；③ 对应三个干预；④ 追踪一个班两年；⑤ 动机维护的节奏。</p>
+      <p><b>手上要有：</b>跨年级的作业样本（你教七八九年级，正好有）。</p>
+      <p><b>投：</b>《广东教育》或《教育视界》。</p>
+    </div></details>
+
+  <div class="tagline">育人类 · 6 个题（法条硬性要求 1 篇）</div>
+
+  <details class="tp"><summary><span class="tn">Y1</span><span class="tt">一张画背后的沉默：美术课堂里"不交作业"学生的转化个案</span></summary>
+    <div class="tb">
+      <p><b>真问题：</b>有个学生连续 6 次不交作业，不是不会，是不肯。</p>
+      <p><b>五段：</b>① 个案素描（不谈隐私，用"小 A"）；② 六次不交的三种原因排查；③ 一次"不用画完整"的妥协：只画一个角；④ 八周后的变化（作品数、留堂次数、主动提问）；⑤ 育人反思：降低门槛不是降低标准。</p>
+      <p><b>关键：</b>要有时间线和作品，不能写成教育故事。育人论文最容易被判"文学创作"，就是因为没有证据。</p>
+    </div></details>
+
+  <details class="tp"><summary><span class="tn">Y2</span><span class="tt">社团不是兴趣班：美术社团对初中生自我效能感的影响</span></summary>
+    <div class="tb">
+      <p><b>真问题：</b>社团招新 40 人，期末剩 12 人。</p>
+      <p><b>五段：</b>① 流失曲线（每次活动人数）；② 流失原因：没作品、没观众、没身份；③ 三个改造：每人一个展位、每月一次发布、老带新；④ 留存率与作品产出；⑤ 社团的育人功能不在技能，在"被看见"。</p>
+      <p><b>手上要有：</b>社团签到表、活动照片、作品。</p>
+    </div></details>
+
+  <details class="tp"><summary><span class="tn">Y3</span><span class="tt">把展览做成课程：校园美术展中的责任分工与集体荣誉</span></summary>
+    <div class="tb">
+      <p><b>真问题：</b>展览是老师熬夜布，学生只看一眼。</p>
+      <p><b>五段：</b>① 往年展览：教师布展 90%；② 改成项目：策展组、视觉组、布展组、讲解组；③ 岗位表与培训；④ 学生自评与他评；⑤ 班级荣誉与个人成长。</p>
+      <p><b>这条正好接上李志坤 12 月 2 日提的"线上作品展"</b>——做出来就是现成的育人案例，还能顺手完成科组任务。</p>
+    </div></details>
+
+  <details class="tp"><summary><span class="tn">Y4</span><span class="tt">当学生说"我不会画"：美术课堂的失败允许与心理安全</span></summary>
+    <div class="tb">
+      <p><b>真问题：</b>"我不会画"是初中美术最高频的一句话。</p>
+      <p><b>五段：</b>① 统计一节课这句话出现多少次；② 三种真实含义（不敢/不会/不想）；③ 对应回应：给第一步、给参照、给退路；④ 一学期"我不会画"频次变化；⑤ 心理安全比技法先建立。</p>
+    </div></details>
+
+  <details class="tp"><summary><span class="tn">Y5</span><span class="tt">跨班合作壁画：美术项目式学习中的同伴关系修复</span></summary>
+    <div class="tb">
+      <p><b>真问题：</b>两个班合上一节课，互相拆台。</p>
+      <p><b>五段：</b>① 冲突现场；② 任务重设：必须两人共画一张，缺一人无法完成；③ 分工卡与交接记录；④ 作品与关系变化（教师观察 + 学生互评）；⑤ 合作学习的结构设计。</p>
+    </div></details>
+
+  <details class="tp"><summary><span class="tn">Y6</span><span class="tt">美术课上的"慢学生"：用过程性评价替代结果评价</span></summary>
+    <div class="tb">
+      <p><b>真问题：</b>画得慢的永远拿不到好成绩，然后放弃。</p>
+      <p><b>五段：</b>① 三个"慢学生"的作业档案；② 结果评价怎么把他们判死；③ 过程性评价表：构思、修改、完成度、投入度；④ 一学期后的作品量与自信变化；⑤ 评价即育人。</p>
+    </div></details>
+
+  <div class="tagline">一篇 5000 字怎么搭（照这个骨架填）</div>
   <table>
-    <tr><th>项</th><th>冲中一</th><th>冲高级</th></tr>
-    <tr><td><b>论文</b></td><td>1 篇正式发表</td><td>1–2 篇，最好有较高级别刊物</td></tr>
-    <tr><td><b>课题</b></td><td>校级或参与即可</td><td><b>主持</b>区级以上，且已结题</td></tr>
-    <tr><td><b>获奖</b></td><td>区级即可</td><td>区级以上，政府/教育局颁发最硬</td></tr>
-    <tr><td><b>指导青年教师</b></td><td>不强制</td><td><b>必须</b>，且两头材料要对得上</td></tr>
-    <tr><td><b>班主任</b></td><td>年限够</td><td>年限 + 德育成果</td></tr>
-    <tr><td><b>公开课</b></td><td>校级</td><td>区级以上示范课更稳</td></tr>
+    <tr><th style="width:52px">段落</th><th style="width:56px">字数</th><th>写什么</th></tr>
+    <tr><td><b>一</b></td><td>600</td><td><b>一个具体场景。</b>某节课、某个班、某个瞬间。不要从"随着新课改的深入"开头，编辑看到这句就困。</td></tr>
+    <tr><td><b>二</b></td><td>700</td><td><b>把问题说清楚。</b>现象 + 数据 + 你试过的失败办法。这一段决定编辑要不要往下看。</td></tr>
+    <tr><td><b>三</b></td><td>1800</td><td><b>你怎么做的。</b>分 3 个小标题，每个标题是一个动作，不是一句口号。要写到别人能照着做。</td></tr>
+    <tr><td><b>四</b></td><td>1200</td><td><b>证据。</b>学生作品、数据、原话。图 2–4 张，每张配一句说明它证明了什么。</td></tr>
+    <tr><td><b>五</b></td><td>700</td><td><b>反思与边界。</b>哪里没做成、什么条件下不适用。评审最认这段，因为它证明你真做过。</td></tr>
+  </table>
+  <div class="note"><b>格式：</b>摘要 200 字（问题—做法—结论三句）、关键词 3–5 个、正文 4500–6000 字、参考文献 5–8 条（要有近三年的）。<b>查重先自己降到 15% 以下</b>——区里要求未发表论文附查重报告、重复率不高于 30%，但刊物一般卡 20%。</div>
+
+  <div class="tagline">投哪本（9 本，按命中难度排）</div>
+
+  <div class="jr"><div class="h"><span class="nm">《中国中小学美术》</span><span class="lv a">稳投 · 最对口</span></div>
+    <div class="d"><b>人民美术出版社</b>主办。栏目就是给中小学美术教师的：课例、单元设计、社团、评价。你的课例改一改就能投。<b>字数</b> 3000–5000；<b>审稿</b> 1–2 个月；有版面费，按篇收。</div></div>
+
+  <div class="jr"><div class="h"><span class="nm">《美术教育研究》</span><span class="lv a">稳投 · 出刊快</span></div>
+    <div class="d"><b>安徽出版集团</b>主办，知网收录。中学老师发得最多的一本，量大、周期短。<b>字数</b> 4000–6000；<b>审稿</b> 2–4 周。认它是认"正式发表"，不认级别。</div></div>
+
+  <div class="jr"><div class="h"><span class="nm">《美与时代 · 美术学刊》</span><span class="lv a">稳投 · 好上手</span></div>
+    <div class="d">河南，知网收录。偏美术理论与教学，字数要求不狠，适合第一篇练手。<b>字数</b> 3000–5000；<b>审稿</b> 1 个月左右。</div></div>
+
+  <div class="jr"><div class="h"><span class="nm">《广东教育》</span><span class="lv a">稳投 · 本省认</span></div>
+    <div class="d"><b>广东省教育厅</b>主管。综合教育刊，有美术与美育栏目。评审看"本省刊物"时，这本最不容易被质疑。<b>字数</b> 2000–3500，偏短，适合把课例写成经验文。</div></div>
+
+  <div class="jr"><div class="h"><span class="nm">《美术大观》</span><span class="lv b">可投</span></div>
+    <div class="d"><b>辽宁美术出版社</b>主办，知网收录。有美术教育栏目，也收教师作品。<b>字数</b> 3000–5000。比前四本稍难一点，但比专业刊好中。</div></div>
+
+  <div class="jr"><div class="h"><span class="nm">《中小学课堂教学研究》</span><span class="lv b">可投 · 看课例</span></div>
+    <div class="d">广西教育杂志社。主打课堂案例，喜欢"一节课怎么改"。<b>字数</b> 3000–4500。J2、J4 这两篇最适合它。</div></div>
+
+  <div class="jr"><div class="h"><span class="nm">《教育视界》</span><span class="lv b">可投</span></div>
+    <div class="d">江苏凤凰出版。综合教育，有教学研究栏目。<b>字数</b> 3000–5000。育人类（Y1、Y2）可以试这本。</div></div>
+
+  <div class="jr"><div class="h"><span class="nm">《中国美术教育》</span><span class="lv c">冲 · 最正</span></div>
+    <div class="d"><b>南京师范大学</b>主办，美术教育领域最正的一本。审稿慢（2–3 个月）、要求高，但中了含金量明显不同。<b>字数</b> 5000–8000，要有理论框架，纯课例会退。</div></div>
+
+  <div class="jr"><div class="h"><span class="nm">《艺术教育》</span><span class="lv c">冲 · 要理论</span></div>
+    <div class="d"><b>文化和旅游部</b>主管。偏理论，适合有课题支撑的稿子。J5（AI 与美术课堂）这种有时效、有讨论的题，可以冲。</div></div>
+
+  <div class="warn">
+    <b>这五类别碰，投了也白投：</b><br>
+    ① <b>论文集、学会征文汇编、会议集</b>——评审明确"论文集不予认可"，这是区里原话；<br>
+    ② <b>增刊、专刊、特刊、专辑</b>——多数评审直接剔除，不管刊号多正规；<br>
+    ③ <b>只上龙源、不上知网万方的"教育论坛""XX 教育"</b>——检索不到，等于没发；<br>
+    ④ <b>承诺"包发""一周见刊""先录用后付费"的中介</b>——刊号多是套的，出事算你学术不端；<br>
+    ⑤ <b>境外无 CN 号的"国际期刊"</b>——职称不认，还容易被判水刊。
+  </div>
+
+  <div class="tagline">被退稿的 8 种真实原因，和怎么改</div>
+  <table>
+    <tr><th style="width:22px">#</th><th>退稿理由</th><th>改法</th></tr>
+    <tr><td>1</td><td>题目太大，"核心素养视域下……"</td><td>缩到一节课、一个班、一个动作。题目里出现具体名词。</td></tr>
+    <tr><td>2</td><td>没有证据，全是观点</td><td>补学生作品、前后数据、课堂原话。至少 3 处硬证据。</td></tr>
+    <tr><td>3</td><td>像工作总结</td><td>改成"问题—尝试—证据—反思"，删掉"我校高度重视"。</td></tr>
+    <tr><td>4</td><td>查重偏高</td><td>政策文件那几段自己重写；引用控制在 15% 以内。</td></tr>
+    <tr><td>5</td><td>一稿多投被发现</td><td>一次只投一本，等 2 个月没回音再改投，改投前发撤稿邮件。</td></tr>
+    <tr><td>6</td><td>格式不符（字数/摘要/文献）</td><td>投前把目标刊最近三期目录和一篇样文下载下来，照着排。</td></tr>
+    <tr><td>7</td><td>没有"美术味"，像泛教育论文</td><td>加材料、技法、作品细节。评审看的是"这个人真在上美术课"。</td></tr>
+    <tr><td>8</td><td>育人篇写成班主任总结</td><td>落回美术课堂的具体场景：一张画、一次展览、一句"我不会画"。</td></tr>
+  </table>
+
+  <div class="tagline">见刊后必须存四样（少一样佐证就断）</div>
+  <table>
+    <tr><th style="width:22px">#</th><th>存什么</th><th>为什么</th></tr>
+    <tr><td>1</td><td>刊物<b>封面</b></td><td>证明刊物真实存在、期号对得上</td></tr>
+    <tr><td>2</td><td><b>目录页</b>（有你名字那一行）</td><td>证明这篇在这期，不是抽印</td></tr>
+    <tr><td>3</td><td><b>正文首页 + 末页</b></td><td>证明作者是你、字数、完稿</td></tr>
+    <tr><td>4</td><td><b>知网检索页</b>（带 URL 和检索日期）</td><td>评审会自己查，你先备好；收录一般滞后 1–2 个月</td></tr>
+  </table>
+  <div class="note">四样扫描成一个 PDF，命名"论文佐证-刊名-期号-本人姓名"。同时留 2 本<b>样刊</b>在办公室，评审有时要看原件。</div>
+</div>
+
+<!-- 4 课题 -->
+<div class="card" id="s4">
+  <h2><span class="no">4</span>课题：不是"报上"，是"结掉"</h2>
+  <p class="hint">第 1 项卡的是"通过结题验收"。立项书不算，中期报告不算，只有结题证书算。</p>
+
+  <div class="law"><span class="lb">时间倒推 · 关键</span>
+    区级课题研究期 <b>1 年</b>。2027 年 5 月申报职称 → 课题必须 <b>2026 年 5 月前立项、2027 年 5 月前结题</b>。2026 年 9 月那批（9/17 交申报书、9/20 宝教通提交）即使立项，也要 2027 年 10 月才结题，<b>这一轮用不上</b>。</div>
+
+  <div class="warn"><b>所以先做一件事：查存量。</b>问科研处（A609）或李志坤：① 2026 年 9 月那批区级课题，我在不在名单里、排第几；② 科组里有没有 2025 年立项、2026 年已结题的课题，我能不能作为参与人（前 6）补进去；③ 校级课题能不能 2026 年 12 月立项、2027 年 6 月提前结题。<br><b>三问有一问答"能"，第 1 项就活了；全答"不能"，今年就只走论文这条路，别在课题上耗。</b></div>
+
+  <div class="tagline">如果还能报，3 个能直接用的选题</div>
+
+  <details class="tp"><summary><span class="tn">K1</span><span class="tt">低成本材料在初中美术"造型·表现"教学中的实践研究</span></summary>
+    <div class="tb">
+      <p><b>核心问题：</b>材料经费不足，如何保证造型课的作品完成度与原创性。</p>
+      <p><b>方法：</b>行动研究（两轮课）+ 作品评分 + 成本核算。</p>
+      <p><b>成果：</b>4 个单元设计、材料清单、评价量表、结题报告。</p>
+      <p><b>为什么好中：</b>切口小、可操作、其他学校能抄，评审喜欢"可推广"。</p>
+    </div></details>
+
+  <details class="tp"><summary><span class="tn">K2</span><span class="tt">校园美术展对初中生集体荣誉感影响的行动研究</span></summary>
+    <div class="tb">
+      <p><b>核心问题：</b>展览从"教师布展"变成"学生策展"，对班级关系与荣誉感有没有影响。</p>
+      <p><b>方法：</b>两届展览对比 + 问卷 + 访谈。</p>
+      <p><b>成果：</b>策展课程方案、岗位手册、前后测数据。</p>
+      <p><b>顺带：</b>直接产出育人论文（Y3），一鱼两吃。</p>
+    </div></details>
+
+  <details class="tp"><summary><span class="tn">K3</span><span class="tt">AI 图像生成辅助初中美术设计的边界与教学策略研究</span></summary>
+    <div class="tb">
+      <p><b>核心问题：</b>AI 用到哪一步是辅助，哪一步是替代。</p>
+      <p><b>方法：</b>对照班实验 + 作品分析 + 学生问卷。</p>
+      <p><b>成果：</b>三类可用场景、三条禁用红线、单元设计。</p>
+      <p><b>时机：</b>区里 2026 年刚办 AI 美育教研活动，2027 年报这个题正当口。</p>
+    </div></details>
+
+  <div class="tagline">申报书 9 栏，每栏评委在看什么</div>
+  <table>
+    <tr><th style="width:74px">栏目</th><th style="width:46px">字数</th><th>评委看什么（照着写）</th></tr>
+    <tr><td>课题名称</td><td>≤25</td><td>有没有具体对象和动作。忌"视域下""路径研究"。</td></tr>
+    <tr><td>核心概念</td><td>300</td><td>只解释 2 个词，用你自己的话，别抄文件。</td></tr>
+    <tr><td>研究背景</td><td>500</td><td>课堂里的真问题 + 数据。不要从国家政策写起。</td></tr>
+    <tr><td>研究目标</td><td>300</td><td>3 条，每条一句话，动词开头：形成…、建立…、验证…。</td></tr>
+    <tr><td>研究内容</td><td>600</td><td>拆成 3–4 块，每块对应一个成果。内容与成果要对得上。</td></tr>
+    <tr><td>研究方法</td><td>200</td><td>行动研究、课堂观察、问卷、作品分析——选 2–3 个，说清怎么用。</td></tr>
+    <tr><td>实施步骤</td><td>300</td><td>按学期排，标清几月做什么、出什么。</td></tr>
+    <tr><td>预期成果</td><td>200</td><td>结题报告 + 单元设计 + 论文 + 作品集。要能数出来。</td></tr>
+    <tr><td>分工与保障</td><td>200</td><td>每人干什么；学校能给什么（课时、场地、经费）。</td></tr>
+  </table>
+
+  <div class="tagline">结题要交 7 样（提前 3 个月准备）</div>
+  <table>
+    <tr><th style="width:22px">#</th><th>材料</th><th>注意</th></tr>
+    <tr><td>1</td><td>结题申请书</td><td>主持人签字，学校盖章</td></tr>
+    <tr><td>2</td><td>结题报告</td><td>8000–15000 字，按"问题—过程—成果—反思"</td></tr>
+    <tr><td>3</td><td>过程材料</td><td>开题报告、中期报告、每次活动记录</td></tr>
+    <tr><td>4</td><td>成果附件</td><td>单元设计、量表、学生作品集</td></tr>
+    <tr><td>5</td><td>论文</td><td>课题相关论文 1 篇（正好和职称论文复用）</td></tr>
+    <tr><td>6</td><td>经费决算</td><td>有经费才要，据实填</td></tr>
+    <tr><td>7</td><td>结题证书</td><td><b>这张纸才是职称要的</b>，扫描存档，复印件 2 份</td></tr>
   </table>
 </div>
 
+<!-- 5 赛事 -->
+<div class="card" id="s5">
+  <h2><span class="no">5</span>赛事日历：每年就这几个，别再错过</h2>
+  <p class="hint">这些都是 2026 年真实发生过的（群里有一手通知）。2027 年大概率同节奏，提前 1 个月盯群。</p>
+  <div class="ev"><div class="eh"><span class="en">深圳市学科美育微课大赛</span><span class="et">12 月—3 月</span></div>
+    <div class="ed">往年在 12 月发文、次年 <b>3 月 31 日</b>截止。不设名额，全市中小学教师都能报，作者不超过 3 人。一二三等奖按提交总数 15%／25%／35% 设。</div>
+    <div class="eu"><b>对哪条有用：</b>课程教学条件里的"教学比赛奖"；也可能算第 5 项"资源被市级以上采用"。</div></div>
+
+  <div class="ev"><div class="eh"><span class="en">宝安区课程育人能力大赛（体育艺术学科）</span><span class="et">3 月—5 月</span></div>
+    <div class="ed">3 月发文，含教学设计 + 现场课，分学科评。这是一年里最正规的区级教学比赛。</div>
+    <div class="eu"><b>对哪条有用：</b><b>县级以上教学比赛奖，直接满足课程教学条件那一道门。</b>今年主攻这个。</div></div>
+
+  <div class="ev"><div class="eh"><span class="en">宝安区"美育一件事"展示</span><span class="et">1 月—3 月</span></div>
+    <div class="ed">寒假布置、开学上传，走宝教通"活动"入口。交学生作品 + 活动过程材料。</div>
+    <div class="eu"><b>对哪条有用：</b>育人材料、学生获奖、班级荣誉。也是作品展的现成素材。</div></div>
+
+  <div class="ev"><div class="eh"><span class="en">宝教通抄送的比赛</span><span class="et">11 月—12 月</span></div>
+    <div class="ed">2026 年 11 月 24 日李志坤抄送给你和陈栩欣，鼓励学生参赛。具体赛项看宝教通消息。</div>
+    <div class="eu"><b>对哪条有用：</b>指导学生获奖——这是班主任/育人那条里"班级表彰"最省力的来源。</div></div>
+
+  <div class="ev"><div class="eh"><span class="en">区中小学生艺术展演（美术类）</span><span class="et">3 月—6 月</span></div>
+    <div class="ed">一般上半年，区通知走科研处大群。以学校为单位选送，名额有限。</div>
+    <div class="eu"><b>对哪条有用：</b>一次能带一批学生获奖，指导奖也一次来一批。</div></div>
+
+  <div class="ev"><div class="eh"><span class="en">市 / 区美术教师作品展</span><span class="et">看通知</span></div>
+    <div class="ed">工会或教研院组织，不定期。投稿门槛低，但评审认可度也低。</div>
+    <div class="eu"><b>对哪条有用：</b>业绩材料，不是硬条件。别当主攻，有就投。</div></div>
+  <div class="note"><b>只挑一个主攻：区课程育人能力大赛。</b>因为它是"县级以上教学比赛奖"，直接顶课程教学条件那一条，一次解决一道门。微课大赛做备选，成本低（录一节课），中了是加分。</div>
+</div>
+
+<!-- 6 作战表 -->
+<div class="card" id="s6">
+  <h2><span class="no">6</span>按月排：2026-12 → 2027-06</h2>
+  <p class="hint">点方块打勾，存在本机。灰标签是顺手做的，红色是硬节点，绿色是我能替你做的。</p>
+
+  <details class="mo cur" open>
+    <summary><span class="m">2026-12</span><span class="t">定两篇的题，投出第一篇</span><span class="pg" data-pg="m202612">0/7</span><span class="ar">›</span></summary>
+    <div class="body">
+      <div class="task"><div class="tk" data-k="d1">✓</div><div class="c">
+        <div class="n">定两篇的题：教学 1 + 育人 1<em class="mine">我来定</em></div>
+        <div class="d">从上面 14 个题里选。教学篇优先选有学生作品前后对比的（J2 最硬），育人篇选你真有个案的那个学生。</div></div></div>
+      <div class="task"><div class="tk" data-k="d2">✓</div><div class="c">
+        <div class="n">查 3 本目标刊最近三期目录<em class="hard">硬节点</em><em class="mine">我来查</em></div>
+        <div class="d">看它们最近发的中小学课例长什么样、多少字、几个图。照着写，命中率翻倍。</div></div></div>
+      <div class="task"><div class="tk" data-k="d3">✓</div><div class="c">
+        <div class="n">教学篇初稿 5000 字<em class="mine">我来写</em></div>
+        <div class="d">你只要给我：那节课的教案、5–8 张学生作品（不同水平）、课上发生的两三个细节。</div></div></div>
+      <div class="task"><div class="tk" data-k="d4">✓</div><div class="c">
+        <div class="n">问清评聘结果什么时候出</div>
+        <div class="d">一句话的事，决定你走 A 线还是 B 线。顺便问打回意见会不会发本人。</div></div></div>
+      <div class="task"><div class="tk" data-k="d5">✓</div><div class="c">
+        <div class="n">查课题存量：我在不在 2026-09 那批名单里</div>
+        <div class="d">问科研处或李志坤。在名单里且排前 6，第 1 项还有救；不在，今年只走论文。</div></div></div>
+      <div class="task"><div class="tk" data-k="d6">✓</div><div class="c">
+        <div class="n">本学期学生证书拍照，进获奖台账<em class="you">你做</em></div>
+        <div class="d">10 分钟。黄晨 11/24 在群里催过《学生获奖一览表》，综合组要交。</div></div></div>
+      <div class="task"><div class="tk" data-k="d7">✓</div><div class="c">
+        <div class="n">把 2021 年以来班级获奖/指导教师证书翻出来</div>
+        <div class="d">数一数够不够 2 次。不够，这学期争取一个班级文化评比。</div></div></div>
+    </div>
+  </details>
+
+  <details class="mo">
+    <summary><span class="m">2027-01</span><span class="t">第一篇投出，起第二篇</span><span class="pg" data-pg="m202701">0/6</span><span class="ar">›</span></summary>
+    <div class="body">
+      <div class="task"><div class="tk" data-k="d8">✓</div><div class="c">
+        <div class="n">教学篇投出，记下刊名+日期+投稿邮箱<em class="hard">硬节点</em></div>
+        <div class="d">寒假前投。编辑假期慢，但你的稿排在假期前，反而早看。</div></div></div>
+      <div class="task"><div class="tk" data-k="d9">✓</div><div class="c">
+        <div class="n">育人篇初稿<em class="mine">我来写</em></div>
+        <div class="d">等第一篇投出再写，避免两篇同时被拒、同时没底。</div></div></div>
+      <div class="task"><div class="tk" data-k="d10">✓</div><div class="c">
+        <div class="n">期末公开课/听课记录归档</div>
+        <div class="d">通知、教案、听课记录、照片，四样一个文件夹。评职称看近三年，别等要用时翻群。</div></div></div>
+      <div class="task"><div class="tk" data-k="d11">✓</div><div class="c">
+        <div class="n">年度考核结果截图存档</div>
+        <div class="d">高级要求年度考核合格次数达标、近 2 年合格以上。优秀是加分。</div></div></div>
+      <div class="task"><div class="tk" data-k="d12">✓</div><div class="c">
+        <div class="n">录一段 15 分钟微课（为 3 月大赛备料）</div>
+        <div class="d">手机横拍 + 录屏就行。微课大赛不设名额，成本最低的一个奖。</div></div></div>
+      <div class="task"><div class="tk" data-k="d13">✓</div><div class="c">
+        <div class="n">继续教育学分核对</div>
+        <div class="d">系统里截图，要能看到姓名和年度。缺的趁寒假补公需课。</div></div></div>
+    </div>
+  </details>
+
+  <details class="mo">
+    <summary><span class="m">2027-02</span><span class="t">寒假：第二篇投出，课题定题</span><span class="pg" data-pg="m202702">0/5</span><span class="ar">›</span></summary>
+    <div class="body">
+      <div class="task"><div class="tk" data-k="d14">✓</div><div class="c">
+        <div class="n">育人篇投出<em class="hard">硬节点</em></div>
+        <div class="d">两篇都投出去，这一轮才有"2 篇"的可能。压在手上等于 0。</div></div></div>
+      <div class="task"><div class="tk" data-k="d15">✓</div><div class="c">
+        <div class="n">第一篇 6 周没回音 → 礼貌询问，同时准备改投</div>
+        <div class="d">问一次就够，别催。改投前发撤稿邮件，留证据。</div></div></div>
+      <div class="task"><div class="tk" data-k="d16">✓</div><div class="c">
+        <div class="n">课题申报书初稿（若 3 月有区级窗口）<em class="mine">我来写</em></div>
+        <div class="d">照第 4 节 9 栏写。哪怕今年用不上，明年也能改。</div></div></div>
+      <div class="task"><div class="tk" data-k="d17">✓</div><div class="c">
+        <div class="n">学情分析报告 1 份（1500 字）<em class="mine">我来写</em></div>
+        <div class="d">课程教学条件硬性要。选一个班，写基础、兴趣、作品水平分布、三次作业变化。</div></div></div>
+      <div class="task"><div class="tk" data-k="d18">✓</div><div class="c">
+        <div class="n">寒假作业收上来，挑 20 张留档</div>
+        <div class="d">这批就是作品展和比赛的池子，也是论文的图。</div></div></div>
+    </div>
+  </details>
+
+  <details class="mo">
+    <summary><span class="m">2027-03</span><span class="t">微课大赛 + 课题窗口</span><span class="pg" data-pg="m202703">0/5</span><span class="ar">›</span></summary>
+    <div class="body">
+      <div class="task"><div class="tk" data-k="d19">✓</div><div class="c">
+        <div class="n">微课大赛提交（3/31 前）<em class="hard">硬节点</em></div>
+        <div class="d">1 月录的那段，加教案和 200 字说明。作者最多 3 人，可以带上陈栩欣。</div></div></div>
+      <div class="task"><div class="tk" data-k="d20">✓</div><div class="c">
+        <div class="n">区课题申报（若开窗口）<em class="mine">我来写</em></div>
+        <div class="d">学校 2026 年是 9 月报，2027 年可能提前。盯科研处通知，别等群里 @。</div></div></div>
+      <div class="task"><div class="tk" data-k="d21">✓</div><div class="c">
+        <div class="n">论文跟进：录用/修改意见</div>
+        <div class="d">有修改意见是好事，48 小时内改完发回，别拖。</div></div></div>
+      <div class="task"><div class="tk" data-k="d22">✓</div><div class="c">
+        <div class="n">课程育人能力大赛报名（3 月发文）</div>
+        <div class="d">这是今年的主攻赛事，县级以上教学比赛奖，直接顶一道门。</div></div></div>
+      <div class="task"><div class="tk" data-k="d23">✓</div><div class="c">
+        <div class="n">春季学生作品收集启动</div>
+        <div class="d">每个班留 3 张，标班级姓名。展演和比赛都从这里面选。</div></div></div>
+    </div>
+  </details>
+
+  <details class="mo">
+    <summary><span class="m">2027-04</span><span class="t">比赛 + 公开课 + 论文见刊</span><span class="pg" data-pg="m202704">0/5</span><span class="ar">›</span></summary>
+    <div class="body">
+      <div class="task"><div class="tk" data-k="d24">✓</div><div class="c">
+        <div class="n">课程育人能力大赛参赛<em class="hard">硬节点</em></div>
+        <div class="d">教学设计+现场课。用你上过三遍的那节课，别用新课。</div></div></div>
+      <div class="task"><div class="tk" data-k="d25">✓</div><div class="c">
+        <div class="n">校级公开课 1 次，四样留档</div>
+        <div class="d">通知、教案、听课记录（含签到）、照片/录像。</div></div></div>
+      <div class="task"><div class="tk" data-k="d26">✓</div><div class="c">
+        <div class="n">论文见刊：存封面+目录+正文+检索页</div>
+        <div class="d">四样缺一不可。检索页要等知网收录，一般滞后 1–2 个月，先存前三样。</div></div></div>
+      <div class="task"><div class="tk" data-k="d27">✓</div><div class="c">
+        <div class="n">区艺术展演/学生比赛报名</div>
+        <div class="d">一次能带一批学生，指导奖也一次来一批。</div></div></div>
+      <div class="task"><div class="tk" data-k="d28">✓</div><div class="c">
+        <div class="n">课题开题（若 3 月立项）</div>
+        <div class="d">开题报告 + 专家意见，这两样结题时要交。</div></div></div>
+    </div>
+  </details>
+
+  <details class="mo">
+    <summary><span class="m">2027-05</span><span class="t">申报月：材料先过形式关</span><span class="pg" data-pg="m202705">0/7</span><span class="ar">›</span></summary>
+    <div class="body">
+      <div class="task"><div class="tk" data-k="d29">✓</div><div class="c">
+        <div class="n">科研处审核资料（校本研修证明、课表）<em class="hard">硬节点</em></div>
+        <div class="d">2026 年是 5/29 收，路径 \\192.168.10.100\1-办学文档\6.科研处。课表在 FTP 教学处目录。</div></div></div>
+      <div class="task"><div class="tk" data-k="d30">✓</div><div class="c">
+        <div class="n">四份表填草稿（别从零写）</div>
+        <div class="d">用 2026 年那套改。登记表、佐证、A3 评审工作表、廉政及兼职审查表。</div></div></div>
+      <div class="task"><div class="tk" data-k="d31">✓</div><div class="c">
+        <div class="n">佐证盖章：课表盖教学处、班级获奖盖德育处</div>
+        <div class="d">这是区里 2026-06-05 的硬要求，没章的证明等于没证明。</div></div></div>
+      <div class="task"><div class="tk" data-k="d32">✓</div><div class="c">
+        <div class="n">未发表论文做查重，≤30%<em class="hard">硬节点</em></div>
+        <div class="d">区里要求附查重报告。自己先降到 15%，刊物那道关更严。</div></div></div>
+      <div class="task"><div class="tk" data-k="d33">✓</div><div class="c">
+        <div class="n">纸质档交办公室（各部门已审核盖章）</div>
+        <div class="d">2026 年是 6/1 交、6/3 中午截止。先不装订，长尾夹夹好。</div></div></div>
+      <div class="task"><div class="tk" data-k="d34">✓</div><div class="c">
+        <div class="n">三份材料手写签名 + 日期</div>
+        <div class="d">登记表、评审工作表、佐证封面。日期写 2027-12-31 前。空着就是废件。</div></div></div>
+      <div class="task"><div class="tk" data-k="d35">✓</div><div class="c">
+        <div class="n">指导青年教师：你这边写了，她那边也要写</div>
+        <div class="d">2026 年 10 月办公室专门提醒过。两头对不上，直接判材料不实。</div></div></div>
+    </div>
+  </details>
+
+  <details class="mo">
+    <summary><span class="m">2027-06</span><span class="t">系统填报：先暂存，别提交</span><span class="pg" data-pg="m202706">0/6</span><span class="ar">›</span></summary>
+    <div class="body">
+      <div class="task"><div class="tk" data-k="d36">✓</div><div class="c">
+        <div class="n">系统填报，填完点"暂存"，不点"提交"<em class="hard">硬节点</em></div>
+        <div class="d">2026 年的规矩：一旦提交不允许任何修改，等办公室统一通知再提交。</div></div></div>
+      <div class="task"><div class="tk" data-k="d37">✓</div><div class="c">
+        <div class="n">逐项核对线上线下完全一致</div>
+        <div class="d">区里原话："以线上为准，错报漏报后果自负"。线下写的每个字线上都要有。</div></div></div>
+      <div class="task"><div class="tk" data-k="d38">✓</div><div class="c">
+        <div class="n">上传继续教育承诺书</div>
+        <div class="d">必须传。首聘教师还要传首次评审承诺书。</div></div></div>
+      <div class="task"><div class="tk" data-k="d39">✓</div><div class="c">
+        <div class="n">年限只填整数，小数点舍掉</div>
+        <div class="d">2.1 和 2.5 都写 2，不影响省标基础条件。</div></div></div>
+      <div class="task"><div class="tk" data-k="d40">✓</div><div class="c">
+        <div class="n">等办公室通知后统一提交，截图"已提交"</div>
+        <div class="d">2026 年全区 300 多人卡在"未提交"，最后一天系统必崩。</div></div></div>
+      <div class="task"><div class="tk" data-k="d41">✓</div><div class="c">
+        <div class="n">全套电子档存一份到自己网盘</div>
+        <div class="d">9 月可能全区打回重传，有底稿的人两小时改完，没底稿的人重做一遍。</div></div></div>
+    </div>
+  </details>
+
+  <details class="mo">
+    <summary><span class="m">2027-07</span><span class="t">扫描四份 PDF</span><span class="pg" data-pg="m202707">0/4</span><span class="ar">›</span></summary>
+    <div class="body">
+      <div class="task"><div class="tk" data-k="d42">✓</div><div class="c">
+        <div class="n">领回盖章材料，检查章是否齐全</div>
+        <div class="d">2026 年是 7/8 领。少一个章，回到解放前。</div></div></div>
+      <div class="task"><div class="tk" data-k="d43">✓</div><div class="c">
+        <div class="n">扫描 3 份单独 PDF，按固定命名</div>
+        <div class="d">中小学教师职称（职务）评聘登记表（姓名）／佐证材料（姓名）／评审工作表（姓名）。</div></div></div>
+      <div class="task"><div class="tk" data-k="d44">✓</div><div class="c">
+        <div class="n">合并总 PDF，顺序不能错</div>
+        <div class="d">登记表 → 佐证材料 → A3 评审工作表 → 廉政及兼职情况审查表。命名：姓名职称评聘材料（高级教师）。</div></div></div>
+      <div class="task"><div class="tk" data-k="d45">✓</div><div class="c">
+        <div class="n">逐页检查：清晰、端正、不缺页</div>
+        <div class="d">歪的、糊的、少页的，全部重扫。这一步花 1 小时，能省一次打回。</div></div></div>
+    </div>
+  </details>
+
+  <details class="mo">
+    <summary><span class="m">2027-09</span><span class="t">区市复核：打回就 48 小时改完</span><span class="pg" data-pg="m202709">0/4</span><span class="ar">›</span></summary>
+    <div class="body">
+      <div class="task"><div class="tk" data-k="d46">✓</div><div class="c">
+        <div class="n">盯系统状态和群里反馈</div>
+        <div class="d">2026 年是 9/28 市里把宝安全区打回，不是个别人材料差，是系统性重审。</div></div></div>
+      <div class="task"><div class="tk" data-k="d47">✓</div><div class="c">
+        <div class="n">被打回：48 小时内改完重传<em class="hard">硬节点</em></div>
+        <div class="d">对照反馈逐条改，改完私发办公室确认，不要自己直接传。</div></div></div>
+      <div class="task"><div class="tk" data-k="d48">✓</div><div class="c">
+        <div class="n">示范引领材料补齐（最常空的一块）</div>
+        <div class="d">结对协议、听课记录、区级教研活动签到、校内讲座通知，有一样算一样。</div></div></div>
+      <div class="task"><div class="tk" data-k="d49">✓</div><div class="c">
+        <div class="n">公示期核对：姓名、学科、申报等级</div>
+        <div class="d">错一个字都要改。公示期过了就进备案，改不了。</div></div></div>
+    </div>
+  </details>
+</div>
+
+<!-- 7 铁律 -->
+<div class="card" id="s7">
+  <h2><span class="no">7</span>交材料 20 条铁律（都是群里说过的）</h2>
+  <p class="hint">这些不是经验，是 2026 年这轮办公室一条条发出来的要求。明年照做，形式关一次过。</p>
+  <table>
+    <tr><th style="width:22px">#</th><th>要求</th></tr>
+    <tr><td>1</td><td><b>课表必须盖教学处公章</b>，没章的课表不算证明</td></tr>
+    <tr><td>2</td><td><b>所带班级获奖证书盖德育处公章</b>，同理</td></tr>
+    <tr><td>3</td><td><b>未发表论文附查重报告，重复率 ≤30%</b></td></tr>
+    <tr><td>4</td><td><b>三份材料手写签名 + 日期</b>（落款日期写当年 12 月 31 日前）</td></tr>
+    <tr><td>5</td><td>登记表里的描述<b>一律第三人称</b>，不写"我"</td></tr>
+    <tr><td>6</td><td>表格<b>不能出现半页或整页空白</b>，排版自己调</td></tr>
+    <tr><td>7</td><td><b>出生时间、参工时间按人员信息表</b>填，不按记忆</td></tr>
+    <tr><td>8</td><td>登记表<b>双面黑白打印</b></td></tr>
+    <tr><td>9</td><td>A3 评审工作表<b>单面打印，只打 1 份</b></td></tr>
+    <tr><td>10</td><td>佐证材料<b>单面打印</b>，同一份材料跨页的可双面</td></tr>
+    <tr><td>11</td><td>打印前<b>删掉佐证里的红色注释字</b></td></tr>
+    <tr><td>12</td><td>首次参评加<b>《首次评审承诺书》，手写签名 + 按手印</b></td></tr>
+    <tr><td>13</td><td>材料<b>先不装订</b>，长尾夹夹好交</td></tr>
+    <tr><td>14</td><td>三份单独 PDF <b>命名一个字都不能错</b></td></tr>
+    <tr><td>15</td><td>总 PDF 顺序：<b>登记表 → 佐证 → A3 工作表 → 廉政及兼职审查表</b></td></tr>
+    <tr><td>16</td><td>总 PDF 命名：<b>姓名职称评聘材料（高级教师）</b></td></tr>
+    <tr><td>17</td><td>扫描<b>清晰、端正、不缺页</b>，歪一页都要重扫</td></tr>
+    <tr><td>18</td><td><b>继续教育承诺书必须上传</b></td></tr>
+    <tr><td>19</td><td>年限<b>只填整数</b>，2.1 和 2.5 都写 2</td></tr>
+    <tr><td>20</td><td>岗位聘任佐证<b>只传人事系统人员信息表</b>，别多传</td></tr>
+  </table>
+  <div class="note"><b>还有一条不成文的：</b>2026 年这轮，市里是把<b>宝安全区</b>资料统一打回的，不是你材料差。但重传时给了反馈清单——<b>存好那份清单，它是明年最好的自查表。</b></div>
+</div>
+
+<!-- 8 打分 -->
 <div class="card">
-  <h2><span class="no">4</span>配套的两个工具</h2>
-  <p class="hint">作战表管“什么时候做”，这两个管“做完了放哪”。</p>
+  <h2><span class="no">8</span>评委手里那张表，长什么样</h2>
+  <p class="hint">学校 2026-06-10 发过《教师专业技术职务（岗位）量化评分表》。具体分值以那张表为准，下面是通常的权重结构。</p>
+  <table>
+    <tr><th>维度</th><th style="width:52px">权重</th><th>里面装什么</th></tr>
+    <tr><td><b>学历资历</b></td><td>20–25</td><td>学历、教龄、任现职年限、职称外语/计算机（如要求）</td></tr>
+    <tr><td><b>育人工作</b></td><td>20–25</td><td>班主任年限、班级获奖、德育荣誉、学生满意度、学情分析</td></tr>
+    <tr><td><b>课程教学</b></td><td>25–30</td><td>周课时、循环教学、公开课、教学比赛奖、教学成果</td></tr>
+    <tr><td><b>教研科研</b></td><td>20–25</td><td>论文、课题、著作、教材（就是七选二那七项）</td></tr>
+    <tr><td><b>示范引领</b></td><td>10–15</td><td>指导青年教师、承担教研任务、县级以上表彰</td></tr>
+  </table>
+  <div class="note"><b>一个实操技巧：</b>佐证材料的标题，直接抄评分表的措辞。评分表写"指导青年教师"，你的材料就命名"指导青年教师-陈栩欣-2026"，不要写"帮扶材料"。评委一天看几十份，让他不用找。</div>
+</div>
+
+<div class="card">
+  <h2><span class="no">9</span>配套</h2>
+  <p class="hint">作战表管什么时候做，这两个管做完了放哪。</p>
   <div class="btnrow">
     <a class="btn g" href="awards.html">获奖台账 ›</a>
     <a class="btn b" href="title.html">交材料检查表 ›</a>
   </div>
+  <div class="btnrow">
+    <a class="btn" href="career.html">发表与认定 ›</a>
+    <a class="btn" href="papers.html">论文库 ›</a>
+  </div>
 </div>
 
 <div class="foot">
-  时间点按 2025 年度宝安区实际节奏推的（9 月启动、10 月收口）；具体以当年区通知为准。<br>
-  期刊只列了公开可查的主流刊，投稿前请自己在新闻出版署与知网再核一遍。
+  标准依据：《广东省中小学教师职称评价标准条件》（粤人社规〔2022〕30 号）第四十条至第四十四条。<br>
+  时间节点依据 2026 年度本校实际流程（5/29 科研处收资料、6/1 交纸质、6/26 系统关闭、9/28 全区打回、10/23 归档）。<br>
+  期刊与赛事信息请以当年区通知、新闻出版署与知网检索为准。
 </div>
 
 </main>
@@ -343,26 +841,22 @@ tr:last-child td{border-bottom:0}
 
 <script>
 (function(){
-  var KEY='xqx_next_v1';
+  var KEY='xqx_next_v2';
   function $(id){return document.getElementById(id)}
   function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');
     clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('on')},1500)}
   var st={};
   try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){st={}}
 
+  var RANGE={'m202612':[1,7],'m202701':[8,13],'m202702':[14,18],'m202703':[19,23],
+             'm202704':[24,28],'m202705':[29,35],'m202706':[36,41],'m202707':[42,45],'m202709':[46,49]};
   function groupOf(k){
     var n=parseInt(k.slice(1),10);
-    if(n<=3) return 'm202612';
-    if(n<=5) return 'm202701';
-    if(n<=7) return 'm202702';
-    if(n<=10) return 'm202703';
-    if(n<=12) return 'm202704';
-    if(n<=14) return 'm202705';
-    if(n<=17) return 'm202706';
-    if(n<=20) return 'm202707';
+    for(var g in RANGE){if(n>=RANGE[g][0]&&n<=RANGE[g][1]) return g}
     return 'm202709';
   }
-  var TOTAL={'m202612':3,'m202701':2,'m202702':2,'m202703':3,'m202704':2,'m202705':2,'m202706':3,'m202707':3,'m202709':3};
+  var TOTAL={};
+  for(var g in RANGE){TOTAL[g]=RANGE[g][1]-RANGE[g][0]+1}
 
   function refresh(){
     var cnt={};
@@ -370,12 +864,12 @@ tr:last-child td{border-bottom:0}
       var k=el.getAttribute('data-k');
       var done=!!st[k];
       el.classList.toggle('on',done);
-      el.closest('.task').classList.toggle('done',done);
-      if(done){var g=groupOf(k);cnt[g]=(cnt[g]||0)+1}
+      var t=el.closest('.task'); if(t) t.classList.toggle('done',done);
+      if(done){var gg=groupOf(k);cnt[gg]=(cnt[gg]||0)+1}
     });
     [].forEach.call(document.querySelectorAll('[data-pg]'),function(el){
-      var g=el.getAttribute('data-pg');
-      el.textContent=(cnt[g]||0)+'/'+TOTAL[g];
+      var gg=el.getAttribute('data-pg');
+      el.textContent=(cnt[gg]||0)+'/'+TOTAL[gg];
     });
   }
 
