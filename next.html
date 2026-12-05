@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>未来 10 个月 · 到 2027 年 9 月</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{
+ --ink:#3a2a18; --ink2:#6b5638; --ink3:#a08c6c;
+ --line:#4a2f18; --paper:#fdf6e5; --card:#fffdf6;
+ --yellow:#ffd964; --green:#cdeaa5; --blue:#c3e2f7; --red:#e05a3a;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);
+ font:16px/1.62 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+ padding:14px 0 40px;-webkit-font-smoothing:antialiased;
+ background-image:radial-gradient(rgba(74,47,24,.045) 1px,transparent 1px);background-size:14px 14px}
+main{max-width:600px;margin:0 auto;padding:0 16px}
+a{color:#8a5a2b}
+.top{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 10px}
+.back{font-size:12.5px;color:var(--ink3);text-decoration:none;font-weight:700}
+.who{font-size:12.5px;color:var(--ink3)}
+h1{font-size:23px;line-height:1.3;margin:6px 0 6px}
+.sub{font-size:13px;line-height:1.65;color:var(--ink2);margin:0 0 12px}
+.sub b{color:var(--ink)}
+
+.verdict{background:#fff8dc;border:2.5px solid var(--line);border-radius:13px;padding:11px 13px;
+ box-shadow:3px 3px 0 rgba(74,47,24,.14);font-size:13px;line-height:1.7;margin:0 0 12px}
+.verdict b{background:linear-gradient(transparent 62%,#ffd964 62%);padding:0 2px}
+
+.card{background:var(--card);border:2.5px solid var(--line);border-radius:14px;
+ box-shadow:4px 4px 0 rgba(74,47,24,.14);padding:14px;margin:0 0 12px}
+.card h2{margin:0 0 3px;font-size:14.5px;font-weight:900;display:flex;align-items:center;gap:6px}
+.card .hint{margin:0 0 10px;font-size:11.5px;color:var(--ink3);line-height:1.6}
+.no{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;
+ background:var(--ink);color:#fff7e6;border-radius:7px;font-size:11.5px;flex:0 0 auto}
+
+/* 现在三件 */
+.now{background:var(--ink);color:#fff7e6;border-radius:14px;padding:15px 15px 13px;margin:0 0 12px;
+ box-shadow:5px 5px 0 rgba(74,47,24,.22)}
+.now h2{margin:0 0 9px;font-size:14px;color:#ffd964;letter-spacing:.04em}
+.now ol{margin:0;padding-left:19px}
+.now li{font-size:13.5px;line-height:1.7;margin-bottom:5px}
+.now li:last-child{margin-bottom:0}
+.now li b{color:#fff}
+.now .mine,.now .you{display:inline-block;font-size:10px;font-weight:900;background:var(--green);color:#243b12;
+ border-radius:5px;padding:1px 5px;margin-left:3px;vertical-align:1px}
+.now .you{background:var(--yellow);color:#5a3a10}
+
+/* 月份 */
+details.mo{border:2.5px solid var(--line);border-radius:13px;background:var(--card);
+ box-shadow:3px 3px 0 rgba(74,47,24,.13);margin:0 0 9px;overflow:hidden}
+details.mo[open]{box-shadow:4px 4px 0 rgba(74,47,24,.16)}
+details.mo summary{list-style:none;cursor:pointer;padding:10px 12px;display:flex;align-items:center;gap:9px;
+ background:#fffef9}
+details.mo summary::-webkit-details-marker{display:none}
+details.mo.cur summary{background:var(--yellow)}
+.mo .m{font-size:12px;font-weight:900;letter-spacing:.03em;flex:0 0 66px;color:#8a5a2b}
+.mo.cur .m{color:#5a3a10}
+.mo .t{font-size:13px;font-weight:800;flex:1;line-height:1.4}
+.mo .ar{font-size:13px;color:var(--ink3);transition:.2s;flex:0 0 auto}
+.mo[open] .ar{transform:rotate(90deg)}
+.mo .pg{font-size:10.5px;font-weight:900;color:var(--ink3);background:#fff;border:1.5px solid rgba(74,47,24,.18);
+ border-radius:999px;padding:1px 8px;white-space:nowrap}
+.mo.cur .pg{background:#fffdf6}
+.mo .body{padding:4px 12px 10px}
+
+.task{display:flex;gap:9px;padding:7px 0;border-top:1px dashed #e8dfcc}
+.task:first-child{border-top:0}
+.tk{flex:0 0 19px;width:19px;height:19px;margin-top:3px;border:2.5px solid rgba(74,47,24,.38);border-radius:5px;
+ background:#fffef9;cursor:pointer;display:flex;align-items:center;justify-content:center;
+ font-size:12px;color:transparent;font-weight:900;user-select:none;line-height:1}
+.tk.on{background:var(--green);border-color:var(--line);color:#2f7d4f}
+.task .c{flex:1;min-width:0}
+.task .n{font-size:13px;font-weight:800;line-height:1.45}
+.task .n em{font-style:normal;font-size:10px;font-weight:900;border-radius:5px;padding:1px 5px;margin-left:4px;
+ vertical-align:1px;background:#f0e8d4;color:#7a6440}
+.task .n em.hard{background:#fbdcd4;color:#a8381f}
+.task .n em.mine{background:var(--green);color:#2a4a12}
+.task .d{font-size:11.5px;color:var(--ink2);line-height:1.55;margin-top:2px}
+.task.done .n{text-decoration:line-through;text-decoration-thickness:1.5px;color:#8a7a5f}
+.task.done .d{opacity:.5}
+
+/* 期刊 */
+.jt{display:flex;flex-direction:column;gap:7px;margin-bottom:4px}
+.jr{background:#fffef9;border:2px solid rgba(74,47,24,.18);border-radius:10px;padding:9px 10px}
+.jr .h{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.jr .nm{font-size:14px;font-weight:900}
+.jr .lv{font-size:10.5px;font-weight:900;border-radius:999px;padding:1px 7px}
+.lv.a{background:#e0eecb;color:#3f6b25} .lv.b{background:#dbe9f7;color:#2a5f96}
+.lv.x{background:#fbdcd4;color:#a8381f}
+.jr .d{font-size:11.5px;color:var(--ink2);line-height:1.6;margin-top:3px}
+.jr .d b{color:var(--ink)}
+.tagline{font-size:12px;font-weight:900;color:var(--ink2);margin:10px 0 6px;display:flex;align-items:center;gap:6px}
+.tagline:before{content:"";width:7px;height:7px;border-radius:2px;background:var(--ink);display:inline-block}
+.warn{background:#fbdcd4;border-radius:10px;padding:9px 11px;font-size:12px;line-height:1.65;color:#7a2a18;margin-top:8px}
+.warn b{color:#5c1d10}
+
+/* 对照 */
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:6px 6px;border-bottom:1px solid #e8dfcc;text-align:left;line-height:1.5;vertical-align:top}
+th{font-size:11px;color:var(--ink3);font-weight:900;letter-spacing:.03em}
+td b{font-weight:900}
+tr:last-child td{border-bottom:0}
+
+.btnrow{display:flex;gap:8px;margin-top:10px}
+.btn{font:inherit;font-weight:900;font-size:13px;color:var(--ink);background:var(--yellow);
+ border:2.5px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;text-decoration:none;
+ box-shadow:2px 2px 0 rgba(74,47,24,.18);flex:1;text-align:center}
+.btn.b{background:var(--blue)} .btn.g{background:var(--green)}
+.foot{margin-top:16px;font-size:11px;color:var(--ink3);line-height:1.7;text-align:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);
+ background:var(--ink);color:#fff7e6;font-size:13px;font-weight:700;padding:9px 16px;border-radius:999px;
+ opacity:0;pointer-events:none;transition:.22s;z-index:9;white-space:nowrap}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:420px){
+ h1{font-size:20px}
+ .mo .m{flex:0 0 58px;font-size:11px}
+ .btnrow{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<main>
+
+<div class="top">
+  <a class="back" href="index.html">‹ 回农场</a>
+  <div class="who">许绮璇 · 美术</div>
+</div>
+
+<h1>未来 10 个月</h1>
+<p class="sub">从今天到 2027 年 9 月申报。不看过去交了什么，只看<b>接下来每个月动哪一下</b>。九个月后，材料是这十个月长出来的，不是最后一个月凑出来的。</p>
+
+<div class="verdict">
+  <b>顺序不能反：</b>论文先走，因为只有它不受你控制——投稿到见刊 3–6 个月，见刊到知网收录再 1–2 个月。<b>12 月不投，明年 9 月就没有。</b>课题第二，比赛和获奖是平时顺手攒的。
+</div>
+
+<div class="now">
+  <h2>这个月（12 月）只做三件</h2>
+  <ol>
+    <li><b>定论文</b>：从你上过的课里挑一节，改成 5000 字。<span class="mine">我来写</span></li>
+    <li><b>定刊</b>：稳投 2 本 + 冲 1 本，查最新三期目录。<span class="mine">我来查</span></li>
+    <li><b>录获奖</b>：本学期学生证书拍照，进台账，10 分钟。<span class="you">你做</span></li>
+  </ol>
+</div>
+
+<!-- 月度 -->
+<div class="card">
+  <h2><span class="no">1</span>按月排</h2>
+  <p class="hint">点方块打勾，存在本机。灰色是顺手做的，红色是硬节点。</p>
+
+  <details class="mo cur" open>
+    <summary><span class="m">2026-12</span><span class="t">把论文投出去</span><span class="pg" data-pg="m202612">0/3</span><span class="ar">›</span></summary>
+    <div class="body">
+      <div class="task"><div class="tk" data-k="d1">✓</div><div class="c">
+        <div class="n">选题定稿：一节自己上过的课<em class="mine">我来写</em></div>
+        <div class="d">优先选有学生作品、有前后对比的课，比如《神奇瑞兽》。这种有过程材料的课，比纯理论好发得多。</div></div></div>
+      <div class="task"><div class="tk" data-k="d2">✓</div><div class="c">
+        <div class="n">查刊：新闻出版署 + 知网，确认 CN/ISSN<em class="hard">硬节点</em></div>
+        <div class="d">只看两件事：新闻出版署能查到、知网能检索到。两条都过再谈投稿。</div></div></div>
+      <div class="task"><div class="tk" data-k="d3">✓</div><div class="c">
+        <div class="n">投出，记下投稿日期和刊名</div>
+        <div class="d">寒假前投，编辑假期慢。投完在台账里记一条，免得三个月后忘了投过哪本。</div></div></div>
+    </div>
+  </details>
+
+  <details class="mo">
+    <summary><span class="m">2027-01</span><span class="t">期末归档 + 等审稿</span><span class="pg" data-pg="m202701">0/2</span><span class="ar">›</span></summary>
+    <div class="body">
+      <div class="task"><div class="tk" data-k="d4">✓</div><div class="c">
+        <div class="n">本学期公开课、听课记录归档</div>
+        <div class="d">评职称看近三年。教案、通知、听课记录三样放一个文件夹，别等要用时翻群聊。</div></div></div>
+      <div class="task"><div class="tk" data-k="d5">✓</div><div class="c">
+        <div class="n">年度考核结果确认<em class="hard">高级要看</em></div>
+        <div class="d">优秀对高级有用，合格是底线。结果出来存一份截图。</div></div></div>
+    </div>
+  </details>
+
+  <details class="mo">
+    <summary><span class="m">2027-02</span><span class="t">寒假：课题定题</span><span class="pg" data-pg="m202702">0/2</span><span class="ar">›</span></summary>
+    <div class="body">
+      <div class="task"><div class="tk" data-k="d6">✓</div><div class="c">
+        <div class="n">被拒就改投下一本，不停</div>
+        <div class="d">第一次被拒是常态。改格式、换一本，别回头重写。</div></div></div>
+      <div class="task"><div class="tk" data-k="d7">✓</div><div class="c">
+        <div class="n">课题选题：300 字说明<em class="mine">我来写</em></div>
+        <div class="d">从你课上真实的问题里长出来，别写“核心素养视域下”这种大词。3 月申报要用。</div></div></div>
+    </div>
+  </details>
+
+  <details class="mo">
+    <summary><span class="m">2027-03</span><span class="t">区课题申报</span><span class="pg" data-pg="m202703">0/3</span><span class="ar">›</span></summary>
+    <div class="body">
+      <div class="task"><div class="tk" data-k="d8">✓</div><div class="c">
+        <div class="n">区课题申报书交上去<em class="hard">硬节点</em><em class="mine">我来写</em></div>
+        <div class="d">3–4 月窗口，错过等一年。冲高级要“主持”，参与者不算。</div></div></div>
+      <div class="task"><div class="tk" data-k="d9">✓</div><div class="c">
+        <div class="n">论文跟进：录用 / 清样</div>
+        <div class="d">两个月没回音就发一封礼貌询问，同时准备下一本。</div></div></div>
+      <div class="task"><div class="tk" data-k="d10">✓</div><div class="c">
+        <div class="n">区艺术展演 / 比赛报名盯通知</div>
+        <div class="d">上半年是美术比赛集中期，区通知一般走科研处大群。</div></div></div>
+    </div>
+  </details>
+
+  <details class="mo">
+    <summary><span class="m">2027-04</span><span class="t">比赛 + 公开课</span><span class="pg" data-pg="m202704">0/2</span><span class="ar">›</span></summary>
+    <div class="body">
+      <div class="task"><div class="tk" data-k="d11">✓</div><div class="c">
+        <div class="n">区美术教师教学比赛 / 基本功<em class="hard">硬节点</em></div>
+        <div class="d">上半年集中。拿了区级奖，比十张校级证书都管用。</div></div></div>
+      <div class="task"><div class="tk" data-k="d12">✓</div><div class="c">
+        <div class="n">校级公开课 1 次，全程留档</div>
+        <div class="d">录像、教案、听课记录、签到表，四样齐。</div></div></div>
+    </div>
+  </details>
+
+  <details class="mo">
+    <summary><span class="m">2027-05</span><span class="t">学生作品展 = 获奖孵化</span><span class="pg" data-pg="m202705">0/2</span><span class="ar">›</span></summary>
+    <div class="body">
+      <div class="task"><div class="tk" data-k="d13">✓</div><div class="c">
+        <div class="n">办一次作品展（线上也行）<em class="mine">我来做页面</em></div>
+        <div class="d">展览不是终点，是挑作品去比赛的池子。展完直接选送。</div></div></div>
+      <div class="task"><div class="tk" data-k="d14">✓</div><div class="c">
+        <div class="n">论文见刊，存封面+目录+正文+检索页</div>
+        <div class="d">四样缺一不可，这是职称佐证的原件。</div></div></div>
+    </div>
+  </details>
+
+  <details class="mo">
+    <summary><span class="m">2027-06</span><span class="t">收口：课题、获奖、学时</span><span class="pg" data-pg="m202706">0/3</span><span class="ar">›</span></summary>
+    <div class="body">
+      <div class="task"><div class="tk" data-k="d15">✓</div><div class="c">
+        <div class="n">课题结题材料（去年立项的）</div>
+        <div class="d">结题证书比立项书值钱，评委会看“已结题”。</div></div></div>
+      <div class="task"><div class="tk" data-k="d16">✓</div><div class="c">
+        <div class="n">本学期获奖全部录入台账</div>
+        <div class="d">趁证书还在手上，别拖到九月。</div></div></div>
+      <div class="task"><div class="tk" data-k="d17">✓</div><div class="c">
+        <div class="n">继续教育 / 公需课学时核对</div>
+        <div class="d">系统里截图，要能看到姓名和年度。</div></div></div>
+    </div>
+  </details>
+
+  <details class="mo">
+    <summary><span class="m">2027-07/08</span><span class="t">暑假：把材料先摆出来</span><span class="pg" data-pg="m202707">0/3</span><span class="ar">›</span></summary>
+    <div class="body">
+      <div class="task"><div class="tk" data-k="d18">✓</div><div class="c">
+        <div class="n">四份表先填草稿</div>
+        <div class="d">登记表、佐证、评审工作表、整合 PDF，九月只是改日期，不是从零写。</div></div></div>
+      <div class="task"><div class="tk" data-k="d19">✓</div><div class="c">
+        <div class="n">所有佐证扫描一遍，按清单编号</div>
+        <div class="d">论文、课题、获奖、公开课、班主任年限，一样一个文件夹。</div></div></div>
+      <div class="task"><div class="tk" data-k="d20">✓</div><div class="c">
+        <div class="n">查缺：这时发现缺，还来得及补</div>
+        <div class="d">九月才发现缺，基本没救。</div></div></div>
+    </div>
+  </details>
+
+  <details class="mo">
+    <summary><span class="m">2027-09</span><span class="t">申报启动</span><span class="pg" data-pg="m202709">0/3</span><span class="ar">›</span></summary>
+    <div class="body">
+      <div class="task"><div class="tk" data-k="d21">✓</div><div class="c">
+        <div class="n">系统填报，别拖到最后一天<em class="hard">硬节点</em></div>
+        <div class="d">2025 年全区 300 多人卡在“未提交”，最后一天系统必崩。</div></div></div>
+      <div class="task"><div class="tk" data-k="d22">✓</div><div class="c">
+        <div class="n">单位审核、公示</div>
+        <div class="d">有问题会在这步退回，留出修改时间。</div></div></div>
+      <div class="task"><div class="tk" data-k="d23">✓</div><div class="c">
+        <div class="n">纸质档交办公室归档</div>
+        <div class="d">三份材料手写签名 + 日期，签名栏空着就是废件。</div></div></div>
+    </div>
+  </details>
+</div>
+
+<!-- 期刊 -->
+<div class="card">
+  <h2><span class="no">2</span>投哪些刊（主流、能查、职称认）</h2>
+  <p class="hint">判断标准只有两条：新闻出版署能查到 CN/ISSN，知网能检索到。两条都过，才叫“主流”。</p>
+
+  <div class="tagline">稳投档（中学美术老师现实能发）</div>
+  <div class="jt">
+    <div class="jr"><div class="h"><span class="nm">《中国中小学美术》</span><span class="lv a">国家级</span></div>
+      <div class="d"><b>人民美术出版社</b>主办，面向中小学美术教师。课例、教学设计类最对口，你手上的课直接能改。</div></div>
+    <div class="jr"><div class="h"><span class="nm">《美术教育研究》</span><span class="lv a">省级</span></div>
+      <div class="d"><b>安徽出版集团</b>主办，知网收录，出版周期相对快。中学老师发得最多的一本，认它是认“正式发表”。</div></div>
+    <div class="jr"><div class="h"><span class="nm">《美与时代 · 美术学刊》</span><span class="lv a">省级</span></div>
+      <div class="d"><b>河南</b>，知网收录。偏美术理论与教学，字数要求不高，适合第一篇练手。</div></div>
+    <div class="jr"><div class="h"><span class="nm">《广东教育》</span><span class="lv a">省级</span></div>
+      <div class="d"><b>广东省教育厅</b>主管。本省认可度高，综合教育刊，有美术教学栏目。</div></div>
+  </div>
+
+  <div class="tagline">冲一档（有了第一篇再投）</div>
+  <div class="jt">
+    <div class="jr"><div class="h"><span class="nm">《中国美术教育》</span><span class="lv b">国家级 · 专业刊</span></div>
+      <div class="d"><b>南京师范大学</b>主办，美术教育领域最正的一本。审稿慢、要求高，但中了含金量明显不一样。</div></div>
+    <div class="jr"><div class="h"><span class="nm">《艺术教育》</span><span class="lv b">国家级</span></div>
+      <div class="d"><b>文化和旅游部</b>主管。偏理论，适合有课题支撑的稿子，纯课例不好中。</div></div>
+  </div>
+
+  <div class="warn">
+    <b>这几种别碰，群里的口径就是不认：</b><br>
+    ① 学会征文汇编、论文集、会议集——评职称明确“论文集不予认可”；<br>
+    ② 增刊、专刊、特刊——多数评审直接剔除；<br>
+    ③ 只上龙源、不上知网万方的“教育论坛”类；<br>
+    ④ 承诺“包发”“一周见刊”的中介——钱花了，刊号是套的。
+  </div>
+</div>
+
+<!-- 对照 -->
+<div class="card">
+  <h2><span class="no">3</span>中一 vs 高级，差在哪</h2>
+  <p class="hint">你对号入座，差的那几行就是接下来要补的。</p>
+  <table>
+    <tr><th>项</th><th>冲中一</th><th>冲高级</th></tr>
+    <tr><td><b>论文</b></td><td>1 篇正式发表</td><td>1–2 篇，最好有较高级别刊物</td></tr>
+    <tr><td><b>课题</b></td><td>校级或参与即可</td><td><b>主持</b>区级以上，且已结题</td></tr>
+    <tr><td><b>获奖</b></td><td>区级即可</td><td>区级以上，政府/教育局颁发最硬</td></tr>
+    <tr><td><b>指导青年教师</b></td><td>不强制</td><td><b>必须</b>，且两头材料要对得上</td></tr>
+    <tr><td><b>班主任</b></td><td>年限够</td><td>年限 + 德育成果</td></tr>
+    <tr><td><b>公开课</b></td><td>校级</td><td>区级以上示范课更稳</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="no">4</span>配套的两个工具</h2>
+  <p class="hint">作战表管“什么时候做”，这两个管“做完了放哪”。</p>
+  <div class="btnrow">
+    <a class="btn g" href="awards.html">获奖台账 ›</a>
+    <a class="btn b" href="title.html">交材料检查表 ›</a>
+  </div>
+</div>
+
+<div class="foot">
+  时间点按 2025 年度宝安区实际节奏推的（9 月启动、10 月收口）；具体以当年区通知为准。<br>
+  期刊只列了公开可查的主流刊，投稿前请自己在新闻出版署与知网再核一遍。
+</div>
+
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var KEY='xqx_next_v1';
+  function $(id){return document.getElementById(id)}
+  function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');
+    clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('on')},1500)}
+  var st={};
+  try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){st={}}
+
+  function groupOf(k){
+    var n=parseInt(k.slice(1),10);
+    if(n<=3) return 'm202612';
+    if(n<=5) return 'm202701';
+    if(n<=7) return 'm202702';
+    if(n<=10) return 'm202703';
+    if(n<=12) return 'm202704';
+    if(n<=14) return 'm202705';
+    if(n<=17) return 'm202706';
+    if(n<=20) return 'm202707';
+    return 'm202709';
+  }
+  var TOTAL={'m202612':3,'m202701':2,'m202702':2,'m202703':3,'m202704':2,'m202705':2,'m202706':3,'m202707':3,'m202709':3};
+
+  function refresh(){
+    var cnt={};
+    [].forEach.call(document.querySelectorAll('.tk'),function(el){
+      var k=el.getAttribute('data-k');
+      var done=!!st[k];
+      el.classList.toggle('on',done);
+      el.closest('.task').classList.toggle('done',done);
+      if(done){var g=groupOf(k);cnt[g]=(cnt[g]||0)+1}
+    });
+    [].forEach.call(document.querySelectorAll('[data-pg]'),function(el){
+      var g=el.getAttribute('data-pg');
+      el.textContent=(cnt[g]||0)+'/'+TOTAL[g];
+    });
+  }
+
+  document.addEventListener('click',function(e){
+    var el=e.target.closest('.tk'); if(!el) return;
+    var k=el.getAttribute('data-k');
+    st[k]=!st[k];
+    try{localStorage.setItem(KEY,JSON.stringify(st))}catch(err){}
+    refresh();
+    if(st[k]) toast('打勾了');
+  });
+
+  refresh();
+})();
+</script>
+</body>
+</html>
