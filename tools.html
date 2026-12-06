@@ -111,6 +111,7 @@ tr:last-child td{border-bottom:0}
   <p><b class="hl">你装的那个不算热门。</b><code>humanities-thesis-skill</code> 现在 <b>988 星</b>，属于小众但对路——它是这批里<b>唯一为中文人文社科写的</b>，所以对你写美术论文最贴。</p>
   <p><b class="hl">真正热门的是另一套：</b>ARS（<code>academic-research-skills</code>）<b>约 6 万星</b>，是 GitHub 学术研究类第一名；Nature Skills <b>5.6 万星</b>排第二。但它们主要面向英文理工科顶刊，<b>不是给你写中文美术教学论文用的</b>。</p>
   <p><b class="hl">结论：</b>你现在装的那个别卸，它是主工具。下面四类我按"对你有没有用"逐个标了，<b>没用的直接写了"别装"</b>，省得你踩坑。</p>
+  <p class="hl" style="color:#b23"><b>12-06 追加核查：</b>你问"是不是装错了"——<b>不是</b>。我逐字核对了上游仓库的 issue：检索脚本缺导入是公开的 <b>#3/#5</b>，中文库全废是 <b>#4</b>，报错行号一模一样，PR 至今没合并、作者没回。我打的补丁和人家的修复是同一处。<b>不是你的问题，是工具本身没修。</b>详见下方"实测"栏红框。</p>
 </div>
 
 <div class="jump">
@@ -131,6 +132,7 @@ tr:last-child td{border-bottom:0}
     <tr><td><b>中文经管社科期刊</b></td><td>约 1500</td><td><span class="sc m">学科不对</span></td></tr>
     <tr><td><b>academic-paper-skills</b></td><td>约 1500</td><td><span class="sc m">人文可试</span></td></tr>
     <tr><td><b>文献综述 skills</b></td><td>492</td><td><span class="sc y">可补</span></td></tr>
+    <tr><td><b>WenyuChiou 中文写作</b></td><td>548</td><td><span class="sc y">12-06 新装 · 改稿最对口</span></td></tr>
     <tr><td><b>Kaggle 竞赛</b></td><td>66</td><td><span class="sc n">别装</span></td></tr>
     <tr><td><b>中文期刊调研</b></td><td>10</td><td><span class="sc m">太小众</span></td></tr>
   </table>
@@ -160,6 +162,13 @@ tr:last-child td{border-bottom:0}
 
   <div class="warn">
     <b>安装后第一件事：</b>照第 6 节那段补丁修导入路径，否则 <code>search.py</code> 和 <code>review.py</code> 直接报错。这是实测踩过的，不是猜的。
+  </div>
+
+  <div class="note" style="border-color:#c66;background:#fff4f4">
+    <b>"是不是我装错了？"——查了，没有装错。</b>我按报错去翻了原仓库的公开 issue，别人早在 2026 年就报了，一字不差：<br>
+    <b>① 脚本崩溃：</b><a href="https://github.com/ganzhi-black/humanities-thesis-skill/issues/3" target="_blank" rel="noopener">issue #3</a> + <a href="https://github.com/ganzhi-black/humanities-thesis-skill/issues/5" target="_blank" rel="noopener">PR #5</a>——<code>search.py</code> 缺 <code>dedupe/rank/render_*</code> 导入，报错行号 168 和我遇到的一样；<code>lib/</code> 内部扁平导入也要补 <code>sys.path</code>。<b>PR #5 至今开放、没合并，作者没回复。</b>我给的补丁就是照它修的。<br>
+    <b>② 中文库全是空的：</b><a href="https://github.com/ganzhi-black/humanities-thesis-skill/issues/4" target="_blank" rel="noopener">issue #4</a>——另一个用户实测：OpenAlex/CrossRef/CORE 正常，但哲社 <b>404</b>、万方 <b>0 条</b>、Google Scholar <b>0 条</b>、知网要 key。跟我测的一模一样。<br>
+    <b>结论：</b>这是工具的已知缺陷，不是你操作问题。<b>所以中文文献检索这一项，谁装都一样废——别再指望它查中文，查知网还得靠你自己。</b>它的价值只在"防编造 + 改稿"，这两项今天又实测了一次（见下）。
   </div>
 </div>
 
@@ -197,6 +206,14 @@ tr:last-child td{border-bottom:0}
     <p class="bd">中文人文社科全流程：选题三轮提问、理论框架、21 条文本评估（防编造文献、自称统一、论证连接）、350+ 术语对照、文献五层拆解。你那两篇成品就是用它查出假参考文献的。</p>
     <p class="jd yes"><b>对你：</b>最对口。写中文美术教学论文、改论文、查文献真假，天天用。已装在本地，<b>不用再装</b>。</p>
     <div class="cmd"><code>git clone https://github.com/ganzhi-black/humanities-thesis-skill.git</code><button class="btn" data-cp="git clone https://github.com/ganzhi-black/humanities-thesis-skill.git">复制</button></div>
+    <div class="cpmsg"></div>
+  </div>
+
+  <div class="tc top1">
+    <div class="th"><b>WenyuChiou · academic-writing-skills（简中）</b><span class="star">★ 548</span><span class="sc y">12-06 新装 · 改稿神器</span></div>
+    <p class="bd">今天刚装、刚实测。<b>专为中文论文写的"文稿医生"</b>：四轮审稿（论证结构／证据边界／学术表达／交付完整）、清除"在当今/综上所述/赋能"这类 AI 八股腔、<b>审稿意见回复逐条对齐</b>、一条命令体检 .docx/.tex/.md，回写 Word 时保留修订追踪、不覆盖你的排版。明确支持<b>非 IMRAD 的文科论文</b>，也只改一小段。</p>
+    <p class="jd yes"><b>对你：</b>和 humanities 正好互补——<b>humanities 管"查假"，这个管"改好"</b>。你那篇成稿论文投之前，先让它清一遍套话、审一遍论证，再配 reviewer 模拟评审。<b>实测：我塞了一段满是八股腔的样稿，它精准抓出"在当今/综上所述/赋能"三处</b>，开箱即用（补齐 scripts 目录后），语法零错误。这是今天最值得加的一个。</p>
+    <div class="cmd"><code>npx skills add WenyuChiou/academic-writing-skills --skill academic-writing-skills-zh-cn paper-review-zh-cn</code><button class="btn" data-cp="npx skills add WenyuChiou/academic-writing-skills --skill academic-writing-skills-zh-cn paper-review-zh-cn">复制</button></div>
     <div class="cpmsg"></div>
   </div>
 
@@ -311,6 +328,12 @@ tr:last-child td{border-bottom:0}
   <div class="cmd"><code>python3 scripts/search.py '欣赏评述 美术' --sources openalex --limit 3</code><button class="btn" data-cp="python3 scripts/search.py '欣赏评述 美术' --sources openalex --limit 3">复制</button></div>
   <div class="cpmsg"></div>
 
+  <div class="tagline">加装的：中文改稿 + 审稿（12-06 新，补上 humanities 不改稿的短板）</div>
+  <div class="cmd"><code>帮我安装 WenyuChiou/academic-writing-skills 里的 academic-writing-skills-zh-cn 和 paper-review-zh-cn 两个 skill，连同 scripts 和 references 全部装齐</code><button class="btn" data-cp="帮我安装 WenyuChiou/academic-writing-skills 里的 academic-writing-skills-zh-cn 和 paper-review-zh-cn 两个 skill，连同 scripts 和 references 全部装齐">复制</button></div>
+  <div class="cpmsg"></div>
+  <div class="cmd"><code>python3 skills/academic-writing-skills-zh-cn/scripts/manuscript_check.py 我的论文.md --stage draft</code><button class="btn" data-cp="python3 skills/academic-writing-skills-zh-cn/scripts/manuscript_check.py 我的论文.md --stage draft">复制</button></div>
+  <div class="cpmsg"></div>
+
   <div class="note">
     <b>一个坑先说在前面：</b>这个仓库原版的脚本导入路径有 bug（<code>dedupe / rank / render_text</code> 没导入），新装后第一次跑可能报错。<b>把这页第 6 节的修复命令也一起贴过去</b>，或让它自己改：把 <code>from schema import</code> 改成 <code>from lib.schema import</code>，并在 search.py 补三行 import。
   </div>
@@ -324,18 +347,20 @@ tr:last-child td{border-bottom:0}
     <tr><th>优先级</th><th>装什么</th><th>什么时候用</th></tr>
     <tr><td><b>不用装</b></td><td><a href="check.html" style="font-weight:900">论文硬闸门（本网站）</a></td><td><b>打开网址就能查假引用、格式错</b>，任何设备通用，这是你真正的第一道关</td></tr>
     <tr><td><b>必装</b></td><td>humanities-thesis</td><td>写论文、改申报书、查文献真假——<b>天天用</b></td></tr>
+    <tr><td><b>必装（新）</b></td><td>WenyuChiou 中文写作 + 审稿</td><td>改稿去 AI 腔、四轮审稿、审稿回复对齐——<b>和上面那个互补</b></td></tr>
     <tr><td><b>建议加</b></td><td>ARS reviewer</td><td>投稿前让"魔鬼代言人"审一遍</td></tr>
     <tr><td><b>可选</b></td><td>design-judge</td><td>整理学生比赛申报材料时参考</td></tr>
     <tr><td><b>不装</b></td><td>Kaggle、Nature、sci-select</td><td>跟你的场景无关</td></tr>
   </table>
 
   <div class="ok" style="margin:10px 0">
-    <b>本机已经替你装好的（7 个，这台设备直接能用）：</b><br>
+    <b>本机已经替你装好的（9 个，这台设备直接能用）：</b><br>
     ① <b>humanities-thesis</b>（论文质检主工具）　② <b>literature-review</b>（补申报书研究现状）<br>
     ③ <b>academic-deep-research</b>（苏格拉底式选题）　④ <b>academic-paper</b>（12 智能体写作）<br>
     ⑤ <b>academic-paper-reviewer</b>（投稿前模拟评审）　⑥ <b>design-award-match</b>（赛事匹配）<br>
-    ⑦ <b>design-submission-check</b>（交稿前终检）<br>
-    <b>换设备不用重装这些——因为真正要用的质检能力已经在<a href="check.html" style="font-weight:900">论文硬闸门</a>里，打开网址就能用。</b>
+    ⑦ <b>design-submission-check</b>（交稿前终检）　⑧ <b>academic-writing-skills-zh-cn</b>（<b>12-06 新装</b>，中文改稿/去 AI 腔/保 Word 排版）<br>
+    ⑨ <b>paper-review-zh-cn</b>（<b>12-06 新装</b>，中文四轮审稿）<br>
+    <b>8、9 是今天新加的，55 个文件全部装齐、脚本实测能跑。</b>换设备不用重装这些——因为真正要用的质检能力已经在<a href="check.html" style="font-weight:900">论文硬闸门</a>里，打开网址就能用。
   </div>
 
   <div class="tagline">修 bug 的补丁（新设备装完必做）</div>
@@ -348,7 +373,7 @@ tr:last-child td{border-bottom:0}
 </div>
 
 <div class="foot">
-科研工具箱 · 版本 v185 · 2026-12-06<br>
+科研工具箱 · 版本 v186 · 2026-12-06<br>
 星数来自 GitHub shields 实时接口，会随时间变化。安装命令请以各仓库 README 为准。<br>
 本页只列公开工具的安装方法，不含任何账号或凭证。
 </div>
