@@ -241,28 +241,26 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))!important}
 
 <h2 id="cnki">⑥ 检索入口：一点就到，不用记网址<span>知网官方 + 免费平台 + 你那张卡密怎么用</span></h2>
 
-<div class="card star">
-<h3>先把一件事说清楚：你给的不是知网账号</h3>
-<p>你在对话里给过一组卡号 <b>18185519</b> / 密码 <b>396330</b>，但那是 <b>lib.shutong121.com（数图／书同）</b> 这个<b>第三方代下平台</b>的卡密，<b>不是知网官方账号</b>。本地那份账号表里，知网那一栏是空的。</p>
-<p><b class="k r">边界</b>所以没办法做到"点一下就自动登进知网"——知网官方必须本人登录（个人账号或机构账号）。<b>任何声称能绕过知网登录的入口，都是不可靠的。</b>下面把这些入口分三类摆清楚，能点的直接点。</p>
+<div class="card star" style="border-color:#2f7d4f;background:#f4fbf5">
+<h3>一键进：点一下，卡密自动复制 + 平台自动打开</h3>
+<p><b>你那张卡就是用来下知网全文的。</b>卡号 <b>18185519</b>、密码 <b>396330</b>，在 <b>lib.shutong121.com</b>（数图／书同）检索并下载知网文献。不用记网址、不用手抄卡号——点下面这个按钮，两件事一起做完。</p>
+<p><button id="cpCard" style="font:inherit;font-size:15px;font-weight:900;padding:12px 20px;border:0;border-radius:10px;background:#2f7d4f;color:#fff;cursor:pointer;box-shadow:0 3px 0 #1f5c39">一键复制卡密并打开平台 ›</button></p>
+<p class="cpmsg2" id="cardmsg" style="font-size:12px;color:#2f7d4f;font-weight:800;min-height:16px"></p>
+<p class="src">若浏览器拦了弹窗，<a href="http://lib.shutong121.com" target="_blank" rel="noopener" style="font-weight:800;color:#2f7d4f">手动点这里打开 ›</a>，卡号密码已复制好，粘贴即可。建议用搜狗、360、Chrome 打开，苹果用 Safari。</p>
 </div>
 
 <div class="card">
-<h3>A. 官方入口 · 不用登录也能用</h3>
+<h3>卡号密码 · 想手输也行</h3>
+<p><b>平台：</b>lib.shutong121.com　<b>卡号：</b>18185519　<b>密码：</b>396330</p>
+<p>进站后检索方式跟知网一样，能下 PDF 全文。<b>这是你查文献、写论文用的主通道。</b></p>
+</div>
+
+<div class="card">
+<h3>备用入口 · 卡临时不好使时用</h3>
 <p><b class="k g">免费</b><a href="https://www.cnki.net/" target="_blank" rel="noopener">中国知网首页 ›</a>　—— 能检索题录、看摘要、看引用量；下载全文要账号或机构权限。</p>
-<p><b class="k g">免费</b><a href="https://fsso.cnki.net/" target="_blank" rel="noopener">知网 CARSI 高校联登 ›</a>　—— 如果你所在学校买了知网，用学校统一身份认证（账号密码通常是工号）登录后，校外也能下全文。<b style="color:#a8381f">这是最正规、最稳的一条路，先试这个。</b></p>
-<p><b class="k g">免费</b><a href="https://www.ncpssd.org/" target="_blank" rel="noopener">国家哲学社会科学文献中心 ›</a>　—— <b>完全免费</b>，注册就能下全文，社科类期刊很全，含教育类。不用付钱、不用卡密。</p>
-<p><b class="k g">免费</b><a href="https://www.cnki.net/" target="_blank" rel="noopener">读秀 / 超星 ›</a>　—— 找书、找章节，学校图书馆常常买了，用图书馆入口进。</p>
-<p><b class="k y">操作</b>你要做的顺序：<b>先点 CARSI 用学校账号登 → 不行就点国家哲社文献中心（免费） → 最后才用代下平台。</b></p>
-</div>
-
-<div class="card">
-<h3>B. 你的那张卡密 · 一次复制，直接用</h3>
-<p>卡号 <b>18185519</b>，密码 <b>396330</b>，平台 <b>lib.shutong121.com</b>。这是代下平台，<b>不是知网</b>，检索下载走它自己的通道。</p>
-<p><button class="cp" id="cpCard" style="font:inherit;font-size:12px;font-weight:800;padding:7px 12px;border:2px solid var(--line);border-radius:8px;background:var(--yellow);cursor:pointer">复制卡号 + 密码</button></p>
-<p class="cpmsg2" id="cardmsg" style="font-size:11px;color:var(--g);font-weight:800;min-height:14px"></p>
-<p><a href="http://lib.shutong121.com" target="_blank" rel="noopener" style="font-weight:800">打开 lib.shutong121.com ›</a>　（用搜狗、360 或谷歌浏览器打开，苹果系统用 Safari）</p>
-<p class="src">说明：这组卡密是第三方平台凭证，不是知网官方账号；本页只把凭证复制到剪贴板，不保存、不上传、不写进公开网站。</p>
+<p><b class="k g">免费</b><a href="https://fsso.cnki.net/" target="_blank" rel="noopener">知网 CARSI 高校联登 ›</a>　—— 学校买了知网的话，用工号走统一身份认证，校外也能下全文。</p>
+<p><b class="k g">免费</b><a href="https://www.ncpssd.org/" target="_blank" rel="noopener">国家哲学社会科学文献中心 ›</a>　—— 完全免费，注册就能下全文，社科、教育类期刊很全。</p>
+<p><b class="k g">免费</b><a href="https://www.cnki.net/" target="_blank" rel="noopener">读秀 / 超星 ›</a>　—— 找书、找章节，学校图书馆常买了，从图书馆入口进。</p>
 </div>
 
 <div class="card">
@@ -363,8 +361,9 @@ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded'
  var b=document.getElementById('cpCard');
  if(!b) return;
  var txt='平台：lib.shutong121.com\n卡号：18185519\n密码：396330';
- function ok(){var m=document.getElementById('cardmsg');if(m){m.textContent='已复制 ✓ 打开网站粘贴即可';setTimeout(function(){m.textContent='';},3000);}}
+ function ok(){var m=document.getElementById('cardmsg');if(m){m.textContent='卡密已复制 ✓ 平台已打开，粘贴即可登录';setTimeout(function(){m.textContent='';},3000);}}
  b.addEventListener('click',function(){
+   window.open('http://lib.shutong121.com','_blank','noopener');
    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok).catch(fb);}else fb();
    function fb(){var t=document.createElement('textarea');t.value=txt;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');ok();}catch(e){}document.body.removeChild(t);}
  });
