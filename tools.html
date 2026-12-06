@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>科研工具箱 · 换个设备也能装</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{
+ --ink:#3a2a18; --ink2:#6b5638; --ink3:#a08c6c;
+ --line:#4a2f18; --paper:#fdf6e5; --card:#fffdf6;
+ --yellow:#ffd964; --green:#cdeaa5; --blue:#c3e2f7; --red:#e05a3a;
+ --g:#2f7d4f;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);
+ font:16px/1.62 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+ padding:14px 0 40px;-webkit-font-smoothing:antialiased;
+ background-image:radial-gradient(rgba(74,47,24,.045) 1px,transparent 1px);background-size:14px 14px}
+main{max-width:620px;margin:0 auto;padding:0 16px}
+a{color:#8a5a2b}
+.top{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 10px}
+.back{font-size:12.5px;color:var(--ink3);text-decoration:none;font-weight:700}
+.who{font-size:12.5px;color:var(--ink3)}
+h1{font-size:23px;line-height:1.3;margin:6px 0 6px}
+.sub{font-size:13px;line-height:1.7;color:var(--ink2);margin:0 0 12px}
+.sub b{color:var(--ink)}
+.now{background:var(--ink);color:#fff7e6;border-radius:14px;padding:15px 15px 14px;margin:0 0 12px;
+ box-shadow:5px 5px 0 rgba(74,47,24,.22)}
+.now h2{margin:0 0 8px;font-size:14px;color:#ffd964;letter-spacing:.04em}
+.now p{margin:0 0 8px;font-size:13.5px;line-height:1.75}
+.now p:last-child{margin-bottom:0}
+.now b{color:#fff}
+.now .hl{color:#ffd964;font-weight:900}
+.jump{position:sticky;top:0;z-index:6;background:var(--paper);display:flex;gap:6px;overflow-x:auto;
+ padding:7px 0 8px;margin:-2px 0 4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.jump::-webkit-scrollbar{display:none}
+.jump a{flex:0 0 auto;font-size:11.5px;font-weight:900;color:var(--ink);background:#fffef9;
+ border:2px solid rgba(74,47,24,.28);border-radius:999px;padding:4px 10px;text-decoration:none}
+.jump a:active{background:var(--yellow)}
+.card{scroll-margin-top:60px;background:var(--card);border:2.5px solid var(--line);border-radius:14px;
+ box-shadow:4px 4px 0 rgba(74,47,24,.14);padding:14px;margin:0 0 12px}
+.card h2{margin:0 0 3px;font-size:14.5px;font-weight:900;display:flex;align-items:center;gap:6px}
+.card .hint{margin:0 0 10px;font-size:11.5px;color:var(--ink3);line-height:1.6}
+.no{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;
+ background:var(--ink);color:#fff7e6;border-radius:7px;font-size:11.5px;flex:0 0 auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:7px 6px;border-bottom:1px solid #e8dfcc;text-align:left;line-height:1.5;vertical-align:top}
+th{font-size:11px;color:var(--ink3);font-weight:900;letter-spacing:.03em}
+td b{font-weight:900}
+tr:last-child td{border-bottom:0}
+.tw th:first-child,.tw td:first-child{white-space:nowrap}
+.sc{display:inline-block;font-size:9.5px;font-weight:900;border-radius:4px;padding:0 4px;white-space:nowrap}
+.sc.y{background:#e0eecb;color:#3f6b25} .sc.n{background:#fbdcd4;color:#a8381f}
+.sc.m{background:#ffeec2;color:#8a5a10} .sc.g{background:#dbeaf7;color:#22567f}
+.note{background:#fff8dc;border:1.5px dashed rgba(74,47,24,.28);border-radius:9px;padding:9px 10px;
+ font-size:11.5px;line-height:1.7;color:#5c4515;margin:9px 0}
+.note b{color:#3a2a18}
+.warn{background:#fdece7;border:1.5px solid #e8b7a8;border-radius:9px;padding:9px 10px;
+ font-size:11.5px;line-height:1.7;color:#8a2f18;margin:9px 0}
+.warn b{color:#5f1d0e}
+.ok{background:#eef6e3;border:1.5px solid #bcd79a;border-radius:9px;padding:9px 10px;
+ font-size:11.5px;line-height:1.7;color:#2c4018;margin:9px 0}
+.tagline{font-size:11.5px;font-weight:900;color:var(--ink);margin:13px 0 6px;
+ padding-left:8px;border-left:3px solid var(--yellow);letter-spacing:.02em}
+.tagline:first-child{margin-top:2px}
+
+/* 工具卡 */
+.tc{border:2px solid rgba(74,47,24,.2);border-radius:11px;background:#fffef9;padding:10px 11px;margin:0 0 9px}
+.tc.top1{border-color:#7fa85a;background:#f7fbf0}
+.tc.no1{border-color:#e0b09a;background:#fdf5f1}
+.tc .th{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 5px}
+.tc .th b{font-size:13px;font-weight:900;line-height:1.35}
+.tc .star{font-size:10px;font-weight:900;color:#8a5a10;background:#ffeec2;border-radius:5px;padding:1px 5px;white-space:nowrap}
+.tc .bd{font-size:11.5px;color:var(--ink2);line-height:1.7;margin:0 0 5px}
+.tc .jd{font-size:11px;line-height:1.65;padding:6px 8px;border-radius:7px;margin:6px 0}
+.tc .jd.yes{background:#eef6e3;color:#2c4018}
+.tc .jd.half{background:#fff8dc;color:#5c4515}
+.tc .jd.no{background:#f5efe6;color:#7a6440}
+.cmd{display:flex;align-items:stretch;gap:6px;margin-top:7px}
+.cmd code{flex:1;min-width:0;font:11px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+ background:#f0e8d4;border-radius:7px;padding:7px 8px;overflow-wrap:anywhere;color:#5b3f1c}
+.btn{font:inherit;font-size:10.5px;font-weight:900;padding:6px 9px;border:2px solid var(--line);
+ border-radius:7px;background:var(--yellow);color:#4a3010;cursor:pointer;white-space:nowrap}
+.btn.ghost{background:#fffef9}
+.cpmsg{font-size:10px;color:var(--g);font-weight:900;min-height:12px;margin-top:3px}
+
+.foot{margin:16px 0 0;font-size:10.5px;color:var(--ink3);line-height:1.8;text-align:center}
+@media (max-width:430px){
+ h1{font-size:21px}
+ table{font-size:11.5px}
+ th,td{padding:6px 5px}
+ .cmd{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<main>
+
+<div class="top">
+  <a class="back" href="index.html">‹ 回农场</a>
+  <span class="who">科研工具箱</span>
+</div>
+
+<h1>科研工具箱</h1>
+<p class="sub">你问的那个 skill 到底流不流行、还有没有别的。<b>这一页把清单和安装命令都写在这里</b>——换一台设备、换一个 AI，把命令贴过去就能装，不用再翻聊天记录。</p>
+
+<div class="now">
+  <h2>先回答你问的</h2>
+  <p><b class="hl">你装的那个不算热门。</b><code>humanities-thesis-skill</code> 现在 <b>988 星</b>，属于小众但对路——它是这批里<b>唯一为中文人文社科写的</b>，所以对你写美术论文最贴。</p>
+  <p><b class="hl">真正热门的是另一套：</b>ARS（<code>academic-research-skills</code>）<b>约 6 万星</b>，是 GitHub 学术研究类第一名；Nature Skills <b>5.6 万星</b>排第二。但它们主要面向英文理工科顶刊，<b>不是给你写中文美术教学论文用的</b>。</p>
+  <p><b class="hl">结论：</b>你现在装的那个别卸，它是主工具。下面四类我按"对你有没有用"逐个标了，<b>没用的直接写了"别装"</b>，省得你踩坑。</p>
+</div>
+
+<div class="jump">
+  <a href="#s0">0 热度表</a><a href="#s1">1 比赛</a><a href="#s2">2 论文课题</a>
+  <a href="#s3">3 杂志</a><a href="#s4">4 投稿</a><a href="#s5">5 换设备</a><a href="#s6">6 推荐组合</a>
+</div>
+
+<!-- 0 -->
+<div class="card" id="s0">
+  <h2><span class="no">0</span>九个数：谁热、谁冷、谁对口</h2>
+  <p class="hint">星数 2026-12-06 查的，会变。"对口"指你这个美术老师 + 职称评聘场景，不是绝对好坏。</p>
+  <table class="tw">
+    <tr><th>工具</th><th>星数</th><th>对你</th></tr>
+    <tr><td><b>ARS 学术全流程</b></td><td>约 6 万</td><td><span class="sc m">最强但偏英文</span></td></tr>
+    <tr><td><b>Nature Skills</b></td><td>约 5.6 万</td><td><span class="sc n">偏理工顶刊</span></td></tr>
+    <tr><td><b>design-judge 赛事</b></td><td>710</td><td><span class="sc y">比赛可用</span></td></tr>
+    <tr><td><b>humanities-thesis</b></td><td>988</td><td><span class="sc y">已装 · 最对口</span></td></tr>
+    <tr><td><b>中文经管社科期刊</b></td><td>约 1500</td><td><span class="sc m">学科不对</span></td></tr>
+    <tr><td><b>academic-paper-skills</b></td><td>约 1500</td><td><span class="sc m">人文可试</span></td></tr>
+    <tr><td><b>文献综述 skills</b></td><td>492</td><td><span class="sc y">可补</span></td></tr>
+    <tr><td><b>Kaggle 竞赛</b></td><td>66</td><td><span class="sc n">别装</span></td></tr>
+    <tr><td><b>中文期刊调研</b></td><td>10</td><td><span class="sc m">太小众</span></td></tr>
+  </table>
+  <div class="note">
+    <b>星数不等于能用。</b>6 万星的 ARS 强在英文论文流水线、同行评审模拟；988 星的 humanities 强在中文文献防编造、术语表和 21 条文本检查。<b>你写的是中文美术教学论文，后者天天用得上，前者偶尔用。</b>
+  </div>
+</div>
+
+<!-- 1 -->
+<div class="card" id="s1">
+  <h2><span class="no">1</span>检索比赛相关</h2>
+  <p class="hint">说实话：GitHub 上没有"中国教育系统美术比赛"的专用 skill。最接近的是一个设计奖工具，方法可迁移。</p>
+
+  <div class="tc">
+    <div class="th"><b>design-judge-skills</b><span class="star">★ 710</span><span class="sc m">可迁移</span></div>
+    <p class="bd">设计奖全流程：检索并核验获奖案例、评价作品、匹配该投什么奖、写申报文字、按当届官方规则做提交前终检。内置 iF、红点、IDEA 等 2.2 万条获奖样本，<b>强制以官方页面为准</b>。</p>
+    <p class="jd half"><b>对你：</b>它覆盖的是国际设计奖（iF、红点、IDEA），你带学生报的是教育部白名单书画赛，赛事不重合。但它的三件事能直接搬过来：<b>① 主办方是不是官方 ② 该报哪个赛道 ③ 交稿前逐项核对</b>——跟你赛事雷达页那一套是一回事。</p>
+    <div class="cmd"><code>npx skills add SeanJ1ang/design-judge-skills --all</code><button class="btn" data-cp="npx skills add SeanJ1ang/design-judge-skills --all">复制</button></div>
+    <div class="cpmsg"></div>
+  </div>
+
+  <div class="tc">
+    <div class="th"><b>shepsci/kaggle-skill</b><span class="star">★ 66</span><span class="sc n">别装</span></div>
+    <p class="bd">Kaggle 数据科学竞赛的检索、数据集下载、notebook 执行、提交。需要 API token。</p>
+    <p class="jd no"><b>对你：</b>数据科学比赛，跟美术、职称完全无关。列出来只是让你知道"搜比赛 skill 会搜到它"，<b>不用装</b>。</p>
+  </div>
+
+  <div class="ok">
+    <b>你真正要用的比赛工具，已经在这台设备的"赛事雷达"页里了：</b>38 项、主办方性质、白名单序号、截止日、顶职称哪条、全年节奏。<b>这些是 skill 给不了你的</b>——因为它得知道你是谁、在哪个学校、交过什么材料。
+  </div>
+</div>
+
+<!-- 2 -->
+<div class="card" id="s2">
+  <h2><span class="no">2</span>论文、课题相关</h2>
+  <p class="hint">这一类最多，也最值得装。按你的论文类型排了先后。</p>
+
+  <div class="tc top1">
+    <div class="th"><b>humanities-thesis-skill</b><span class="star">★ 988</span><span class="sc y">已装 · 主工具</span></div>
+    <p class="bd">中文人文社科全流程：选题三轮提问、理论框架、21 条文本评估（防编造文献、自称统一、论证连接）、350+ 术语对照、文献五层拆解。你那两篇成品就是用它查出假参考文献的。</p>
+    <p class="jd yes"><b>对你：</b>最对口。写中文美术教学论文、改论文、查文献真假，天天用。已装在本地，<b>不用再装</b>。</p>
+    <div class="cmd"><code>git clone https://github.com/ganzhi-black/humanities-thesis-skill.git</code><button class="btn" data-cp="git clone https://github.com/ganzhi-black/humanities-thesis-skill.git">复制</button></div>
+    <div class="cpmsg"></div>
+  </div>
+
+  <div class="tc">
+    <div class="th"><b>ARS · academic-paper</b><span class="star">★ 约 6 万</span><span class="sc m">高配可选</span></div>
+    <p class="bd">12 个智能体写作流水线，10 种模式：全文起草、大纲、修改辅导、摘要、文献综述、引文核查、AI 使用披露声明；5 种引文格式，能出 LaTeX / DOCX / PDF。</p>
+    <p class="jd half"><b>对你：</b>功能最强但偏英文顶刊。你若以后要写英文稿或投国外期刊，再装；现在写中文教学论文，用 humanities 那个就够。<b>装了反而会被它的 LaTeX 流程带偏。</b></p>
+    <div class="cmd"><code>npx skills add Imbad0202/academic-research-skills --skill academic-paper</code><button class="btn" data-cp="npx skills add Imbad0202/academic-research-skills --skill academic-paper">复制</button></div>
+    <div class="cpmsg"></div>
+  </div>
+
+  <div class="tc">
+    <div class="th"><b>ARS · deep-research</b><span class="star">★ 约 6 万</span><span class="sc m">可补</span></div>
+    <p class="bd">13 个智能体的文献检索团队，含苏格拉底模式（用提问帮你把研究问题想清楚）、事实核查、带注释参考文献目录。</p>
+    <p class="jd half"><b>对你：</b>"苏格拉底模式"对选题有用——你现在那个课题题目还可以再打磨。但中文文献它查不到（知网反爬），还是得你自己下。</p>
+    <div class="cmd"><code>npx skills add Imbad0202/academic-research-skills --skill deep-research</code><button class="btn" data-cp="npx skills add Imbad0202/academic-research-skills --skill deep-research">复制</button></div>
+    <div class="cpmsg"></div>
+  </div>
+
+  <div class="tc">
+    <div class="th"><b>lingzhi227 · literature-review</b><span class="star">★ 492</span><span class="sc y">可补</span></div>
+    <p class="bd">文献综述专用：生成多位领域专家视角和聚焦讨论提示，逼你在定论点前做多角度分析。</p>
+    <p class="jd yes"><b>对你：</b>你申报书第五栏"国内外研究现状"写得太薄，这个正好能补。中文文献要你自己提供，它负责拆。</p>
+    <div class="cmd"><code>npx skills add lingzhi227/agent-research-skills --skill literature-review</code><button class="btn" data-cp="npx skills add lingzhi227/agent-research-skills --skill literature-review">复制</button></div>
+    <div class="cpmsg"></div>
+  </div>
+
+  <div class="tc no1">
+    <div class="th"><b>Nature Skills</b><span class="star">★ 约 5.6 万</span><span class="sc n">不用装</span></div>
+    <p class="bd">Nature 风格的论文润色、图表配色、投稿返修信。5.6 万星，热度第二。</p>
+    <p class="jd no"><b>对你：</b>面向自然科学顶刊，要求实验数据和科研图。<b>你的中文美术教学论文用不上</b>，别被星数唬住。</p>
+  </div>
+</div>
+
+<!-- 3 -->
+<div class="card" id="s3">
+  <h2><span class="no">3</span>杂志相关</h2>
+  <p class="hint">先说清楚现状：<b>没有专门给美术教师找中文期刊的 skill</b>。下面三个是能查到的最接近的，两个不对口。</p>
+
+  <div class="tc">
+    <div class="th"><b>awesome-journal-skills</b><span class="star">★ 约 1500</span><span class="sc m">部分可用</span></div>
+    <p class="bd">一刊一个 skill，含选刊路由；告诉你这篇稿子对不对该刊口味、方法证据够不够、拒稿雷区、投稿前核对项。覆盖 100 本中文经管期刊 + 《中国社会科学》《社会学研究》。</p>
+    <p class="jd half"><b>对你：</b>方法是好方法，但<b>覆盖的刊是经济、管理、社会学，没有美术教育刊</b>。想学它"选刊路线"的思路可以，指望它推荐《中国美术教育》不行。</p>
+    <div class="cmd"><code>/plugin marketplace add https://github.com/brycewang-stanford/awesome-journal-skills</code><button class="btn" data-cp="/plugin marketplace add https://github.com/brycewang-stanford/awesome-journal-skills">复制</button></div>
+    <div class="cpmsg"></div>
+  </div>
+
+  <div class="tc">
+    <div class="th"><b>journal-research-cn</b><span class="star">★ 10</span><span class="sc m">太小众</span></div>
+    <p class="bd">按学科找北大核心 / CSSCI / CSCD 目录、查 CN 号合法性、从论文反推投过哪些刊。</p>
+    <p class="jd half"><b>对你：</b>功能正是你需要的（查 CN 号真伪、找美术类刊），但<b>只有 10 星，太新、没验证</b>。查刊号直接用国家新闻出版署官网更稳，就在发表认定页那个链接。</p>
+  </div>
+
+  <div class="tc no1">
+    <div class="th"><b>sci-select</b><span class="star">—</span><span class="sc n">别装</span></div>
+    <p class="bd">SCI / SSCI 期刊查询与选刊，看影响因子、中科院分区、审稿速度。</p>
+    <p class="jd no"><b>对你：</b>SCI 是理工科和英文期刊体系，中文美术教学论文不走这条路。</p>
+  </div>
+
+  <div class="ok">
+    <b>找刊这件事，你手上已有的比这些 skill 好用：</b>发表与认定页里有 60 本刊偏好表、国家新闻出版署查号入口、CN/ISSN 核对方法。<b>关键是"别投中介、查得到刊号、知网能检索"</b>——这三条 skill 也帮不了你，得自己核。
+  </div>
+</div>
+
+<!-- 4 -->
+<div class="card" id="s4">
+  <h2><span class="no">4</span>投稿相关</h2>
+  <p class="hint">这一类我按"投稿前 / 投稿中 / 被退稿后"三段给你，不堆名词。</p>
+
+  <div class="tc top1">
+    <div class="th"><b>ARS · academic-paper-reviewer</b><span class="star">★ 约 6 万</span><span class="sc y">投稿前最有用</span></div>
+    <p class="bd">7 个智能体模拟同行评审，含一位专门唱反调的"魔鬼代言人"。投稿前先被自己人审一轮，比被真编辑退稿好。</p>
+    <p class="jd yes"><b>对你：</b>你那篇成稿论文投之前，让它按"教育类期刊审稿人"审一遍，专挑数据、论证、引用的毛病。<b>这是四类里我最建议你加的一个。</b></p>
+    <div class="cmd"><code>npx skills add Imbad0202/academic-research-skills --skill academic-paper-reviewer</code><button class="btn" data-cp="npx skills add Imbad0202/academic-research-skills --skill academic-paper-reviewer">复制</button></div>
+    <div class="cpmsg"></div>
+  </div>
+
+  <div class="tc">
+    <div class="th"><b>ARS · revision-coach</b><span class="star">★ 约 6 万</span><span class="sc y">退稿后用</span></div>
+    <p class="bd">把审稿意见拆成修改路线图，逐条对应"改哪里、怎么改、怎么回复"。</p>
+    <p class="jd yes"><b>对你：</b>万一被退稿，别自己乱改。把审稿意见贴给它，按路线图改，能省一轮。</p>
+    <div class="cmd"><code>npx skills add Imbad0202/academic-research-skills --skill academic-paper</code><button class="btn" data-cp="npx skills add Imbad0202/academic-research-skills --skill academic-paper">复制</button></div>
+    <div class="cpmsg"></div>
+  </div>
+
+  <div class="tc">
+    <div class="th"><b>humanities · 英文投稿准备</b><span class="star">已装</span><span class="sc y">备用</span></div>
+    <p class="bd">你装的 humanities 里自带 <code>english-translation.md</code>，专管英文摘要翻译和投稿准备，350+ 条学科术语对照。</p>
+    <p class="jd yes"><b>对你：</b>中文刊只要中文摘要，暂时用不上。但哪天要投英文刊，直接说"用术语表翻我的摘要"就行，不用装新的。</p>
+  </div>
+
+  <div class="warn">
+    <b>投稿这件事的底线：</b>投稿本身免费，官网邮箱直投不经过中介。任何"包发核心""先交版面费占版面"的都别碰。<b>工具只能帮你把稿子写好，不能帮你把假刊变真刊。</b>
+  </div>
+</div>
+
+<!-- 5 -->
+<div class="card" id="s5">
+  <h2><span class="no">5</span>换设备怎么装：三步</h2>
+  <p class="hint">把这个网址收藏好。换新电脑、换 AI 工具时，照下面做。</p>
+
+  <div class="tagline">第一步：把这一句贴给新 AI（最省事）</div>
+  <div class="cmd"><code>帮我安装 GitHub 上的 humanities-thesis-skill： https://github.com/ganzhi-black/humanities-thesis-skill</code><button class="btn" data-cp="帮我安装 GitHub 上的 humanities-thesis-skill： https://github.com/ganzhi-black/humanities-thesis-skill">复制</button></div>
+  <div class="cpmsg"></div>
+  <p class="bd" style="font-size:11.5px;line-height:1.7;color:var(--ink2);margin:6px 0 0">大部分 AI 会自己读 SKILL.md 并装好。装完让它跑一次 <code>python3 scripts/review.py 你的论文.md</code> 验证。</p>
+
+  <div class="tagline">第二步：需要命令行时，复制整段</div>
+  <div class="cmd"><code>git clone https://github.com/ganzhi-black/humanities-thesis-skill.git &amp;&amp; cd humanities-thesis-skill &amp;&amp; pip install -r requirements.txt</code><button class="btn" data-cp="git clone https://github.com/ganzhi-black/humanities-thesis-skill.git &amp;&amp; cd humanities-thesis-skill &amp;&amp; pip install -r requirements.txt">复制</button></div>
+  <div class="cpmsg"></div>
+
+  <div class="tagline">第三步：验证装好了没有</div>
+  <div class="cmd"><code>python3 scripts/search.py '欣赏评述 美术' --sources openalex --limit 3</code><button class="btn" data-cp="python3 scripts/search.py '欣赏评述 美术' --sources openalex --limit 3">复制</button></div>
+  <div class="cpmsg"></div>
+
+  <div class="note">
+    <b>一个坑先说在前面：</b>这个仓库原版的脚本导入路径有 bug（<code>dedupe / rank / render_text</code> 没导入），新装后第一次跑可能报错。<b>把这页第 6 节的修复命令也一起贴过去</b>，或让它自己改：把 <code>from schema import</code> 改成 <code>from lib.schema import</code>，并在 search.py 补三行 import。
+  </div>
+</div>
+
+<!-- 6 -->
+<div class="card" id="s6">
+  <h2><span class="no">6</span>给你的组合：装这三个就够</h2>
+  <p class="hint">不是越多越好。装太多，AI 不知道该用哪个，反而乱。</p>
+  <table class="tw">
+    <tr><th>优先级</th><th>装什么</th><th>什么时候用</th></tr>
+    <tr><td><b>必装</b></td><td>humanities-thesis</td><td>写论文、改申报书、查文献真假——<b>天天用</b></td></tr>
+    <tr><td><b>建议加</b></td><td>ARS reviewer</td><td>投稿前让"魔鬼代言人"审一遍</td></tr>
+    <tr><td><b>可选</b></td><td>design-judge</td><td>整理学生比赛申报材料时参考</td></tr>
+    <tr><td><b>不装</b></td><td>Kaggle、Nature、sci-select</td><td>跟你的场景无关</td></tr>
+  </table>
+
+  <div class="tagline">修 bug 的补丁（新设备装完必做）</div>
+  <div class="cmd"><code>grep -rl "^from schema import" scripts | xargs -r sed -i 's/from schema import/from lib.schema import/g'; grep -q "from lib.dedupe import" scripts/search.py || sed -i "/from lib.query import/a from lib.dedupe import dedupe\nfrom lib.score import rank\nfrom lib.render import render_text" scripts/search.py</code><button class="btn" data-cp="grep -rl '^from schema import' scripts | xargs -r sed -i 's/from schema import/from lib.schema import/g'; grep -q 'from lib.dedupe import' scripts/search.py || sed -i '/from lib.query import/a from lib.dedupe import dedupe\nfrom lib.score import rank\nfrom lib.render import render_text' scripts/search.py">复制</button></div>
+  <div class="cpmsg"></div>
+
+  <div class="ok">
+    <b>最后一句实话：</b>这些工具再厉害，也只是"帮你把话写对、把文献查真"。<b>你真正缺的不是工具，是那 4 条区级获奖之外的东西——一篇发表论文、一个结题课题。</b>工具帮你把它们做出来，但得你动笔。工具清单就写在这一页，换设备照着装，不用再问我。
+  </div>
+</div>
+
+<div class="foot">
+科研工具箱 · 版本 v182 · 2026-12-06<br>
+星数来自 GitHub shields 实时接口，会随时间变化。安装命令请以各仓库 README 为准。<br>
+本页只列公开工具的安装方法，不含任何账号或凭证。
+</div>
+
+</main>
+<script>
+(function(){
+  var bs=document.querySelectorAll('.btn[data-cp]');
+  [].forEach.call(bs,function(b){
+    b.addEventListener('click',function(){
+      var t=b.getAttribute('data-cp'), box=b.closest('.tc')||b.closest('.card'), m=box?box.querySelector('.cpmsg'):null;
+      function ok(){if(m){m.textContent='已复制，贴给新 AI 即可 ✓';setTimeout(function(){m.textContent='';},2600);}}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok).catch(fb);}else fb();
+      function fb(){var x=document.createElement('textarea');x.value=t;x.style.position='fixed';x.style.opacity='0';document.body.appendChild(x);x.select();try{document.execCommand('copy');ok();}catch(e){if(m)m.textContent='复制失败，请长按选择';}document.body.removeChild(x);}
+    });
+  });
+})();
+</script>
+</body>
+</html>
