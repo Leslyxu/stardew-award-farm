@@ -216,6 +216,37 @@ td b{font-weight:900}
   </div>
 </div>
 
+<!-- 新国标模板 -->
+<div class="card" id="gb2025">
+  <h2><span class="no">*</span>新国标格式模板（GB/T 7714-2025 · 可直接抄）</h2>
+  <p class="hint">2026-07-01 起实施。下面是你写美术教学论文会用到的几种，<b>点复制→把尖括号里的内容换成你的</b>。投稿前先确认期刊用哪一版。</p>
+
+  <table class="tw">
+    <tr><th>类型</th><th>2025 新格式（照这个写）</th><th>和旧版比改了啥</th></tr>
+    <tr><td><b>期刊 [J]</b></td><td>作者. 题名[J]. 刊名, 年, 卷(期): 起止页码.</td><td>作者姓名首字母大写；页码要写全</td></tr>
+    <tr><td><b>图书 [M]</b></td><td>作者. 书名[M]. 出版地: 出版社, 出版年: 页码.</td><td>旧称"专著"改叫"图书"</td></tr>
+    <tr><td><b>标准 [S]</b></td><td>标准编号, 标准名称[S]. 出版地: 出版社, 年.</td><td>课标就用这个</td></tr>
+    <tr><td><b>学位论文 [D]</b></td><td>作者. 题名[D]. 城市: 授予单位, 年.</td><td>要写授予单位所在地</td></tr>
+    <tr><td><b>网页 [EB/OL]</b></td><td>责任者. 题名[EB/OL]. (创建/修改日期)[引用日期]. 网址.</td><td>"EB"由"电子公告"改指"网站/网页"，必须写引用日期</td></tr>
+    <tr><td><b>预印本 [PP]</b></td><td>作者. 题名[PP/OL]. 平台(日期)[引用日期]. 网址.</td><td><b>新增类型</b>，旧版没有</td></tr>
+    <tr><td><b>数据集 [DS]</b></td><td>作者. 题名[DS/OL]. 版本. 平台(日期)[引用日期]. 网址.</td><td><b>新增类型</b></td></tr>
+  </table>
+
+  <div class="warn" style="margin:10px 0;font-size:12px;line-height:1.7">
+    <b>三条最容易踩的新规：</b>① 中国人名拼音<b>姓和名都首字母大写、名用全称</b>（<code>Li Jiangning</code>），不再是 <code>LI J N</code>；② 西文姓名由全大写改为首字母大写（<code>Einstein A</code>）；③ DOI 归入"永久标识符 PID"，有 PID 的电子资源可不重复写访问路径。
+  </div>
+
+  <button class="btn ghost" id="cpGB">复制空白模板（填了就能用）</button><span id="mGB" style="font-size:12px;color:#2f7d4f;font-weight:800;margin-left:8px"></span>
+  <pre id="gbTpl" style="display:none">参考文献（GB/T 7714-2025）
+
+[1] 作者. 文章题名[J]. 期刊名, 2026, 12(3): 45-52.
+[2] 作者. 书名[M]. 北京: 出版社, 2024: 88-92.
+[3] 中华人民共和国教育部. 义务教育艺术课程标准（2022年版）[S]. 北京: 北京师范大学出版社, 2022.
+[4] 作者. 文章题名[D]. 城市: 授予单位, 2023.
+[5] 责任者. 网页标题[EB/OL]. (2026-01-15)[2026-12-06]. https://网址.
+[6] 作者. 题名[PP/OL]. 平台(2025-03-03)[2026-12-06]. https://网址.</pre>
+</div>
+
 <!-- 怎么用 -->
 <div class="card" id="how">
   <h2><span class="no">3</span>交稿流程：把它当最后一道关</h2>
@@ -434,6 +465,16 @@ td b{font-weight:900}
       b.classList.add('on');filt=b.getAttribute('data-f');render();
     });
   });
+  (function(){
+    var b=document.getElementById('cpGB'); if(!b) return;
+    b.addEventListener('click',function(){
+      var t=document.getElementById('gbTpl').textContent;
+      function done(){var m=document.getElementById('mGB');m.textContent='已复制 ✓ 粘贴到 Word 里填';setTimeout(function(){m.textContent=''},2400);}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(fb)}else fb();
+      function fb(){var x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(x)}
+    });
+  })();
+
   document.getElementById('copyReport').addEventListener('click',function(){
     var rep='论文硬闸门检查报告（'+new Date().toLocaleString('zh-CN')+'）\n得分 '+document.getElementById('score').textContent+'\n';
     ISSUES.forEach(function(x){rep+='['+x.rule+'/'+x.sev+'] '+(x.line?'第'+x.line+'行 ':'')+x.msg+'\n'+(x.sug?'  → '+x.sug+'\n':'');});

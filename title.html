@@ -103,6 +103,7 @@ h1{font-size:23px;line-height:1.3;margin:6px 0 6px}
 @media (max-width:420px){
  h1{font-size:20px}
  .meters{grid-template-columns:1fr}
+ #gates{grid-template-columns:1fr!important}
  .links{grid-template-columns:1fr}
 }
 </style>
@@ -252,6 +253,12 @@ h1{font-size:23px;line-height:1.3;margin:6px 0 6px}
     ③ <b>继续教育</b>：按《广东省专业技术人员继续教育条例》完成年度学习任务，<b>系统里可查</b>才算数，截图不算。<br>
     <span style="color:#a2462a">这三条是资格线，先自查；下面八项是竞争分。来自知乎/头条的"学时具体数字"以省继续教育系统为准，别信中介。</span>
   </div>
+  <div class="meters" id="gates" style="grid-template-columns:repeat(3,1fr);margin:0 0 12px">
+    <div class="mt" data-g="g1"><div class="n">① 班主任年限</div><div class="d">8年+任现职3年 ✓</div></div>
+    <div class="mt" data-g="g2"><div class="n">② 农村/薄弱任教</div><div class="d">城镇教师满1年 ✓</div></div>
+    <div class="mt" data-g="g3"><div class="n">③ 继续教育</div><div class="d">系统里查得到 ✓</div></div>
+  </div>
+  <div class="sum" id="gateSum" style="font-size:12px">点上方三条自查资格线——三条全亮才有申报资格。</div>
 
   <div class="meters" id="meters">
     <div class="mt" data-m="m1"><div class="n">学历达标</div><div class="d">本科及以上</div></div>
@@ -314,6 +321,25 @@ h1{font-size:23px;line-height:1.3;margin:6px 0 6px}
     m1:'学历',m2:'任职年限',m3:'班主任年限',m4:'课时量',
     m5:'公开课',m6:'课题',m7:'正式发表论文',m8:'获奖'
   };
+  var K_G='xqx_title_gate_v1';
+  var gs=get(K_G);
+  (function(){
+    var G={g1:'班主任年限',g2:'农村/薄弱任教',g3:'继续教育'};
+    var box=document.getElementById('gateSum');
+    function rSum(){
+      var on=Object.keys(G).filter(function(k){return gs[k]});
+      box.innerHTML = on.length===3
+        ? '<span style="color:#2f7d4f;font-weight:800">✓ 三条资格线全过，可以看下面八项竞争分了。</span>'
+        : '资格线已过 <b>'+on.length+'/3</b>'+(on.length?'：'+on.map(function(k){return G[k]}).join('、'):'')+'<br><span style="color:#a8381f">还差 '+(3-on.length)+' 条——这几条不达标，八项做得再好也报不了。</span>';
+    }
+    [].forEach.call(document.querySelectorAll('[data-g]'),function(el){
+      var k=el.getAttribute('data-g');
+      if(gs[k]) el.classList.add('on');
+      el.addEventListener('click',function(){gs[k]=!gs[k];el.classList.toggle('on',!!gs[k]);set(K_G,gs);rSum();});
+    });
+    rSum();
+  })();
+
   var ms=get(K_M);
   function renderSum(){
     var on=Object.keys(M).filter(function(k){return ms[k]});
