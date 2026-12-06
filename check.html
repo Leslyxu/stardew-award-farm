@@ -333,7 +333,7 @@ td b{font-weight:900}
     lines.forEach(function(line,i){
       if(!/^\s*\[\d+\]/.test(line)) return;
       // ① 旧版拼音姓名全大写：姓氏全大写 + 名首字母大写且缩写，如 LI Jiangning / LI J N / ZHANG San
-      if(/[A-Z]{2,}[\s,，]|[A-Z]\s+[A-Z]\s*[.,，]/.test(line) && /[A-Z]{2}/.test(line))
+      if(/[A-Z]{2,}\s+[A-Z][a-z]+|[A-Z]{2,}\s+[A-Z]\s+[A-Z]\b/.test(line))
         add('F-04','info','出现全大写拼音姓名——2025 新国标改为首字母大写',i+1,line,'GB/T 7714-2025：姓和名均首字母大写，名宜用全称，如 Li Jiangning（旧版 LI J N）');
       // ② 预印本/数据集未标 [PP]/[DS]
       if(/(arxiv|biorxiv|medrxiv|ssrn|researchgate|zenodo|figshare|osf\.io|预印本|数据集)/i.test(line) && !/\[(PP|DS)(\/OL)?\]/.test(line))
