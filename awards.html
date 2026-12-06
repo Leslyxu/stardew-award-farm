@@ -126,7 +126,7 @@ textarea{resize:vertical;min-height:52px}
   <p style="font-size:11.5px;color:#8a2f18;line-height:1.65;margin:8px 0 0;background:#fff6f2;border:1.5px solid #c96a45;border-radius:8px;padding:8px 10px"><b>时间区间要按申报轮次看：</b>上面 2025.7.1—2026.6.30 是<b>上一轮（已交）</b>的口子。你下一次申报（2027 年上半年）大概率对应 <b>2026.7.1—2027.6.30</b>——<b>2026 年 9 月以后拿的证书正好落在下一轮，别填进已交那张表</b>。具体截止日等科研处新通知，别自己想当然。</p>
   <table class="tbl"><tr><th style="width:22px">#</th><th>规则</th><th>怎么做</th></tr>
   <tr><td>1</td><td><b>只认"各级教育行政部门落款"的证书</b></td><td>主办方写"教育局/教科院/教育厅/教育部"才算。<b>协会、报社、公司、组委会发的，不算</b>——这一条直接决定哪些奖值得报</td></tr>
-  <tr><td>2</td><td><b>时间区间 2025.7.1—2026.6.30</b></td><td>超出的不是作废，是<b>挪到下学年报</b>。所以证书日期一定要看清楚</td></tr>
+  <tr><td>2</td><td><b>按申报轮次算区间</b>：上一轮 2025.7.1—2026.6.30（已交）；本轮预计 2026.7.1—2027.6.30</td><td>超出的不是作废，是<b>挪到下一轮报</b>。所以证书日期一定要看清楚，别把 9 月以后的证书填进已交那张表</td></tr>
   <tr><td>3</td><td><b>必须附奖状或证书佐证</b></td><td>没有证书照片 = 不予认定。拿到证书<b>当天拍照</b>，别等学期末</td></tr></table>
   <p style="font-size:11.5px;color:#8a2f18;line-height:1.65;margin:8px 0 0"><b>对照你现在的奖：</b>台账里凡是"宝安区教育科学研究院"落款的本人获奖，<b>都符合第 1 条</b>；指导奖里"希望颂（全国青少年书画艺术大展组委会）""学院杯（中国美院社会美育学院）"等<b>落款不是教育行政部门，绩效可能不认</b>——报之前先问科研处确认。</p>
 </div>
@@ -212,6 +212,7 @@ textarea{resize:vertical;min-height:52px}
 
   <div class="row">
     <button class="btn" id="addBtn">存进台账</button>
+    <button class="btn w sm" id="cancelBtn" hidden>取消修改</button>
     <button class="btn w sm" id="demoBtn">填一条示例</button>
   </div>
   <div class="row"><div class="tip" id="editTip">现在可以连续录，录完一条表单自动清空。</div></div>
@@ -290,9 +291,11 @@ textarea{resize:vertical;min-height:52px}
   var LEVEL_NAME={'国':'国家级','省':'省级','市':'市级','区':'区级','校':'校级'};
 
   function termStart(){
-    // 学期口径：9 月 1 日 - 次年 2 月底
-    var d=new Date(), y=d.getFullYear();
-    return (d.getMonth()+1)>=9 ? y+'-09-01' : y+'-02-28';
+    // 学期口径：上学期 9/1—次年 2 月；下学期 2/1—7 月。返回"当前所处学期的起点"，避免出现未来日期
+    var d=new Date(), y=d.getFullYear(), m=d.getMonth()+1;
+    if(m>=9) return y+'-09-01';
+    if(m<=1) return (y-1)+'-09-01';
+    return y+'-02-01';
   }
 
   function render(){
@@ -359,9 +362,11 @@ textarea{resize:vertical;min-height:52px}
     $('f-date').value=today();
     editId=null;
     $('addBtn').textContent='存进台账';
+    if($('cancelBtn')) $('cancelBtn').hidden=true;
     $('editTip').textContent='现在可以连续录，录完一条表单自动清空。';
   }
 
+  if($('cancelBtn')) $('cancelBtn').addEventListener('click',function(){ clearForm(); toast('已取消，原记录没动'); });
   $('addBtn').addEventListener('click',function(){
     var contest=$('f-contest').value.trim();
     if(!contest){ toast('比赛名称至少填一下'); $('f-contest').focus(); return; }
@@ -432,7 +437,8 @@ textarea{resize:vertical;min-height:52px}
     $('f-date').value=x.date||today(); $('f-teacher').value=x.teacher||'许绮璇';
     $('f-cert').value=x.cert||''; $('f-note').value=x.note||'';
     $('addBtn').textContent='保存修改';
-    $('editTip').textContent='正在改这一条，不想改就点“存进台账”旁边空白处重新选。';
+    if($('cancelBtn')) $('cancelBtn').hidden=false;
+    $('editTip').textContent='正在修改这一条；不想改就点「取消修改」，表单会清空、原记录不动。';
     document.querySelector('.card').scrollIntoView({behavior:'smooth',block:'start'});
   });
 

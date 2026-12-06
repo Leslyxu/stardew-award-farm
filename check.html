@@ -195,21 +195,21 @@ td b{font-weight:900}
 <!-- 规则 -->
 <div class="card" id="rules">
   <h2><span class="no">2</span>它到底查什么</h2>
-  <p class="hint">21 条规则里，对你最要紧的是前 4 条。全部来自那套 skill 的规则引擎，原样搬到网页。</p>
+  <p class="hint">共 <b>12 类</b>规则，对你最要紧的是前 4 条（红标）。规则来自那套 skill 的检测引擎，按网页可跑的部分重写。</p>
   <table class="tw">
     <tr><th>编号</th><th>查什么</th><th>严重</th></tr>
     <tr><td><b>R1-01</b></td><td>"有学者指出"这类<b>模糊引用</b>，没给出处</td><td><span class="sc n">必须改</span></td></tr>
     <tr><td><b>R1-02</b></td><td>"[待补充]""[待查证]"占位符没填</td><td><span class="sc m">提示</span></td></tr>
-    <tr><td><b>R1-03</b></td><td>引用了<b>未来年份</b>（如 2028 年的文献），编造嫌疑</td><td><span class="sc n">必须改</span></td></tr>
+    <tr><td><b>R1-03</b></td><td>参考文献里出现<b>未来年份</b>（如 2028 年的文献），编造嫌疑。只查参考文献与引用格式，不误伤"2027 年申报"这类计划表述</td><td><span class="sc n">必须改</span></td></tr>
     <tr><td><b>R3-01</b></td><td>"毫无疑问""众所周知""必然"等<b>过度断言</b></td><td><span class="sc m">建议改</span></td></tr>
-    <tr><td><b>F-02</b></td><td>参考文献缺 <b>[M][J][D]</b> 类型标识</td><td><span class="sc m">建议改</span></td></tr>
-    <tr><td><b>F-04</b></td><td><b>GB/T 7714-2025 新国标</b>（2026-07-01 实施）：旧版姓名全大写 <b>LI J N</b>、只有 DOI 没 PID、缺 PP/DS 新类型</td><td><span class="sc m">2025新规</span></td></tr>
+    <tr><td><b>F-02</b></td><td>参考文献缺<b>文献类型标识</b>，含电子文献：<b>[M][J][D][C][N][S][Z]</b>，以及 <b>[EB/OL][DB/OL][J/OL][CP/DK]</b> 等带载体形式的两段式</td><td><span class="sc m">建议改</span></td></tr>
+    <tr><td><b>F-04</b></td><td><b>GB/T 7714-2025 新国标</b>（2026-07-01 实施）：旧版姓名全大写 <b>LI J N</b> 应改首字母大写；预印本/数据集未标 <b>[PP]/[DS]</b>；电子文献有 DOI/URL 却无引用日期</td><td><span class="sc m">2025新规</span></td></tr>
     <tr><td><b>F-03</b></td><td>中英文标点混用</td><td><span class="sc m">建议改</span></td></tr>
     <tr><td><b>S-01</b></td><td>"说白了""笔者觉得"等<b>口语化</b>表达</td><td><span class="sc m">建议改</span></td></tr>
     <tr><td><b>S-02</b></td><td>自称混乱：一段里"笔者/本文/本研究/我"混着用</td><td><span class="sc m">建议改</span></td></tr>
     <tr><td><b>ST-01</b></td><td>缺摘要、关键词或参考文献</td><td><span class="sc m">提示</span></td></tr>
     <tr><td><b>L-01</b></td><td>连续多句<b>缺论证连接</b>（罗列无递进）</td><td><span class="sc m">建议改</span></td></tr>
-    <tr><td><b>+ 11 条</b></td><td>标题编号、术语一致、引文后分析、强度词论据等</td><td>—</td></tr>
+    <tr><td><b>L-02</b></td><td><b>强度词缺论据</b>：写"很/非常/极其"却没有数字或证据跟上</td><td><span class="sc m">建议改</span></td></tr>
   </table>
   <div class="note">
     <b>2026 年新国标提醒：</b>参考文献已从 GB/T 7714-2015 升级为 <b>GB/T 7714-2025</b>（2026-07-01 实施）——姓名由全大写改为首字母大写、DOI 统一归入"永久标识符 PID"、新增预印本[PP]/数据集[DS]等类型。投稿前先问编辑部用的是哪一版。<br><b>它查不了什么：</b>① 文献<b>是不是真的存在</b>——这个只有知网能确认，本页只查"像不像编的"；② 数据真不真；③ 观点对不对。<b>工具挡的是低级错误，学术判断还得你自己来。</b>
@@ -268,8 +268,8 @@ td b{font-weight:900}
 </div>
 
 <div class="foot">
-论文硬闸门 · 版本 v188 · 2026-12-06<br>
-规则移植自 humanities-thesis-skill 的 review_rules.py（21 条），全部在浏览器本地执行，不上传任何内容。<br>
+论文硬闸门 · 版本 v190 · 2026-12-06<br>
+规则移植自 humanities-thesis-skill 的 review_rules.py（原库 21 条），本页实现了其中<b>能在浏览器本地跑的 12 类</b>；全部在本地执行，内容不上传。<br>
 检查结果仅供参考，文献真伪请以知网等官方数据库为准。
 </div>
 
@@ -289,15 +289,24 @@ td b{font-weight:900}
     // R1-01 模糊引用 / R1-02 占位符 / R1-03 未来年份
     lines.forEach(function(line,i){
       var ln=i+1;
-      if(/(有学者|有研究者|有人|据研究)(指出|认为|发现|表明|提出)/.test(line))
-        add('R1-01','error','模糊引用：使用了「有学者指出」类表述但未给出具体文献',ln,line,'替换为具体作者名 + 出处，或删除这句');
+      // 模糊引用：有主语没出处；若同句/邻句有「（作者，年份）」则不报
+      var vagueM=/(有学者|有研究者|有人|据研究|研究表明|已有研究|相关研究|国外研究|国内研究)(指出|认为|发现|表明|提出|显示|证实)/;
+      var hasCite=/[（(][^）)]{2,40}(?:19|20)\d{2}[^）)]{0,12}[）)]/;
+      if(vagueM.test(line) && !hasCite.test(line))
+        add('R1-01','error','模糊引用：用了「有学者/研究表明」类表述但没给具体文献',ln,line,'换成「作者（年份）」或「作者等（年份）」，补上出处');
       if(/\[待补充|\[待查证|\[TODO|XX/.test(line))
         add('R1-02','info','发现待补充占位符，提交前需填具体信息',ln,line,'');
       var yrs=line.match(/(?:19|20)\d{2}\s*年?/g)||[];
-      yrs.forEach(function(y){
-        var num=parseInt(y.replace(/\D/g,''));
-        if(num>YEAR) add('R1-03','error','引用年份 '+num+' 超过当前年份（'+YEAR+'），可能编造',ln,line,'核对年份，未来年份的文献不存在');
-      });
+      // 只在"参考文献条目"或"引用格式年份"里查未来年份，避免误伤"2027 年申报""2028 年结题"这类计划表述
+      var isRef=/^\s*\[\d+\]/.test(line);
+      var isCite=/(?:[（(]\s*(?:19|20)\d{2}\s*[)）])|(?:[,，]\s*(?:19|20)\d{2}\s*[.．])/.test(line);
+      var isPlan=/(申报|评审|计划|预计|拟|将于|截至|结题|实施|完成|开设|开展|申报前|明年|后年|本年|计划表|进度)/.test(line);
+      if(isRef||(isCite&&!isPlan)){
+        yrs.forEach(function(y){
+          var num=parseInt(y.replace(/\D/g,''));
+          if(num>YEAR) add('R1-03','error','参考文献年份 '+num+' 超过当前年份（'+YEAR+'），文献不可能已出版',ln,line,'核对年份；若是计划/进度中的年份，请移到正文而非参考文献行');
+        });
+      }
     });
 
     // R3-01 过度断言
@@ -309,23 +318,29 @@ td b{font-weight:900}
       abs.forEach(function(p){ if(line.indexOf(p[0])>=0) add('R3-01','warning','过度断言：「'+p[0]+'」',i+1,line,p[1]); });
     });
 
-    // F-02 参考文献缺类型标识
-    lines.forEach(function(line,i){
-      if(/^\s*\[\d+\]/.test(line) && /参考文献/.test(text)===false){return;}
-      if(/^\s*\[\d+\]/.test(line) && !/\[[MJDKSRCZ]\]/.test(line) && /[．.]/.test(line))
-        add('F-02','warning','参考文献条目可能缺文献类型标识 [M][J][D]',i+1,line,'按 GB/T 7714-2025 补类型标识，如 [J] 期刊 [M] 专著');
-    });
-
-    // F-04 GB/T 7714-2025 新国标提示（2026-07-01 实施）
+    // F-02 参考文献缺类型标识（含电子文献 [EB/OL][DB/OL][J/OL] 等）
+    var TYPE_RE=/\[(?:M|J|D|C|N|P|A|G|Z|S|R|K|EB|DB|CP|DS|PP)(?:\/(?:OL|CD|MT|DK))?\]/;
     lines.forEach(function(line,i){
       if(!/^\s*\[\d+\]/.test(line)) return;
-      // 旧版拼音姓名全大写：姓氏全大写 + 名首字母大写且缩写，如 LI Jiangning / LI J N / ZHANG San
+      // 判定是不是文献条目：全文有"参考文献"标题，或该行本身带出版/期刊特征
+      var looksRef=/参考文献/.test(text)||/(出版社|学报|期刊|杂志|Press|University|DOI|https?:\/\/)/i.test(line);
+      if(!looksRef) return;
+      if(!TYPE_RE.test(line) && /[．.]/.test(line))
+        add('F-02','warning','参考文献条目缺文献类型标识',i+1,line,'补标识：图书[M] 期刊[J] 学位论文[D] 会议[C] 报纸[N] 标准[S] 电子文献[EB/OL] 数据集[DS] 预印本[PP]');
+    });
+
+    // F-04 GB/T 7714-2025 新国标（2026-07-01 实施）
+    lines.forEach(function(line,i){
+      if(!/^\s*\[\d+\]/.test(line)) return;
+      // ① 旧版拼音姓名全大写：姓氏全大写 + 名首字母大写且缩写，如 LI Jiangning / LI J N / ZHANG San
       if(/[A-Z]{2,}[\s,，]|[A-Z]\s+[A-Z]\s*[.,，]/.test(line) && /[A-Z]{2}/.test(line))
         add('F-04','info','出现全大写拼音姓名——2025 新国标改为首字母大写',i+1,line,'GB/T 7714-2025：姓和名均首字母大写，名宜用全称，如 Li Jiangning（旧版 LI J N）');
-      // 用汉语拼音著录的中国人名（常见 [J] 中文刊里的英文作者）——仅当整行含 mdash 与 [J]
-      if(/\[J\]/.test(line) && /[A-Z]{2,}/.test(line) && !/https?:/.test(line)){
-        // 避免重复报：仅 info 级别，交给上面规则
-      }
+      // ② 预印本/数据集未标 [PP]/[DS]
+      if(/(arxiv|biorxiv|medrxiv|ssrn|researchgate|zenodo|figshare|osf\.io|预印本|数据集)/i.test(line) && !/\[(PP|DS)(\/OL)?\]/.test(line))
+        add('F-04','info','疑似预印本/数据集文献，未标 [PP] 或 [DS]',i+1,line,'2025 新国标新增：预印本用 [PP]，数据集用 [DS]');
+      // ③ 电子文献有 DOI/URL 却无引用日期
+      if(/(doi|https?:\/\/|www\.)/i.test(line) && !/(?:\[\d{4}-\d{2}-\d{2}\]|\(\d{4}-\d{2}-\d{2}\))/.test(line) && !/\[(?:M|J|D|C|N|S|Z)\]/.test(line))
+        add('F-04','info','电子文献缺引用日期（[YYYY-MM-DD]）',i+1,line,'GB/T 7714：电子资源需「(更新或修改日期)[引用日期]」，如 (2024-03-01)[2026-05-10]');
     });
 
     // F-03 中英标点混用（句子里同时出现中英文逗号且中英混排）
@@ -404,7 +419,7 @@ td b{font-weight:900}
         txt.value='摘要：本文研究美术教学。\n\n一、问题的提出\n有学者指出，视觉素养很重要。众所周知，美育是教育的重要组成部分。2028年的研究表明，该方法极其有效，可以完全解决问题。\n\n我认为这个方法好，笔者觉得也不错，本研究也支持这一观点。说白了就是挺好。';
         updateCnt(); runCheck();
       }else if(k==='good'){
-        txt.value='摘要：本研究以某初中八年级 96 名学生为对象，采用行动研究法，检验四级评述支架的效果。结果显示，达到分析层级的学生比例由 24.0% 提升至 58.3%。\n\n关键词：欣赏评述；视觉素养；学习支架\n\n一、问题的提出\n《义务教育艺术课程标准（2022年版）》提出学生应能对美术作品进行观察、描述和分析。但笔者在前测中发现，仅 24.0% 的学生能作出形式分析。\n\n参考文献\n[1] 中华人民共和国教育部. 义务教育艺术课程标准（2022年版）[S]. 北京: 北京师范大学出版社, 2022.\n[2] 申灵灵. 澳大利亚的"ShowMe"视觉素养评价框架述评[J]. 上海教育科研, 2012.';
+        txt.value='摘要：本研究以某初中八年级 96 名学生为对象，采用行动研究法，检验四级评述支架的效果。结果显示，达到分析层级的学生比例由 24.0% 提升至 58.3%。\n\n关键词：欣赏评述；视觉素养；学习支架\n\n一、问题的提出\n《义务教育艺术课程标准（2022年版）》提出学生应能对美术作品进行观察、描述和分析。但笔者在前测中发现，仅 24.0% 的学生能作出形式分析。\n\n参考文献\n[1] 中华人民共和国教育部. 义务教育艺术课程标准（2022年版）[S]. 北京: 北京师范大学出版社, 2022.\n[2] 中共中央办公厅, 国务院办公厅. 关于全面加强和改进新时代学校美育工作的意见[Z]. 2020.';
         updateCnt(); runCheck();
       }else{
         var sec=document.createElement('script');

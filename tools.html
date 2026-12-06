@@ -108,7 +108,7 @@ tr:last-child td{border-bottom:0}
 
 <div class="now">
   <h2>先回答你问的</h2>
-  <p><b class="hl">你装的那个不算热门。</b><code>humanities-thesis-skill</code> 现在 <b>988 星</b>，属于小众但对路——它是这批里<b>唯一为中文人文社科写的</b>，所以对你写美术论文最贴。</p>
+  <p><b class="hl">你装的那个不算热门。</b><code>humanities-thesis-skill</code> 现在<b>约 1 千星</b>，属于小众但对路——它是这批里<b>唯一为中文人文社科写的</b>，所以对你写美术论文最贴。</p>
   <p><b class="hl">真正热门的是另一套：</b>ARS（<code>academic-research-skills</code>）<b>约 6 万星</b>，是 GitHub 学术研究类第一名；Nature Skills <b>5.6 万星</b>排第二。但它们主要面向英文理工科顶刊，<b>不是给你写中文美术教学论文用的</b>。</p>
   <p><b class="hl">结论：</b>你现在装的那个别卸，它是主工具。下面四类我按"对你有没有用"逐个标了，<b>没用的直接写了"别装"</b>，省得你踩坑。</p>
   <p class="hl" style="color:#b23"><b>12-06 追加核查：</b>你问"是不是装错了"——<b>不是</b>。我逐字核对了上游仓库的 issue：检索脚本缺导入是公开的 <b>#3/#5</b>，中文库全废是 <b>#4</b>，报错行号一模一样，PR 至今没合并、作者没回。我打的补丁和人家的修复是同一处。<b>不是你的问题，是工具本身没修。</b>详见下方"实测"栏红框。</p>
@@ -128,7 +128,7 @@ tr:last-child td{border-bottom:0}
     <tr><td><b>ARS 学术全流程</b></td><td>约 6 万</td><td><span class="sc m">最强但偏英文</span></td></tr>
     <tr><td><b>Nature Skills</b></td><td>约 5.6 万</td><td><span class="sc n">偏理工顶刊</span></td></tr>
     <tr><td><b>design-judge 赛事</b></td><td>710</td><td><span class="sc y">比赛可用</span></td></tr>
-    <tr><td><b>humanities-thesis</b></td><td>988</td><td><span class="sc y">已装 · 最对口</span></td></tr>
+    <tr><td><b>humanities-thesis</b></td><td>约 1k</td><td><span class="sc y">已装 · 最对口</span></td></tr>
     <tr><td><b>中文经管社科期刊</b></td><td>约 1500</td><td><span class="sc m">学科不对</span></td></tr>
     <tr><td><b>academic-paper-skills</b></td><td>约 1500</td><td><span class="sc m">人文可试</span></td></tr>
     <tr><td><b>文献综述 skills</b></td><td>492</td><td><span class="sc y">可补</span></td></tr>
@@ -137,7 +137,7 @@ tr:last-child td{border-bottom:0}
     <tr><td><b>中文期刊调研</b></td><td>10</td><td><span class="sc m">太小众</span></td></tr>
   </table>
   <div class="note">
-    <b>星数不等于能用。</b>6 万星的 ARS 强在英文论文流水线、同行评审模拟；988 星的 humanities 强在中文文献防编造、术语表和 21 条文本检查。<b>你写的是中文美术教学论文，后者天天用得上，前者偶尔用。</b>
+    <b>星数不等于能用。</b>6 万星的 ARS 强在英文论文流水线、同行评审模拟；千星级的 humanities 强在中文文献防编造、术语表和 21 条文本检查。<b>你写的是中文美术教学论文，后者天天用得上，前者偶尔用。</b>
   </div>
 </div>
 
@@ -150,7 +150,7 @@ tr:last-child td{border-bottom:0}
     <tr><th>功能</th><th>宣传</th><th>实测</th><th>对你</th></tr>
     <tr><td><b>防编造文献</b></td><td>R1 硬规则</td><td><b>实打实抓到 4 条我凭印象编的假文献</b>，逼我换成真实检索的条目</td><td><span class="sc y">4/5 最有用</span></td></tr>
     <tr><td><b>文本质检</b></td><td>21 条规则、6 维度</td><td>能跑。抓到"笔者/本研究"自称混用、参考文献格式缺标识；误报：把表格罗列当"缺论证连接"</td><td><span class="sc y">3.5/5 有用</span></td></tr>
-    <tr><td><b>文献检索</b></td><td>8 个数据库</td><td><b>8 个里只有 2 个真能用</b>（openalex、crossref，还都是英文库）。中文的：知网返回 0、万方 0、国家哲社 404、核心/CORE 限流</td><td><span class="sc n">1/5 基本没用</span></td></tr>
+    <tr><td><b>文献检索</b></td><td>8 个数据库</td><td><b>8 个里只有 2 个真能用</b>（openalex、crossref，还都是英文库）。中文的：知网<b>没配 key</b>（不是库里没有）、万方 0 条、国家哲社 404、CORE 时好时坏（限流）</td><td><span class="sc n">1/5 基本没用</span></td></tr>
     <tr><td><b>脚本稳定性</b></td><td>开箱即用</td><td><b>装完直接报错</b>——缺 4 处导入。我修了才跑得动（补丁在下面第 6 节）</td><td><span class="sc n">2/5 要打补丁</span></td></tr>
     <tr><td><b>术语表</b></td><td>350+ 条、19 学科</td><td>中文人文社科术语，文学历史哲学为主，<b>美术教育用得上的没几条</b></td><td><span class="sc m">2/5 一般</span></td></tr>
   </table>
@@ -167,7 +167,7 @@ tr:last-child td{border-bottom:0}
   <div class="note" style="border-color:#c66;background:#fff4f4">
     <b>"是不是我装错了？"——查了，没有装错。</b>我按报错去翻了原仓库的公开 issue，别人早在 2026 年就报了，一字不差：<br>
     <b>① 脚本崩溃：</b><a href="https://github.com/ganzhi-black/humanities-thesis-skill/issues/3" target="_blank" rel="noopener">issue #3</a> + <a href="https://github.com/ganzhi-black/humanities-thesis-skill/issues/5" target="_blank" rel="noopener">PR #5</a>——<code>search.py</code> 缺 <code>dedupe/rank/render_*</code> 导入，报错行号 168 和我遇到的一样；<code>lib/</code> 内部扁平导入也要补 <code>sys.path</code>。<b>PR #5 至今开放、没合并，作者没回复。</b>我给的补丁就是照它修的。<br>
-    <b>② 中文库全是空的：</b><a href="https://github.com/ganzhi-black/humanities-thesis-skill/issues/4" target="_blank" rel="noopener">issue #4</a>——另一个用户实测：OpenAlex/CrossRef/CORE 正常，但哲社 <b>404</b>、万方 <b>0 条</b>、Google Scholar <b>0 条</b>、知网要 key。跟我测的一模一样。<br>
+    <b>② 中文库全是空的：</b><a href="https://github.com/ganzhi-black/humanities-thesis-skill/issues/4" target="_blank" rel="noopener">issue #4</a>——另一个用户实测：OpenAlex/CrossRef/CORE 正常，但哲社 <b>404</b>、万方 <b>0 条</b>、Google Scholar <b>0 条</b>、知网要 key。跟我测的基本一样，只有 CORE 我这边被限流、他那边正常——属于免费额度问题，换个时段能通。<br>
     <b>结论：</b>这是工具的已知缺陷，不是你操作问题。<b>所以中文文献检索这一项，谁装都一样废——别再指望它查中文，查知网还得靠你自己。</b>它的价值只在"防编造 + 改稿"，这两项今天又实测了一次（见下）。
   </div>
 </div>
@@ -233,7 +233,7 @@ tr:last-child td{border-bottom:0}
   <p class="hint">这一类最多，也最值得装。按你的论文类型排了先后。</p>
 
   <div class="tc top1">
-    <div class="th"><b>humanities-thesis-skill</b><span class="star">★ 988</span><span class="sc y">已装 · 主工具</span></div>
+    <div class="th"><b>humanities-thesis-skill</b><span class="star">★ 约 1k</span><span class="sc y">已装 · 主工具</span></div>
     <p class="bd">中文人文社科全流程：选题三轮提问、理论框架、21 条文本评估（防编造文献、自称统一、论证连接）、350+ 术语对照、文献五层拆解。你那两篇成品就是用它查出假参考文献的。</p>
     <p class="jd yes"><b>对你：</b>最对口。写中文美术教学论文、改论文、查文献真假，天天用。已装在本地，<b>不用再装</b>。</p>
     <div class="cmd"><code>git clone https://github.com/ganzhi-black/humanities-thesis-skill.git</code><button class="btn" data-cp="git clone https://github.com/ganzhi-black/humanities-thesis-skill.git">复制</button></div>
@@ -244,13 +244,14 @@ tr:last-child td{border-bottom:0}
     <div class="th"><b>WenyuChiou · academic-writing-skills（简中）</b><span class="star">★ 548</span><span class="sc y">12-06 新装 · 改稿神器</span></div>
     <p class="bd">今天刚装、刚实测。<b>专为中文论文写的"文稿医生"</b>：四轮审稿（论证结构／证据边界／学术表达／交付完整）、清除"在当今/综上所述/赋能"这类 AI 八股腔、<b>审稿意见回复逐条对齐</b>、一条命令体检 .docx/.tex/.md，回写 Word 时保留修订追踪、不覆盖你的排版。明确支持<b>非 IMRAD 的文科论文</b>，也只改一小段。</p>
     <p class="jd yes"><b>对你：</b>和 humanities 正好互补——<b>humanities 管"查假"，这个管"改好"</b>。你那篇成稿论文投之前，先让它清一遍套话、审一遍论证，再配 reviewer 模拟评审。<b>实测：我塞了一段满是八股腔的样稿，它精准抓出"在当今/综上所述/赋能"三处</b>，开箱即用（补齐 scripts 目录后），语法零错误。这是今天最值得加的一个。</p>
-    <div class="cmd"><code>npx skills add WenyuChiou/academic-writing-skills --skill academic-writing-skills-zh-cn paper-review-zh-cn</code><button class="btn" data-cp="npx skills add WenyuChiou/academic-writing-skills --skill academic-writing-skills-zh-cn paper-review-zh-cn">复制</button></div>
+    <div class="cmd"><code>claude plugin marketplace add WenyuChiou/academic-writing-skills</code><button class="btn" data-cp="claude plugin marketplace add WenyuChiou/academic-writing-skills">复制</button></div>
+    <p style="font-size:11px;color:var(--ink3);margin:4px 0 0">上游 README 用的是 marketplace 装法；若你所在环境只有 skills CLI，再试 <code>npx skills add WenyuChiou/academic-writing-skills</code>。两条都以仓库当前 README 为准。</p>
     <div class="cpmsg"></div>
   </div>
 
   <div class="tc">
     <div class="th"><b>ARS · academic-paper</b><span class="star">★ 约 6 万</span><span class="sc m">高配可选</span></div>
-    <p class="bd">12 个智能体写作流水线，10 种模式：全文起草、大纲、修改辅导、摘要、文献综述、引文核查、AI 使用披露声明；5 种引文格式，能出 LaTeX / DOCX / PDF。</p>
+    <p class="bd">12 个智能体写作流水线，<b>11 种模式</b>（最常用 7 种：全文起草、大纲、修改辅导、摘要、文献综述、引文核查、AI 使用披露声明）；5 种引文格式，能出 LaTeX / DOCX / PDF。</p>
     <p class="jd half"><b>对你：</b>功能最强但偏英文顶刊。你若以后要写英文稿或投国外期刊，再装；现在写中文教学论文，用 humanities 那个就够。<b>装了反而会被它的 LaTeX 流程带偏。</b></p>
     <div class="cmd"><code>npx skills add Imbad0202/academic-research-skills --skill academic-paper</code><button class="btn" data-cp="npx skills add Imbad0202/academic-research-skills --skill academic-paper">复制</button></div>
     <div class="cpmsg"></div>
@@ -404,7 +405,7 @@ tr:last-child td{border-bottom:0}
 </div>
 
 <div class="foot">
-科研工具箱 · 版本 v188 · 2026-12-06<br>
+科研工具箱 · 版本 v190 · 2026-12-06<br>
 星数来自 GitHub shields 实时接口，会随时间变化。安装命令请以各仓库 README 为准。<br>
 本页只列公开工具的安装方法，不含任何账号或凭证。
 </div>
