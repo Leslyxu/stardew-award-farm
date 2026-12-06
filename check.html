@@ -203,6 +203,7 @@ td b{font-weight:900}
     <tr><td><b>R1-03</b></td><td>引用了<b>未来年份</b>（如 2028 年的文献），编造嫌疑</td><td><span class="sc n">必须改</span></td></tr>
     <tr><td><b>R3-01</b></td><td>"毫无疑问""众所周知""必然"等<b>过度断言</b></td><td><span class="sc m">建议改</span></td></tr>
     <tr><td><b>F-02</b></td><td>参考文献缺 <b>[M][J][D]</b> 类型标识</td><td><span class="sc m">建议改</span></td></tr>
+    <tr><td><b>F-04</b></td><td><b>GB/T 7714-2025 新国标</b>（2026-07-01 实施）：旧版姓名全大写 <b>LI J N</b>、只有 DOI 没 PID、缺 PP/DS 新类型</td><td><span class="sc m">2025新规</span></td></tr>
     <tr><td><b>F-03</b></td><td>中英文标点混用</td><td><span class="sc m">建议改</span></td></tr>
     <tr><td><b>S-01</b></td><td>"说白了""笔者觉得"等<b>口语化</b>表达</td><td><span class="sc m">建议改</span></td></tr>
     <tr><td><b>S-02</b></td><td>自称混乱：一段里"笔者/本文/本研究/我"混着用</td><td><span class="sc m">建议改</span></td></tr>
@@ -211,7 +212,7 @@ td b{font-weight:900}
     <tr><td><b>+ 11 条</b></td><td>标题编号、术语一致、引文后分析、强度词论据等</td><td>—</td></tr>
   </table>
   <div class="note">
-    <b>它查不了什么：</b>① 文献<b>是不是真的存在</b>——这个只有知网能确认，本页只查"像不像编的"；② 数据真不真；③ 观点对不对。<b>工具挡的是低级错误，学术判断还得你自己来。</b>
+    <b>2026 年新国标提醒：</b>参考文献已从 GB/T 7714-2015 升级为 <b>GB/T 7714-2025</b>（2026-07-01 实施）——姓名由全大写改为首字母大写、DOI 统一归入"永久标识符 PID"、新增预印本[PP]/数据集[DS]等类型。投稿前先问编辑部用的是哪一版。<br><b>它查不了什么：</b>① 文献<b>是不是真的存在</b>——这个只有知网能确认，本页只查"像不像编的"；② 数据真不真；③ 观点对不对。<b>工具挡的是低级错误，学术判断还得你自己来。</b>
   </div>
 </div>
 
@@ -236,7 +237,7 @@ td b{font-weight:900}
 </div>
 
 <div class="foot">
-论文硬闸门 · 版本 v185 · 2026-12-06<br>
+论文硬闸门 · 版本 v188 · 2026-12-06<br>
 规则移植自 humanities-thesis-skill 的 review_rules.py（21 条），全部在浏览器本地执行，不上传任何内容。<br>
 检查结果仅供参考，文献真伪请以知网等官方数据库为准。
 </div>
@@ -281,7 +282,19 @@ td b{font-weight:900}
     lines.forEach(function(line,i){
       if(/^\s*\[\d+\]/.test(line) && /参考文献/.test(text)===false){return;}
       if(/^\s*\[\d+\]/.test(line) && !/\[[MJDKSRCZ]\]/.test(line) && /[．.]/.test(line))
-        add('F-02','warning','参考文献条目可能缺文献类型标识 [M][J][D]',i+1,line,'按 GB/T 7714 补类型标识，如 [J] 期刊 [M] 专著');
+        add('F-02','warning','参考文献条目可能缺文献类型标识 [M][J][D]',i+1,line,'按 GB/T 7714-2025 补类型标识，如 [J] 期刊 [M] 专著');
+    });
+
+    // F-04 GB/T 7714-2025 新国标提示（2026-07-01 实施）
+    lines.forEach(function(line,i){
+      if(!/^\s*\[\d+\]/.test(line)) return;
+      // 旧版拼音姓名全大写：姓氏全大写 + 名首字母大写且缩写，如 LI Jiangning / LI J N / ZHANG San
+      if(/[A-Z]{2,}[\s,，]|[A-Z]\s+[A-Z]\s*[.,，]/.test(line) && /[A-Z]{2}/.test(line))
+        add('F-04','info','出现全大写拼音姓名——2025 新国标改为首字母大写',i+1,line,'GB/T 7714-2025：姓和名均首字母大写，名宜用全称，如 Li Jiangning（旧版 LI J N）');
+      // 用汉语拼音著录的中国人名（常见 [J] 中文刊里的英文作者）——仅当整行含 mdash 与 [J]
+      if(/\[J\]/.test(line) && /[A-Z]{2,}/.test(line) && !/https?:/.test(line)){
+        // 避免重复报：仅 info 级别，交给上面规则
+      }
     });
 
     // F-03 中英标点混用（句子里同时出现中英文逗号且中英混排）
