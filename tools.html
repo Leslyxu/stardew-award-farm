@@ -114,7 +114,7 @@ tr:last-child td{border-bottom:0}
 </div>
 
 <div class="jump">
-  <a href="#s0">0 热度表</a><a href="#s1">1 比赛</a><a href="#s2">2 论文课题</a>
+  <a href="#s0">0 热度表</a><a href="#s05">* 实测</a><a href="#s1">1 比赛</a><a href="#s2">2 论文课题</a>
   <a href="#s3">3 杂志</a><a href="#s4">4 投稿</a><a href="#s5">5 换设备</a><a href="#s6">6 推荐组合</a>
 </div>
 
@@ -136,6 +136,30 @@ tr:last-child td{border-bottom:0}
   </table>
   <div class="note">
     <b>星数不等于能用。</b>6 万星的 ARS 强在英文论文流水线、同行评审模拟；988 星的 humanities 强在中文文献防编造、术语表和 21 条文本检查。<b>你写的是中文美术教学论文，后者天天用得上，前者偶尔用。</b>
+  </div>
+</div>
+
+<!-- 0.5 真实可用性实测 -->
+<div class="card" id="s05" style="border-color:#7fa85a">
+  <h2><span class="no">*</span>真实可用性实测（2026-12-06）</h2>
+  <p class="hint">不是看介绍，是当天把这套装上、跑了一遍、踩了坑之后的记录。<b>只对"你写中文美术教学论文"这个场景打分。</b></p>
+
+  <table class="tw">
+    <tr><th>功能</th><th>宣传</th><th>实测</th><th>对你</th></tr>
+    <tr><td><b>防编造文献</b></td><td>R1 硬规则</td><td><b>实打实抓到 4 条我凭印象编的假文献</b>，逼我换成真实检索的条目</td><td><span class="sc y">4/5 最有用</span></td></tr>
+    <tr><td><b>文本质检</b></td><td>21 条规则、6 维度</td><td>能跑。抓到"笔者/本研究"自称混用、参考文献格式缺标识；误报：把表格罗列当"缺论证连接"</td><td><span class="sc y">3.5/5 有用</span></td></tr>
+    <tr><td><b>文献检索</b></td><td>8 个数据库</td><td><b>8 个里只有 2 个真能用</b>（openalex、crossref，还都是英文库）。中文的：知网返回 0、万方 0、国家哲社 404、核心/CORE 限流</td><td><span class="sc n">1/5 基本没用</span></td></tr>
+    <tr><td><b>脚本稳定性</b></td><td>开箱即用</td><td><b>装完直接报错</b>——缺 4 处导入。我修了才跑得动（补丁在下面第 6 节）</td><td><span class="sc n">2/5 要打补丁</span></td></tr>
+    <tr><td><b>术语表</b></td><td>350+ 条、19 学科</td><td>中文人文社科术语，文学历史哲学为主，<b>美术教育用得上的没几条</b></td><td><span class="sc m">2/5 一般</span></td></tr>
+  </table>
+
+  <div class="ok">
+    <b>一句话结论：</b>把它当<b>"中文论文质检员"</b>，值，装了不亏——投稿前跑一遍，能挡住假文献和低级错误。<br>
+    把它当<b>"帮你查中文文献的工具"</b>，别指望——中文库全是摆设，<b>知网还是得你自己搜</b>，它只负责帮你分析和检查。
+  </div>
+
+  <div class="warn">
+    <b>安装后第一件事：</b>照第 6 节那段补丁修导入路径，否则 <code>search.py</code> 和 <code>review.py</code> 直接报错。这是实测踩过的，不是猜的。
   </div>
 </div>
 
@@ -314,7 +338,7 @@ tr:last-child td{border-bottom:0}
 </div>
 
 <div class="foot">
-科研工具箱 · 版本 v182 · 2026-12-06<br>
+科研工具箱 · 版本 v183 · 2026-12-06<br>
 星数来自 GitHub shields 实时接口，会随时间变化。安装命令请以各仓库 README 为准。<br>
 本页只列公开工具的安装方法，不含任何账号或凭证。
 </div>
