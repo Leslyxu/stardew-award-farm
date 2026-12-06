@@ -115,7 +115,7 @@ tr:last-child td{border-bottom:0}
 
 <div class="jump">
   <a href="#s0">0 热度表</a><a href="#s05">* 实测</a><a href="#s1">1 比赛</a><a href="#s2">2 论文课题</a>
-  <a href="#s3">3 杂志</a><a href="#s4">4 投稿</a><a href="#s5">5 换设备</a><a href="#s6">6 推荐组合</a>
+  <a href="#s3">3 杂志</a><a href="#s4">4 投稿</a><a href="#s5">5 换设备</a><a href="#s6">6 推荐组合</a><a href="check.html">→ 硬闸门</a>
 </div>
 
 <!-- 0 -->
@@ -322,11 +322,21 @@ tr:last-child td{border-bottom:0}
   <p class="hint">不是越多越好。装太多，AI 不知道该用哪个，反而乱。</p>
   <table class="tw">
     <tr><th>优先级</th><th>装什么</th><th>什么时候用</th></tr>
+    <tr><td><b>不用装</b></td><td><a href="check.html" style="font-weight:900">论文硬闸门（本网站）</a></td><td><b>打开网址就能查假引用、格式错</b>，任何设备通用，这是你真正的第一道关</td></tr>
     <tr><td><b>必装</b></td><td>humanities-thesis</td><td>写论文、改申报书、查文献真假——<b>天天用</b></td></tr>
     <tr><td><b>建议加</b></td><td>ARS reviewer</td><td>投稿前让"魔鬼代言人"审一遍</td></tr>
     <tr><td><b>可选</b></td><td>design-judge</td><td>整理学生比赛申报材料时参考</td></tr>
     <tr><td><b>不装</b></td><td>Kaggle、Nature、sci-select</td><td>跟你的场景无关</td></tr>
   </table>
+
+  <div class="ok" style="margin:10px 0">
+    <b>本机已经替你装好的（7 个，这台设备直接能用）：</b><br>
+    ① <b>humanities-thesis</b>（论文质检主工具）　② <b>literature-review</b>（补申报书研究现状）<br>
+    ③ <b>academic-deep-research</b>（苏格拉底式选题）　④ <b>academic-paper</b>（12 智能体写作）<br>
+    ⑤ <b>academic-paper-reviewer</b>（投稿前模拟评审）　⑥ <b>design-award-match</b>（赛事匹配）<br>
+    ⑦ <b>design-submission-check</b>（交稿前终检）<br>
+    <b>换设备不用重装这些——因为真正要用的质检能力已经在<a href="check.html" style="font-weight:900">论文硬闸门</a>里，打开网址就能用。</b>
+  </div>
 
   <div class="tagline">修 bug 的补丁（新设备装完必做）</div>
   <div class="cmd"><code>grep -rl "^from schema import" scripts | xargs -r sed -i 's/from schema import/from lib.schema import/g'; grep -q "from lib.dedupe import" scripts/search.py || sed -i "/from lib.query import/a from lib.dedupe import dedupe\nfrom lib.score import rank\nfrom lib.render import render_text" scripts/search.py</code><button class="btn" data-cp="grep -rl '^from schema import' scripts | xargs -r sed -i 's/from schema import/from lib.schema import/g'; grep -q 'from lib.dedupe import' scripts/search.py || sed -i '/from lib.query import/a from lib.dedupe import dedupe\nfrom lib.score import rank\nfrom lib.render import render_text' scripts/search.py">复制</button></div>
@@ -338,7 +348,7 @@ tr:last-child td{border-bottom:0}
 </div>
 
 <div class="foot">
-科研工具箱 · 版本 v183 · 2026-12-06<br>
+科研工具箱 · 版本 v185 · 2026-12-06<br>
 星数来自 GitHub shields 实时接口，会随时间变化。安装命令请以各仓库 README 为准。<br>
 本页只列公开工具的安装方法，不含任何账号或凭证。
 </div>

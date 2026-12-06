@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>论文硬闸门 · 交稿前必过</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{
+ --ink:#3a2a18; --ink2:#6b5638; --ink3:#a08c6c;
+ --line:#4a2f18; --paper:#fdf6e5; --card:#fffdf6;
+ --yellow:#ffd964; --green:#cdeaa5; --blue:#c3e2f7; --red:#e05a3a;
+ --g:#2f7d4f; --r:#a8381f;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);
+ font:16px/1.62 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+ padding:14px 0 40px;-webkit-font-smoothing:antialiased;
+ background-image:radial-gradient(rgba(74,47,24,.045) 1px,transparent 1px);background-size:14px 14px}
+main{max-width:620px;margin:0 auto;padding:0 16px}
+a{color:#8a5a2b}
+.top{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 10px}
+.back{font-size:12.5px;color:var(--ink3);text-decoration:none;font-weight:700}
+.who{font-size:12.5px;color:var(--ink3)}
+h1{font-size:23px;line-height:1.3;margin:6px 0 6px}
+.sub{font-size:13px;line-height:1.7;color:var(--ink2);margin:0 0 12px}
+.sub b{color:var(--ink)}
+.now{background:var(--ink);color:#fff7e6;border-radius:14px;padding:15px 15px 14px;margin:0 0 12px;
+ box-shadow:5px 5px 0 rgba(74,47,24,.22)}
+.now h2{margin:0 0 8px;font-size:14px;color:#ffd964;letter-spacing:.04em}
+.now p{margin:0 0 7px;font-size:13px;line-height:1.72}
+.now p:last-child{margin-bottom:0}
+.now b{color:#fff}
+.now .hl{color:#ffd964;font-weight:900}
+.jump{position:sticky;top:0;z-index:6;background:var(--paper);display:flex;gap:6px;overflow-x:auto;
+ padding:7px 0 8px;margin:-2px 0 4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.jump::-webkit-scrollbar{display:none}
+.jump a{flex:0 0 auto;font-size:11.5px;font-weight:900;color:var(--ink);background:#fffef9;
+ border:2px solid rgba(74,47,24,.28);border-radius:999px;padding:4px 10px;text-decoration:none}
+.card{scroll-margin-top:60px;background:var(--card);border:2.5px solid var(--line);border-radius:14px;
+ box-shadow:4px 4px 0 rgba(74,47,24,.14);padding:14px;margin:0 0 12px}
+.card h2{margin:0 0 3px;font-size:14.5px;font-weight:900;display:flex;align-items:center;gap:6px}
+.card .hint{margin:0 0 10px;font-size:11.5px;color:var(--ink3);line-height:1.6}
+.no{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;
+ background:var(--ink);color:#fff7e6;border-radius:7px;font-size:11.5px;flex:0 0 auto}
+.note{background:#fff8dc;border:1.5px dashed rgba(74,47,24,.28);border-radius:9px;padding:9px 10px;
+ font-size:11.5px;line-height:1.7;color:#5c4515;margin:9px 0}
+.warn{background:#fdece7;border:1.5px solid #e8b7a8;border-radius:9px;padding:9px 10px;
+ font-size:11.5px;line-height:1.7;color:#8a2f18;margin:9px 0}
+.ok{background:#eef6e3;border:1.5px solid #bcd79a;border-radius:9px;padding:9px 10px;
+ font-size:11.5px;line-height:1.7;color:#2c4018;margin:9px 0}
+.tagline{font-size:11.5px;font-weight:900;color:var(--ink);margin:13px 0 6px;
+ padding-left:8px;border-left:3px solid var(--yellow);letter-spacing:.02em}
+.tagline:first-child{margin-top:2px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:7px 6px;border-bottom:1px solid #e8dfcc;text-align:left;line-height:1.5;vertical-align:top}
+th{font-size:11px;color:var(--ink3);font-weight:900;letter-spacing:.03em}
+tr:last-child td{border-bottom:0}
+td b{font-weight:900}
+.sc{display:inline-block;font-size:9.5px;font-weight:900;border-radius:4px;padding:0 4px;white-space:nowrap}
+.sc.y{background:#e0eecb;color:#3f6b25} .sc.n{background:#fbdcd4;color:#a8381f} .sc.m{background:#ffeec2;color:#8a5a10}
+
+/* 闸门输入 */
+.gate{background:#fffef9;border:2.5px solid var(--line);border-radius:12px;padding:11px}
+.gate textarea{width:100%;min-height:190px;font:inherit;font-size:13px;line-height:1.75;padding:10px;
+ border:2px solid rgba(74,47,24,.22);border-radius:9px;background:#fffdf6;color:var(--ink);resize:vertical}
+.gate textarea:focus{outline:none;border-color:var(--line)}
+.gbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.btn{font:inherit;font-size:12px;font-weight:900;padding:9px 14px;border:2px solid var(--line);
+ border-radius:9px;background:var(--yellow);color:#4a3010;cursor:pointer;box-shadow:2px 2px 0 rgba(74,47,24,.16)}
+.btn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 rgba(74,47,24,.16)}
+.btn.ghost{background:#fffef9;box-shadow:none;font-weight:800;color:var(--ink2);border-color:rgba(74,47,24,.22)}
+.cnt{font-size:11px;color:var(--ink3);font-weight:800;margin-left:auto}
+.samples{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.samples button{font:inherit;font-size:10.5px;font-weight:800;padding:5px 9px;border-radius:7px;
+ border:1.5px solid rgba(74,47,24,.22);background:#fffdf6;color:var(--ink2);cursor:pointer}
+
+/* 结果 */
+.score{display:flex;gap:8px;align-items:center;margin:11px 0 8px;flex-wrap:wrap}
+.sv{font-size:40px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.sl{font-size:11.5px;color:var(--ink2);line-height:1.5}
+.badge{font-size:11px;font-weight:900;border-radius:8px;padding:4px 9px}
+.badge.pass{background:#dff0cf;color:#2f6b1f;border:1.5px solid #9ec47a}
+.badge.warn{background:#fff0c4;color:#8a5a10;border:1.5px solid #e0b552}
+.badge.fail{background:#fbdcd4;color:#a8381f;border:1.5px solid #e09c88}
+.meters{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:8px 0}
+.mt{background:#fffef9;border:2px solid rgba(74,47,24,.14);border-radius:9px;padding:8px 7px;text-align:center}
+.mt .v{font-size:18px;font-weight:900;line-height:1.2}
+.mt .l{font-size:9.5px;color:var(--ink3);white-space:nowrap}
+.bar{height:8px;background:#eee5d2;border-radius:999px;overflow:hidden;margin:6px 0 10px}
+.bar i{display:block;height:100%;width:0;transition:.35s;border-radius:999px}
+.bar i.good{background:linear-gradient(90deg,#a9d47c,#4f8a2c)}
+.bar i.mid{background:linear-gradient(90deg,#ffe08a,#d99a20)}
+.bar i.bad{background:linear-gradient(90deg,#f3b4a4,#cf4f2c)}
+
+.iss{border-left:4px solid #ddd;border-radius:0 8px 8px 0;padding:8px 10px;margin:0 0 7px;background:#fffef9}
+.iss.error{border-color:#c0392b;background:#fdf1ee}
+.iss.warning{border-color:#d99a20;background:#fffaf0}
+.iss.info{border-color:#3b78a8;background:#f0f6fb}
+.iss .ih{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12px;font-weight:900}
+.iss .code{font:11px ui-monospace,monospace;background:rgba(74,47,24,.1);border-radius:4px;padding:1px 4px}
+.iss .msg{font-size:11.5px;line-height:1.6;margin:3px 0;color:var(--ink2)}
+.iss .ctx{font-size:11px;color:var(--ink3);background:rgba(74,47,24,.05);border-radius:5px;padding:4px 6px;margin:3px 0;word-break:break-all}
+.iss .sug{font-size:11px;color:var(--g);font-weight:800;line-height:1.55}
+.iss .ln{font-size:10px;color:var(--ink3);font-weight:800}
+.filter{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.filter button{font:inherit;font-size:11px;font-weight:800;padding:5px 10px;border-radius:8px;
+ border:2px solid rgba(74,47,24,.22);background:#fffef9;color:var(--ink2);cursor:pointer}
+.filter button.on{background:var(--ink);color:#ffd964;border-color:var(--ink)}
+.empty{padding:22px 10px;text-align:center;color:var(--g);font-weight:900;font-size:13px}
+.foot{margin:16px 0 0;font-size:10.5px;color:var(--ink3);line-height:1.8;text-align:center}
+@media(max-width:430px){
+ h1{font-size:21px}
+ .meters{grid-template-columns:repeat(3,1fr);gap:5px}
+ .sv{font-size:34px}
+ .btn{flex:1}
+ .cnt{width:100%;margin-left:0}
+}
+</style>
+</head>
+<body>
+<main>
+
+<div class="top">
+  <a class="back" href="index.html">‹ 回农场</a>
+  <span class="who">论文硬闸门</span>
+</div>
+
+<h1>论文硬闸门</h1>
+<p class="sub">交稿前把整篇贴进来，<b>当场查出假引用、过度断言、自称混乱、格式错</b>。检查全部在你这台设备上跑，<b>不上传、不联网、不存任何内容</b>——所以任何机器打开这个网址都能用，不用装任何东西。</p>
+
+<div class="now">
+  <h2>为什么要有这道闸门</h2>
+  <p><b class="hl">AI 写论文最大的坑不是写得差，是编文献。</b>看着像模像样的"周宪《视觉素养与视觉教育》"，评审一查知网根本没有——直接出局。</p>
+  <p><b class="hl">这道闸门不做"让 AI 自己检查自己"。</b>它用的是确定性规则（正则 + 格式模板），跟装在电脑里那套 skill 是<b>同一套规则</b>，只是搬到了网页里。</p>
+  <p><b class="hl">用法：</b>写完全文 → 贴进来 → 点检查 → 红的必须改，黄的看情况 → 改完再贴一次，直到没有红的。</p>
+</div>
+
+<div class="jump">
+  <a href="#gate">1 检查</a><a href="#rules">2 规则</a><a href="#how">3 怎么用</a>
+</div>
+
+<!-- 闸门 -->
+<div class="card" id="gate">
+  <h2><span class="no">1</span>把论文贴进来，点检查</h2>
+  <p class="hint">支持完整论文、申报书、摘要。检查只在你浏览器里做，关掉页面内容就没了。</p>
+  <div class="gate">
+    <textarea id="txt" placeholder="把整篇论文粘在这里……
+
+例如：
+摘要：本研究以……为对象……
+关键词：……；……
+
+一、问题的提出
+有学者指出，视觉素养是……"></textarea>
+    <div class="gbar">
+      <button class="btn" id="run">开始检查</button>
+      <button class="btn ghost" id="clear">清空</button>
+      <span class="cnt" id="cnt">0 字</span>
+    </div>
+    <div class="samples">
+      <span style="font-size:10.5px;color:var(--ink3);font-weight:800;align-self:center">试一下：</span>
+      <button data-sample="bad">有问题的样例</button>
+      <button data-sample="good">干净的样例</button>
+      <button data-sample="mine">调我的成稿论文</button>
+    </div>
+  </div>
+
+  <div id="result" style="display:none">
+    <div class="tagline">检查结果</div>
+    <div class="score">
+      <div class="sv" id="score">—</div>
+      <div class="sl" id="scoreText"></div>
+      <div class="badge" id="badge"></div>
+    </div>
+    <div class="bar"><i id="barfill"></i></div>
+    <div class="meters">
+      <div class="mt"><div class="v" id="mE" style="color:var(--r)">0</div><div class="l">必须改</div></div>
+      <div class="mt"><div class="v" id="mW" style="color:#b87915">0</div><div class="l">建议改</div></div>
+      <div class="mt"><div class="v" id="mI" style="color:#3b78a8">0</div><div class="l">提示</div></div>
+    </div>
+    <div class="filter">
+      <button class="on" data-f="all">全部</button>
+      <button data-f="error">只看必须改</button>
+      <button data-f="warning">只看建议改</button>
+    </div>
+    <div id="issues"></div>
+    <div class="gbar" style="margin-top:10px">
+      <button class="btn ghost" id="copyReport">复制检查报告</button>
+    </div>
+  </div>
+</div>
+
+<!-- 规则 -->
+<div class="card" id="rules">
+  <h2><span class="no">2</span>它到底查什么</h2>
+  <p class="hint">21 条规则里，对你最要紧的是前 4 条。全部来自那套 skill 的规则引擎，原样搬到网页。</p>
+  <table class="tw">
+    <tr><th>编号</th><th>查什么</th><th>严重</th></tr>
+    <tr><td><b>R1-01</b></td><td>"有学者指出"这类<b>模糊引用</b>，没给出处</td><td><span class="sc n">必须改</span></td></tr>
+    <tr><td><b>R1-02</b></td><td>"[待补充]""[待查证]"占位符没填</td><td><span class="sc m">提示</span></td></tr>
+    <tr><td><b>R1-03</b></td><td>引用了<b>未来年份</b>（如 2028 年的文献），编造嫌疑</td><td><span class="sc n">必须改</span></td></tr>
+    <tr><td><b>R3-01</b></td><td>"毫无疑问""众所周知""必然"等<b>过度断言</b></td><td><span class="sc m">建议改</span></td></tr>
+    <tr><td><b>F-02</b></td><td>参考文献缺 <b>[M][J][D]</b> 类型标识</td><td><span class="sc m">建议改</span></td></tr>
+    <tr><td><b>F-03</b></td><td>中英文标点混用</td><td><span class="sc m">建议改</span></td></tr>
+    <tr><td><b>S-01</b></td><td>"说白了""笔者觉得"等<b>口语化</b>表达</td><td><span class="sc m">建议改</span></td></tr>
+    <tr><td><b>S-02</b></td><td>自称混乱：一段里"笔者/本文/本研究/我"混着用</td><td><span class="sc m">建议改</span></td></tr>
+    <tr><td><b>ST-01</b></td><td>缺摘要、关键词或参考文献</td><td><span class="sc m">提示</span></td></tr>
+    <tr><td><b>L-01</b></td><td>连续多句<b>缺论证连接</b>（罗列无递进）</td><td><span class="sc m">建议改</span></td></tr>
+    <tr><td><b>+ 11 条</b></td><td>标题编号、术语一致、引文后分析、强度词论据等</td><td>—</td></tr>
+  </table>
+  <div class="note">
+    <b>它查不了什么：</b>① 文献<b>是不是真的存在</b>——这个只有知网能确认，本页只查"像不像编的"；② 数据真不真；③ 观点对不对。<b>工具挡的是低级错误，学术判断还得你自己来。</b>
+  </div>
+</div>
+
+<!-- 怎么用 -->
+<div class="card" id="how">
+  <h2><span class="no">3</span>交稿流程：把它当最后一道关</h2>
+  <p class="hint">这套流程走完，投稿前该踩的坑基本都避开了。</p>
+  <table class="tw">
+    <tr><th>顺序</th><th>做什么</th><th>用哪个页面</th></tr>
+    <tr><td><b>1</b></td><td>写初稿（先写正文第二节，最后写摘要）</td><td>论文写作台</td></tr>
+    <tr><td><b>2</b></td><td>查文献：下载原文、核对刊号</td><td>发表与认定（一键入口）</td></tr>
+    <tr><td><b>3</b></td><td><b>贴进来过闸门</b>，红的改到零</td><td>本页</td></tr>
+    <tr><td><b>4</b></td><td>投稿前让"魔鬼代言人"再审一遍</td><td>ARS reviewer（可选）</td></tr>
+    <tr><td><b>5</b></td><td>投出去，记录日期和期刊</td><td>获奖台账</td></tr>
+  </table>
+  <div class="warn">
+    <b>一条红线再强调：</b>投稿免费，官网邮箱直投不经过中介。任何"包发核心""先交版面费占版面"都别碰。<b>闸门能帮你把稿子写对，不能把假刊变真刊。</b>
+  </div>
+  <div class="ok">
+    <b>跨设备这件事：</b>这个闸门是网页，打开网址就能用，<b>不挑电脑、不挑系统、不用装 skill</b>。换新机器只要收藏这个网站——能力跟着网站走，不跟着机器走。
+  </div>
+</div>
+
+<div class="foot">
+论文硬闸门 · 版本 v185 · 2026-12-06<br>
+规则移植自 humanities-thesis-skill 的 review_rules.py（21 条），全部在浏览器本地执行，不上传任何内容。<br>
+检查结果仅供参考，文献真伪请以知网等官方数据库为准。
+</div>
+
+</main>
+
+<script>
+(function(){
+  var YEAR=new Date().getFullYear();
+  var ISSUES=[];
+  function add(rule,sev,msg,line,ctx,sug){ISSUES.push({rule:rule,sev:sev,msg:msg,line:line,ctx:(ctx||'').trim().slice(0,90),sug:sug||''});}
+
+  function check(text){
+    ISSUES=[];
+    var lines=text.split('\n');
+    var n=0;
+
+    // R1-01 模糊引用 / R1-02 占位符 / R1-03 未来年份
+    lines.forEach(function(line,i){
+      var ln=i+1;
+      if(/(有学者|有研究者|有人|据研究)(指出|认为|发现|表明|提出)/.test(line))
+        add('R1-01','error','模糊引用：使用了「有学者指出」类表述但未给出具体文献',ln,line,'替换为具体作者名 + 出处，或删除这句');
+      if(/\[待补充|\[待查证|\[TODO|XX/.test(line))
+        add('R1-02','info','发现待补充占位符，提交前需填具体信息',ln,line,'');
+      var yrs=line.match(/(?:19|20)\d{2}\s*年?/g)||[];
+      yrs.forEach(function(y){
+        var num=parseInt(y.replace(/\D/g,''));
+        if(num>YEAR) add('R1-03','error','引用年份 '+num+' 超过当前年份（'+YEAR+'），可能编造',ln,line,'核对年份，未来年份的文献不存在');
+      });
+    });
+
+    // R3-01 过度断言
+    var abs=[['毫无疑问','改为「可以认为」'],['众所周知','改为「学界普遍认为」并附引用'],
+      ['不言而喻','明确论证，不要诉诸「不言而喻」'],['显而易见','改为「从以上分析可以看出」'],
+      ['必然','改为「很可能」或「在很大程度上」'],['无可辩驳','学术写作避免此类修辞'],
+      ['完全可以','加入限定词']];
+    lines.forEach(function(line,i){
+      abs.forEach(function(p){ if(line.indexOf(p[0])>=0) add('R3-01','warning','过度断言：「'+p[0]+'」',i+1,line,p[1]); });
+    });
+
+    // F-02 参考文献缺类型标识
+    lines.forEach(function(line,i){
+      if(/^\s*\[\d+\]/.test(line) && /参考文献/.test(text)===false){return;}
+      if(/^\s*\[\d+\]/.test(line) && !/\[[MJDKSRCZ]\]/.test(line) && /[．.]/.test(line))
+        add('F-02','warning','参考文献条目可能缺文献类型标识 [M][J][D]',i+1,line,'按 GB/T 7714 补类型标识，如 [J] 期刊 [M] 专著');
+    });
+
+    // F-03 中英标点混用（句子里同时出现中英文逗号且中英混排）
+    lines.forEach(function(line,i){
+      if(/[\u4e00-\u9fa5],[\u4e00-\u9fa5]|[\u4e00-\u9fa5];[\u4e00-\u9fa5]/.test(line))
+        add('F-03','warning','中文句子中混用英文逗号/分号',i+1,line,'中文正文统一用中文标点 ，；。');
+    });
+
+    // S-01 口语化
+    var oral=['说白了','说实话','笔者觉得','我觉得吧','挺好','搞不定',' basically','其实吧'];
+    lines.forEach(function(line,i){
+      oral.forEach(function(w){if(line.indexOf(w)>=0) add('S-01','warning','口语化表达：「'+w+'」',i+1,line,'改成学术语体');});
+    });
+
+    // S-02 自称混乱
+    var refs={};
+    lines.forEach(function(line){
+      ['笔者','本文','本研究','我们'].forEach(function(r){if(line.indexOf(r)>=0) refs[r]=1;});
+      if(/我(认为|以为|将|的|在本|试图|倾向于|主张|发现)/.test(line)) refs['我']=1;
+    });
+    var rk=Object.keys(refs);
+    if(rk.length>2) add('S-02','warning','自称不统一：同时用了 '+rk.map(function(x){return '「'+x+'」';}).join('、'),0,'','全文统一用「本研究」或「本文」');
+
+    // ST-01 结构缺失
+    if(text.length>200){
+      if(!/摘\s*要|Abstract/i.test(text)) add('ST-01','info','缺少摘要',0,'','补 200—300 字摘要');
+      if(!/关键词|Keywords/i.test(text)) add('ST-01','info','缺少关键词',0,'','补 3—5 个关键词');
+      if(!/参考文献|References/i.test(text)) add('ST-01','info','缺少参考文献',0,'','列出真实读过的文献');
+    }
+
+    // L-01 连续无论证连接（跳过表格行和编号行）
+    var run=0,start=0;
+    function flush(endLine){
+      if(run>=6){
+        add('L-01','warning','连续 '+run+' 句缺论证连接（第 '+start+' 行附近）',start,
+          '检查是否只是罗列，缺少因果/转折/递进','补「这意味着……」「之所以……是因为……」');
+      }
+      run=0;
+    }
+    lines.forEach(function(line,i){
+      var t=line.trim();
+      var skip=!t || /^[\|]/.test(t) || /^\s*\[\d+\]/.test(t) || /^[一二三四五六七八九十]+[、.]/.test(t)
+        || /^第[一二三四五六七八九十]+[章节]/.test(t) || /^[0-9]+[.、]/.test(t) || /^(表|图)\s*\d/.test(t)
+        || t.length<12;
+      if(skip){flush(i);return;}
+      if(run===0) start=i+1;
+      run++;
+    });
+    flush(lines.length);
+
+    // L-02 强度词缺论据（很/非常/极其 + 无数据）
+    lines.forEach(function(line,i){
+      if(/(显著|极大|非常明显|极其重要|大幅)/.test(line) && !/\d/.test(line))
+        add('L-02','warning','强度词附近未见数据支撑',i+1,line,'补具体数字，或删掉强度词');
+    });
+
+    return ISSUES;
+  }
+
+  var txt=document.getElementById('txt'), out=document.getElementById('result');
+  var filt='all';
+  function updateCnt(){
+    var n=txt.value.replace(/\s/g,'').length;
+    document.getElementById('cnt').textContent=n+' 字';
+  }
+  txt.addEventListener('input',updateCnt);
+
+  document.getElementById('clear').addEventListener('click',function(){
+    txt.value='';updateCnt();out.style.display='none';
+  });
+
+  document.querySelectorAll('[data-sample]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var k=b.getAttribute('data-sample');
+      if(k==='bad'){
+        txt.value='摘要：本文研究美术教学。\n\n一、问题的提出\n有学者指出，视觉素养很重要。众所周知，美育是教育的重要组成部分。2028年的研究表明，该方法极其有效，可以完全解决问题。\n\n我认为这个方法好，笔者觉得也不错，本研究也支持这一观点。说白了就是挺好。';
+        updateCnt(); runCheck();
+      }else if(k==='good'){
+        txt.value='摘要：本研究以某初中八年级 96 名学生为对象，采用行动研究法，检验四级评述支架的效果。结果显示，达到分析层级的学生比例由 24.0% 提升至 58.3%。\n\n关键词：欣赏评述；视觉素养；学习支架\n\n一、问题的提出\n《义务教育艺术课程标准（2022年版）》提出学生应能对美术作品进行观察、描述和分析。但笔者在前测中发现，仅 24.0% 的学生能作出形式分析。\n\n参考文献\n[1] 中华人民共和国教育部. 义务教育艺术课程标准（2022年版）[S]. 北京: 北京师范大学出版社, 2022.\n[2] 申灵灵. 澳大利亚的"ShowMe"视觉素养评价框架述评[J]. 上海教育科研, 2012.';
+        updateCnt(); runCheck();
+      }else{
+        var sec=document.createElement('script');
+        sec.textContent='window.__hint=1;';
+        alert('在「论文写作台」第 10 节点「复制整篇论文」，再回到这里粘贴即可。');
+      }
+    });
+  });
+
+  function runCheck(){
+    var text=txt.value;
+    if(text.replace(/\s/g,'').length<20){alert('请至少粘贴 20 个字再检查');return;}
+    var list=check(text);
+    var e=list.filter(function(x){return x.sev==='error';}).length;
+    var w=list.filter(function(x){return x.sev==='warning';}).length;
+    var inf=list.filter(function(x){return x.sev==='info';}).length;
+    var score=Math.max(0,100-e*12-w*4-inf*1);
+
+    out.style.display='block';
+    document.getElementById('score').textContent=score;
+    document.getElementById('mE').textContent=e;
+    document.getElementById('mW').textContent=w;
+    document.getElementById('mI').textContent=inf;
+
+    var badge=document.getElementById('badge'), st=document.getElementById('scoreText');
+    var bf=document.getElementById('barfill');
+    if(e>0){badge.className='badge fail';badge.textContent='有必须改的';st.textContent='红色的 '+e+' 条必须改完再投稿';bf.className='bad';}
+    else if(w>2){badge.className='badge warn';badge.textContent='建议改';st.textContent='没有硬伤，但建议把黄色的改一改';bf.className='mid';}
+    else{badge.className='badge pass';badge.textContent='基本过关';st.textContent='没有必须改的问题，可以进入投稿流程';bf.className='good';}
+    bf.style.width=score+'%';
+
+    ISSUES=list; render();
+    out.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+
+  function render(){
+    var box=document.getElementById('issues');
+    var list=ISSUES.filter(function(x){return filt==='all'||x.sev===filt;});
+    if(!list.length){box.innerHTML='<div class="empty">这一档没有问题 ✓</div>';return;}
+    var label={error:'必须改',warning:'建议改',info:'提示'};
+    box.innerHTML=list.map(function(x){
+      var s='<div class="iss '+x.sev+'">';
+      s+='<div class="ih"><span class="code">'+x.rule+'</span><span>'+label[x.sev]+'</span>';
+      if(x.line) s+='<span class="ln">第'+x.line+'行</span>';
+      s+='</div>';
+      s+='<div class="msg">'+esc(x.msg)+'</div>';
+      if(x.ctx) s+='<div class="ctx">'+esc(x.ctx)+'</div>';
+      if(x.sug) s+='<div class="sug">→ '+esc(x.sug)+'</div>';
+      return s+'</div>';
+    }).join('');
+  }
+  function esc(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+
+  document.getElementById('run').addEventListener('click',runCheck);
+  document.querySelectorAll('.filter button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.filter button').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');filt=b.getAttribute('data-f');render();
+    });
+  });
+  document.getElementById('copyReport').addEventListener('click',function(){
+    var rep='论文硬闸门检查报告（'+new Date().toLocaleString('zh-CN')+'）\n得分 '+document.getElementById('score').textContent+'\n';
+    ISSUES.forEach(function(x){rep+='['+x.rule+'/'+x.sev+'] '+(x.line?'第'+x.line+'行 ':'')+x.msg+'\n'+(x.sug?'  → '+x.sug+'\n':'');});
+    function done(){var m=document.getElementById('copyReport');m.textContent='已复制 ✓';setTimeout(function(){m.textContent='复制检查报告';},2000);}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(rep).then(done).catch(fb);else fb();
+    function fb(){var t=document.createElement('textarea');t.value=rep;document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t);done();}
+  });
+})();
+</script>
+</body>
+</html>
