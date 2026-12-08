@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>评审人视角 · 第三辑</title>
+<style>
+:root{
+ --ink:#3a2a18; --ink2:#6b5638; --ink3:#a08c6c;
+ --line:#4a2f18; --paper:#fdf6e5; --card:#fffdf6;
+ --yellow:#ffd964; --green:#cdeaa5; --blue:#c3e2f7; --red:#e05a3a;
+ --g:#2f7d4f; --p:#8a5ab5;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);
+ font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+ padding:14px 0 40px;-webkit-font-smoothing:antialiased;
+ background-image:radial-gradient(rgba(74,47,24,.045) 1px,transparent 1%);background-size:14px 14px}
+main{max-width:600px;margin:0 auto;padding:0 16px}
+a{color:#8a5a2b}
+.top{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 10px}
+.back{font-size:12.5px;color:var(--ink3);text-decoration:none;font-weight:700}
+.who{font-size:12.5px;color:var(--ink3)}
+h1{font-size:23px;line-height:1.3;margin:6px 0 6px;letter-spacing:.01em}
+.sub{font-size:13px;line-height:1.65;color:var(--ink2);margin:0 0 14px}
+.sub b{color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:0 0 12px}
+.st{background:var(--card);border:2.5px solid var(--line);border-radius:12px;padding:9px 8px 8px;
+ box-shadow:3px 3px 0 rgba(74,47,24,.14);text-align:center}
+.st .n{font-size:21px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
+.st .l{font-size:10.5px;color:var(--ink3);margin-top:2px;letter-spacing:.02em;white-space:nowrap}
+.st.ok .n{color:var(--g)} .st.no .n{color:var(--red)}
+.card{background:var(--card);border:2.5px solid var(--line);border-radius:14px;
+ box-shadow:4px 4px 0 rgba(74,47,24,.14);padding:14px;margin:0 0 12px}
+.card h2{margin:0 0 3px;font-size:15px;font-weight:900;letter-spacing:.02em;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.card .hint{margin:0 0 10px;font-size:11.5px;color:var(--ink3);line-height:1.6}
+.tag{display:inline-block;font-size:10.5px;font-weight:900;padding:2px 8px;border-radius:999px;line-height:1.7;white-space:nowrap}
+.t-ok{background:#dcecc6;color:#3a6b1e;border:1.5px solid #8fbf62}
+.t-no{background:#fbdcd4;color:#a8381f;border:1.5px solid #e6a08c}
+.t-mid{background:#fbe6cb;color:#96601a;border:1.5px solid #e0b874}
+.rowline{display:flex;gap:7px;align-items:flex-start;padding:7px 0;border-top:1px dashed rgba(74,47,24,.2);font-size:12.5px;line-height:1.6}
+.rowline:first-of-type{border-top:0}
+.rowline .g1{flex:0 0 20px;font-weight:900;color:var(--ink3)}
+.rowline .gn{flex:1}
+.rowline .gn b{color:var(--ink)}
+.rowline .lv{font-size:10.5px;font-weight:900;padding:1px 6px;border-radius:6px;white-space:nowrap}
+.lv-ok{background:#e0eecb;color:#3f6b25} .lv-no{background:#fbdcd4;color:#a8381f}
+.judge{margin-top:9px;background:#fff8ec;border:1.5px solid #d8b98a;border-radius:9px;padding:9px 10px;font-size:12px;line-height:1.7;color:var(--ink2)}
+.judge b{color:var(--ink)}
+.judge.no{background:#fff3f0;border-color:#e0a08c}
+.judge.ok{background:#f4faec;border-color:#a8cf82}
+.go{display:inline-flex;align-items:center;font:inherit;font-size:12px;font-weight:900;color:#fff;
+ background:#8a5ab5;border:2px solid #5e3a85;border-radius:9px;padding:5px 10px;text-decoration:none;margin-top:8px}
+.go.g{background:#2f7d4f;border-color:#1f5533}
+.go.b{background:#2a5f96;border-color:#1b3f66}
+.qa{background:#fff6f2;border:2.5px solid #a8381f;border-radius:14px;padding:14px;margin:0 0 12px;box-shadow:4px 4px 0 rgba(74,47,24,.14)}
+.qa h2{margin:0 0 8px;font-size:15px;font-weight:900;color:#a8381f}
+.qa .q{font-size:12.5px;font-weight:900;color:#8a2f18;margin:10px 0 3px}
+.qa .a{font-size:12.5px;line-height:1.75;color:var(--ink2)}
+.qa .a b{color:#8a2f18}
+.foot{margin-top:16px;font-size:11px;color:var(--ink3);line-height:1.7;text-align:center}
+@media(max-width:420px){h1{font-size:20px}.stats{grid-template-columns:repeat(2,1fr)}}
+</style></head>
+<body>
+<main>
+
+<div class="top">
+  <a class="back" href="index.html">‹ 回农场</a>
+  <div class="who"><a href="tips.html">第一辑›</a> · <a href="tips2.html">第二辑›</a> · 许绮璇 · 航瑞中学</div>
+</div>
+
+<h1>评审人视角 · 第三辑</h1>
+<p class="sub">这批不一样——不是投稿攻略，是<b>评审人自己写的</b>："我这一侧怎么打分、为什么毙你"。含核心期刊审稿人、课题盲审专家、副高评委的亲述逻辑，以及美术界大牛崔卫（《中国美术教育》执行主编、教育部学位论文评审专家）和深圳本地教研员的方法。<b>只取方法，外地分值口径一律不作深圳依据，中介引流全剔除。</b></p>
+
+<div class="stats">
+  <div class="st ok"><div class="n">7</div><div class="l">评审人视角</div></div>
+  <div class="st ok"><div class="n">3</div><div class="l">深圳本地</div></div>
+  <div class="st no"><div class="n">0</div><div class="l">要花钱</div></div>
+  <div class="st ok"><div class="n">100%</div><div class="l">方法可用</div></div>
+</div>
+
+<!-- 1 论文审稿人 -->
+<div class="card">
+  <h2>① 论文审稿人/编辑：初审3分钟定生死 <span class="tag t-ok">亲述</span></h2>
+  <p class="hint">来源：多份核心期刊编辑自述+10位审稿人访谈（有中介号转载，已剔除引流话术，只留审稿逻辑）。核心结论：<b>大量稿子连外审都进不去，死在初审的"表面功夫"上。</b></p>
+  <div class="rowline"><div class="g1">1</div><div class="gn"><b>编辑只看6类优先稿</b>：①热点选题 ②创新点一眼可见 ③有基金 ④格式规范 ⑤贴合期刊栏目/专题 ⑥单位职称有分量（非决定项）。<span class="lv lv-ok">对标投稿</span></div></div>
+  <div class="rowline"><div class="g1">2</div><div class="gn"><b>优质稿"四个好"</b>：选题好（紧扣需求热点）、内容好（有创新、设计规范）、制作好（图表精良）、表达好（通俗清晰不晦涩）。</div></div>
+  <div class="rowline"><div class="g1">3</div><div class="gn"><b>高频退稿4型</b>：教材式（大量铺基础概念，像学习总结）、逻辑跑偏（选题摘要正文不统一）、凑字数（删了不影响论证）、不合规（一稿多投/拒稿未改重投）。</div></div>
+  <div class="rowline"><div class="g1">4</div><div class="gn"><b>审稿人重视排序</b>：理论贡献＞方法准确＞概念准确＞结果讨论＞文献处理＞逻辑＞可读性。<b>语言和选题再好，理论贡献不足/方法有硬伤照样拒。</b></div></div>
+  <div class="rowline"><div class="g1">5</div><div class="gn"><b>审稿人最讨厌</b>：创新不足重复别人、方法写不清无法复现、数据与结论不匹配过度解读、文献陈旧（2026年文一篇近年文献没有）、讨论只是重复结果。</div></div>
+  <div class="rowline"><div class="g1">6</div><div class="gn"><b>返修＝积极信号</b>：完全没价值的稿子直接退，不会花时间写修改意见。收到返修说明选题和内容有价值，逐条对应改、标清位置、态度真诚＝加分。</div></div>
+  <div class="judge ok"><b>给你用：</b>你的 AIGC 论文投出去前——①摘要第一段就把"研究问题+创新点+价值"讲清楚，别铺垫背景；②翻目标刊近2年同栏目文章对标；③自问"我的创新属于对象新/方法新/材料新/结论新哪一种"，一个都没有就先别投；④查重（多数刊≤15%，华南农大学报超10%直接退）。</div>
+</div>
+
+<!-- 2 课题盲审专家 -->
+<div class="card">
+  <h2>② 课题盲审专家：一上午看20—40份，5—10分钟定生死 <span class="tag t-ok">亲述</span></h2>
+  <p class="hint">来源：一线教研员公众号《拆解评审专家眼里的评审书》《课题不立项雷区》交叉核对。核心：<b>评审是"减法"不是"加法"——先毙掉明显不行的，你先别掉进被淘汰的60%。</b></p>
+  <div class="rowline"><div class="g1">1</div><div class="gn"><b>专家扫描路径</b>：前30秒看题目+摘要+排版（大问题还是真问题）→1—3分钟看选题依据+文献（读没读过文献）→3—5分钟看内容+方法（打算怎么做、做不做得成）→5—8分钟看创新+基础（凭什么是你）。</div></div>
+  <div class="rowline"><div class="g1">2</div><div class="gn"><b>题目公式</b>：【视角/理论】+【学段/对象】+【具体问题/抓手】+【研究方式】，20—25字。<b>禁</b>"初探/浅析/思考/研究与实践"（显得没底气）。反例"核心素养下的基础教育改革"→正例"小学中年级整本书阅读三阶六步教学行动研究"。</div></div>
+  <div class="rowline"><div class="g1">3</div><div class="gn"><b>活页字数权重</b>（限7—8页别平均用力）：选题依据25%、研究内容25%、思路方法20%、研究基础10%、创新10%、参考文献5%、预期成果5%。<span class="lv lv-ok">直接照配</span></div></div>
+  <div class="rowline"><div class="g1">4</div><div class="gn"><b>方法别堆砌</b>：6个方法全写上＝一个都没说。一个方法对应一个任务+收什么数据；<b>中小学最稳＝行动研究法+案例研究法+调查法</b>，别轻易写"实验法"（没严格对照和前后测，专家一眼看穿）。计划写到具体月份。</div></div>
+  <div class="rowline"><div class="g1">5</div><div class="gn"><b>创新点"小"不要"大"</b>：2—3条，视角新/场景新/方法新即可。<b>禁区</b>："填补国内外空白""首次提出""国内外领先"——出现直接归为吹牛档。</div></div>
+  <div class="rowline"><div class="g1">6</div><div class="gn"><b>形式审查隐形鬼门关</b>：淘汰率常年15%—25%，内容没被看到就出局。经费写太粗、团队塞挂名校长、字体行距不按文件、盖章附件漏——都直接出局。</div></div>
+  <div class="judge no"><b>匿名活页红线（碰一条废稿）</b>：出现学校名/教师名/学生名/区县名、"我校是XX示范校"等可定位信息；写"本人/我"（统一用"课题组"）；前期成果引自己论文时署名。查重多数≤15%。</div>
+  <div class="judge ok"><b>给你用：</b>报宝安区一般课题时——题目按公式起（如"生成式AI支持下初中美术大单元作业设计的行动研究"）；创新只写"AI tool用在美术作业"这一小步；前期成果必须和题目相关（你那篇AIGC论文正好对口）；推荐一个自查法：把题目+开头第一段+框架图+方法栏单独截给同事，让他3分钟说出"你解决什么问题、怎么解决"，说不出来就再改。</div>
+</div>
+
+<!-- 3 职称评委 -->
+<div class="card">
+  <h2>③ 副高评委：打分权重梯队（方法参考，分值以深圳为准） <span class="tag t-mid">方法参考</span></h2>
+  <p class="hint">来源：多位资深评委访谈。注意——<b>网上流传的"业绩40分、论文3—5分"是外地打分制，深圳执行粤人社规〔2022〕30号"七选二"条件制，分值不作深圳依据</b>，只取"评委看重什么"的通用逻辑。</p>
+  <div class="rowline"><div class="g1">1</div><div class="gn"><b>没有纯运气</b>：评委随机抽取、临时分组、封闭管理、交叉审阅、多人独立打分+合议复核+无记名投票，单一评委定不了结果。"运气"多是两人旗鼓相当时材料完整度和答辩状态拉开差距。</div></div>
+  <div class="rowline"><div class="g1">2</div><div class="gn"><b>业绩成果是第一梯队</b>：评委最先核查专业实践业绩，看标志性成果、专项项目、疑难案例，光罗列日常工作拿不到高分。<b>业绩夸大造假一票否决、多年资格作废。</b></div></div>
+  <div class="rowline"><div class="g1">3</div><div class="gn"><b>课题看级别+排名</b>：纵向＞横向、立项＞自选、主持＞参与。<b>与其挂名十几个末尾课题，不如集中做一个排名靠前的。</b></div></div>
+  <div class="rowline"><div class="g1">4</div><div class="gn"><b>论文质量优先</b>：普刊多篇未必抵一篇核心；内容同质化、脱离一线、和申报专业无关的不被认可。评委能分辨原创性。</div></div>
+  <div class="rowline"><div class="g1">5</div><div class="gn"><b>答辩4个扣分点</b>：①不熟悉自己申报材料、答不清自己的业绩课题 ②逻辑混乱泛泛而谈 ③夸大成果被追问圆不回来 ④和评委争辩、态度傲慢。综合分接近时答辩能直接扭转结果。</div></div>
+  <div class="judge"><b>深圳对照：</b>深圳副高是"七选二"达条件+全员答辩，不是攒分。你该做的：论文+课题两条达标项做扎实（见第6条），别去堆低权重荣誉；把你填进科研处表的每一项都提前深挖准备（数据来源、你做了什么、成果怎样），答辩问到能展开讲。</div>
+</div>
+
+<!-- 4 大牛崔卫 -->
+<div class="card">
+  <h2>④ 大牛崔卫：把论文"写"在课堂上 <span class="tag t-ok">美术权威</span></h2>
+  <p class="hint">崔卫＝《中国美术教育》执行主编/编辑部主任、南师大硕导、教育部学位中心学位论文评审专家、培养过18名美术特级+23名正高，讲过700多场。来源：其2025—2026多场讲座实录（上海/南京/广西/海南）。<b>他是你要投的《中国美术教育》的把关人，方法直接照做。</b></p>
+  <div class="rowline"><div class="g1">1</div><div class="gn"><b>根源诊断</b>：老师写不出，是因为"缺乏有效的教学研究"＋被"假大空"范式误导。解药在课堂——<b>写作素材源自教学实践</b>。</div></div>
+  <div class="rowline"><div class="g1">2</div><div class="gn"><b>四类素材</b>：文字（教学过程描述+设计意图）、<b>图像（尤其拍学生艺术实践的过程性图片，证明真实性）</b>、影像音频（课堂录像，可二维码"融合出版"）、图表（学习单/评价量表，要学生填过的版本）。研究场域不止45分钟课堂，还有社团/工作坊/研学"第二第三课堂"。</div></div>
+  <div class="rowline"><div class="g1">3</div><div class="gn"><b>六策略</b>：①问题导向小题大做 ②教师主导学生为先 ③理论先行创新实践 ④立足课堂微观深研（像"切片"一样细拆环节）⑤跳出课堂宏观审视 ⑥<b>注重形式、一鱼多吃</b>（一份教学资源挖多重价值）。</div></div>
+  <div class="rowline"><div class="g1">4</div><div class="gn"><b>写作"四个问号"＝文章骨架</b>：做过什么（主题）→为什么要做（背景价值）→<b>具体怎么做（主体，详写实施过程）</b>→做得怎么样（效果+学生成果）。先搭框架再填表述，语言朴实，<b>文图互证</b>。</div></div>
+  <div class="rowline"><div class="g1">5</div><div class="gn"><b>好论文像一头"猪"</b>：血脉（理论支撑+创新价值）、肉（详实的实践过程）、骨骼（清晰严谨结构）、皮（流畅准确文字）。论文是写给同行的"说明文"——让人<b>看得懂、学得会、用得上</b>。</div></div>
+  <div class="rowline"><div class="g1">6</div><div class="gn"><b>三句寄语</b>："致广大而尽精微"（选方向长期钻）；<b>"深思考，磨一课"</b>（每学期精磨一个教学活动做行动研究）；"多阅读，慢写作"（想透反复打磨再投）。选题过两关：问题有无解决必要性、你自己有没有能力解决。</div></div>
+  <div class="judge ok"><b>给你用（对号入座）：</b>你那篇 AIGC 论文，就按崔卫的路子重盘——①把"AI工具在美术课堂"缩成一个具体小问题（小题大做）；②补学生实践的过程性图片和填写过的学习单（他最看重的图像证据）；③按"四个问号"重排结构，把"具体怎么做"写成主体；④投《中国美术教育》正好对上他的口味。完整流程六步：酝酿选题→确定课题→开展研究→论文写作→拟标题→投稿。</div>
+</div>
+
+<!-- 5 深圳本地评审人 -->
+<div class="card">
+  <h2>⑤ 深圳本地评审人/教研员怎么看 <span class="tag t-ok">深圳本地</span></h2>
+  <p class="hint">只留深圳本地一手：深圳市美术教研员黄宏武（教育部课标测试盲审专家、省培训项目评审专家库）、王荟姝，及深圳课题开题评审实例。</p>
+  <div class="rowline"><div class="g1">1</div><div class="gn"><b>黄宏武（市教科院德体艺中心主任、市美术教研员）</b>：特级+正高、国家级基础教育教学成果一等奖、教育部高中美术课标测试<b>盲审专家</b>、广东省中小学教师省级培训项目评审专家库专员。他主导的深圳美术教研方向＝<b>"大观念·真情感·新方式·全历程"整体育美</b>、跨学科、大单元、馆校合作、数字美育。<span class="lv lv-ok">选题风向标</span></div></div>
+  <div class="rowline"><div class="g1">2</div><div class="gn"><b>王荟姝（市美术教研员）</b>在深圳课题开题评审的建议（可直接套用）：非遗+美育课题要<b>分设主题各有侧重推进</b>、把横向比较<b>具体化</b>、<b>细化研究方法</b>让过程更科学系统。旁边专家还建议"运用AI技术辅助评价、扩大问卷范围让成果辐射更广"。</div></div>
+  <div class="rowline"><div class="g1">3</div><div class="gn"><b>深圳开题评审的通用打分点</b>（深圳实验学校坂田部实例）：看"素养目标—实践任务—评价标准"是否一体化设计、研究框架有无理论深度+实操性、各环节逻辑是否衔接。<b>专家一致同意开题＝方向明确+流程完整+方案可行。</b></div></div>
+  <div class="judge ok"><b>给你用：</b>你在深圳、宝安，做课题/论文选题往这几靠最顺：<b>AI或数字技术赋能美育</b>、<b>非遗进校园</b>、<b>跨学科/大单元</b>、<b>馆校合作</b>——既是深圳教研主推方向，又接得住你 AIGC 那篇的底子。评审是深圳本地人，认这些。</div>
+</div>
+
+<!-- 6 三视角合起来 -->
+<div class="card">
+  <h2>⑥ 三个视角合起来＝你的行动清单 <span class="tag t-ok">照做</span></h2>
+  <p class="hint">把审稿人、盲审专家、评委三侧的标准，翻译成你现在就该做的几件事。</p>
+  <div class="rowline"><div class="g1">1</div><div class="gn"><b>论文（投稿前自查）</b>：创新点说得清（对象/方法/材料/结论新其一）＋摘要直给问题与价值＋对标目标刊近2年＋查重≤15%＋文图互证。首选《中国美术教育》（崔卫把关，方法对口）。</div></div>
+  <div class="rowline"><div class="g1">2</div><div class="gn"><b>课题（活页自查）</b>：题目20—25字按公式起＋权重分配（选题/内容各25%）＋方法只写对应任务的3种＋创新"小而实"＋清除所有身份信息＋前期成果（你的AIGC论文）与题目强相关。</div></div>
+  <div class="rowline"><div class="g1">3</div><div class="gn"><b>答辩（提前练）</b>：每一条填进表的成果，都用"背景—行动—成果—数据"讲一遍；预设追问；被问细节答得出＝材料采信度高。不夸大、不争辩。</div></div>
+  <div class="rowline"><div class="g1">4</div><div class="gn"><b>深耕一件事</b>：崔卫"深思考磨一课"＋"一鱼多吃"——把一节AI美术课磨透，同时产出：课例（教研活动）＋论文＋课题案例。<b>一份实践，喂饱七选二里的多项。</b></div></div>
+  <div class="judge"><b>把关说明：</b>本辑方法来自评审人亲述，可放心用；但<b>具体分值/年限/篇数一律以深圳人社局申报指南和粤人社规〔2022〕30号为准</b>，外地的打分表和"通过率"不作依据。凡文末加微信"扫码领资料/包过/1v1指导"的，都是中介引流，本辑已剔除。</div>
+</div>
+
+<!-- 中介话术隔离 -->
+<div class="qa">
+  <h2>这批遇到的中介话术（已剔除，单独给你认脸）</h2>
+  <div class="q">①"专访10位审稿人"文末 → "深耕核心发表、全流程服务、实名合规投稿"</div>
+  <div class="a">审稿逻辑部分有参考价值（已取），但文末是<b>论文中介广告</b>——"合规投稿全流程服务"就是代投生意，别付费。</div>
+  <div class="q">②"职称评审打分全曝光"文末 → "13589535305 专利/专著/论文安排"</div>
+  <div class="a">打分描述可参考趋势，但留手机号卖"专利专著论文一条龙"的是<b>中介</b>。深圳材料自己走官方系统，不用他们。</div>
+  <div class="q">③"解锁全套干货，点名片联系小编，资料随时领"</div>
+  <div class="a">课题干货本身不错，但"加小编领资料"是<b>引流</b>。看公开内容即可，不要加微信给个人信息。</div>
+  <div class="q">④"通过率82%""包立项""包过""几天出书""加急"</div>
+  <div class="a">全是<b>营销话术</b>。立项、录用、评审都由官方专家匿名评审，没人能包。</div>
+</div>
+
+<div class="foot">评审人视角 · 第三辑 ｜ 只取方法与深圳本地口径，外地分值仅作趋势参考 ｜ 剔除全部中介引流 ｜ 免费优先 ｜ 许绮璇 · 航瑞中学 · 2026-12</div>
+
+</main>
+</body>
+</html>
