@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>我的家底 · 科研处填表对照</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{
+ --ink:#3a2a18; --ink2:#6b5638; --ink3:#a08c6c;
+ --line:#4a2f18; --paper:#fdf6e5; --card:#fffdf6;
+ --yellow:#ffd964; --green:#cdeaa5; --blue:#c3e2f7; --red:#e05a3a;
+ --g:#2f7d4f; --p:#8a5ab5;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);
+ font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+ padding:14px 0 40px;-webkit-font-smoothing:antialiased;
+ background-image:radial-gradient(rgba(74,47,24,.045) 1px,transparent 1%);background-size:14px 14px}
+main{max-width:600px;margin:0 auto;padding:0 16px}
+a{color:#8a5a2b}
+.top{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 10px}
+.back{font-size:12.5px;color:var(--ink3);text-decoration:none;font-weight:700}
+.who{font-size:12.5px;color:var(--ink3)}
+h1{font-size:23px;line-height:1.3;margin:6px 0 6px;letter-spacing:.01em}
+.sub{font-size:13px;line-height:1.65;color:var(--ink2);margin:0 0 14px}
+.sub b{color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:0 0 12px}
+.st{background:var(--card);border:2.5px solid var(--line);border-radius:12px;padding:9px 8px 8px;
+ box-shadow:3px 3px 0 rgba(74,47,24,.14);text-align:center}
+.st .n{font-size:21px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
+.st .l{font-size:10.5px;color:var(--ink3);margin-top:2px;letter-spacing:.02em;white-space:nowrap}
+.st.ok .n{color:var(--g)} .st.no .n{color:var(--red)}
+.card{background:var(--card);border:2.5px solid var(--line);border-radius:14px;
+ box-shadow:4px 4px 0 rgba(74,47,24,.14);padding:14px;margin:0 0 12px}
+.card h2{margin:0 0 3px;font-size:15px;font-weight:900;letter-spacing:.02em;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.card .hint{margin:0 0 10px;font-size:11.5px;color:var(--ink3);line-height:1.6}
+.tag{display:inline-block;font-size:10.5px;font-weight:900;padding:2px 8px;border-radius:999px;line-height:1.7;white-space:nowrap}
+.t-ok{background:#dcecc6;color:#3a6b1e;border:1.5px solid #8fbf62}
+.t-no{background:#fbdcd4;color:#a8381f;border:1.5px solid #e6a08c}
+.t-mid{background:#fbe6cb;color:#96601a;border:1.5px solid #e0b874}
+.rowline{display:flex;gap:7px;align-items:flex-start;padding:7px 0;border-top:1px dashed rgba(74,47,24,.2);font-size:12.5px;line-height:1.6}
+.rowline:first-of-type{border-top:0}
+.rowline .g1{flex:0 0 20px;font-weight:900;color:var(--ink3)}
+.rowline .gn{flex:1}
+.rowline .gn b{color:var(--ink)}
+.rowline .lv{font-size:10.5px;font-weight:900;padding:1px 6px;border-radius:6px;white-space:nowrap}
+.lv-ok{background:#e0eecb;color:#3f6b25} .lv-no{background:#fbdcd4;color:#a8381f}
+.judge{margin-top:9px;background:#fff8ec;border:1.5px solid #d8b98a;border-radius:9px;padding:9px 10px;font-size:12px;line-height:1.7;color:var(--ink2)}
+.judge b{color:var(--ink)}
+.judge.no{background:#fff3f0;border-color:#e0a08c}
+.judge.ok{background:#f4faec;border-color:#a8cf82}
+.go{display:inline-flex;align-items:center;font:inherit;font-size:12px;font-weight:900;color:#fff;
+ background:#8a5ab5;border:2px solid #5e3a85;border-radius:9px;padding:5px 10px;text-decoration:none;margin-top:8px}
+.go.g{background:#2f7d4f;border-color:#1f5533}
+.go.b{background:#2a5f96;border-color:#1b3f66}
+.qa{background:#fff6f2;border:2.5px solid #a8381f;border-radius:14px;padding:14px;margin:0 0 12px;box-shadow:4px 4px 0 rgba(74,47,24,.14)}
+.qa h2{margin:0 0 8px;font-size:15px;font-weight:900;color:#a8381f}
+.qa .q{font-size:12.5px;font-weight:900;color:#8a2f18;margin:10px 0 3px}
+.qa .a{font-size:12.5px;line-height:1.75;color:var(--ink2)}
+.qa .a b{color:#8a2f18}
+.foot{margin-top:16px;font-size:11px;color:var(--ink3);line-height:1.7;text-align:center}
+@media(max-width:420px){h1{font-size:20px}.stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<main>
+
+<div class="top">
+  <a class="back" href="index.html">‹ 回农场</a>
+  <div class="who">许绮璇 · 美术 · 航瑞中学</div>
+</div>
+
+<h1>我的家底 · 科研处填表对照</h1>
+<p class="sub">全部来自<b>科研处钉钉原表（2025—2026 学年）</b>逐行实查，非编造。左边是你<b>真实有的</b>，右边是<b>空着的</b>；每一类都写明<b>能不能个人补、怎么补</b>。时间窗：上一轮 2025.7.1—2026.6.30（已交），本轮预计 2026.7.1—2027.6.30。</p>
+
+<div class="stats">
+  <div class="st ok"><div class="n">15</div><div class="l">已填项</div></div>
+  <div class="st ok"><div class="n">4</div><div class="l">个人获奖</div></div>
+  <div class="st ok"><div class="n">10</div><div class="l">指导学生</div></div>
+  <div class="st no"><div class="n">4</div><div class="l">空栏目</div></div>
+</div>
+
+<!-- 已有 -->
+<div class="card">
+  <h2>① 个人专业赛事获奖 <span class="tag t-ok">已有 4 项 · 全部符合填表</span></h2>
+  <p class="hint">全部是"深圳市宝安区教育科学研究院"落款，符合科研处"只认教育行政部门"的第 1 条硬规则。</p>
+  <div class="rowline"><span class="g1">1</span><span class="gn">师德主题征文《当她在画里搭建一座心灵安全岛》 <span class="lv lv-ok">一等奖·个人</span></span></div>
+  <div class="rowline"><span class="g1">2</span><span class="gn">第二届宝安区课程育人能力大赛（义务教育艺术学科命题） <span class="lv lv-ok">二等奖·团体</span></span></div>
+  <div class="rowline"><span class="g1">3</span><span class="gn">第三届宝安区课程育人能力大赛（义务教育艺术学科命题） <span class="lv lv-ok">二等奖·个人</span></span></div>
+  <div class="rowline"><span class="g1">4</span><span class="gn">论文《AI赋能，融合共生：中小学影视教育与AIGC跨学科教学创新实践案例》 <span class="lv lv-ok">二等奖·个人</span></span></div>
+  <div class="judge ok"><b>怎么看：</b>4 项都能填。注意第 4 项是<b>论文获了奖</b>，不等于"论文发表"——发表那一栏还是空的（见下方⑤）。</div>
+  <a class="go g" href="awards.html">去获奖台账核对 ›</a>
+</div>
+
+<div class="card">
+  <h2>② 个人荣誉称号 <span class="tag t-ok">已有 1 项</span></h2>
+  <div class="rowline"><span class="g1">1</span><span class="gn"><b>宝安区中小学骨干教师</b> · 深圳市宝安区教育局 <span class="lv lv-ok">区级</span></span></div>
+  <div class="judge ok"><b>怎么看：</b>区教育局落款，符合填表。这项也正好是职称评审认可的荣誉类材料。</div>
+</div>
+
+<div class="card">
+  <h2>③ 指导学生获奖 <span class="tag t-ok">已有 10 项 · 全校最多</span></h2>
+  <p class="hint">这是你最强的优势，但按科研处"只认教育行政部门落款"，要分成能填和待确认两组。</p>
+  <div class="rowline"><span class="g1">1</span><span class="gn">宝安区中小学校美术教育成果作品征集（2025）· 陈静 · 教科院 <span class="lv lv-ok">能填</span></span></div>
+  <div class="rowline"><span class="g1">2</span><span class="gn">宝安区中小学校美术教育成果作品征集（2026）· 张悠然 · 教科院 <span class="lv lv-ok">能填</span></span></div>
+  <div class="rowline"><span class="g1">3</span><span class="gn">希望颂·全国青少年书画艺术大展 · 姚齐 · 全国组委会 <span class="lv lv-no">待确认</span></span></div>
+  <div class="rowline"><span class="g1">4</span><span class="gn">希望颂·全国青少年书画艺术大展 · 欧宇熙 · 全国组委会 <span class="lv lv-no">待确认</span></span></div>
+  <div class="rowline"><span class="g1">5</span><span class="gn">学院杯 · 李俊毅 · 中国美院社会美育学院 <span class="lv lv-no">待确认</span></span></div>
+  <div class="rowline"><span class="g1">6</span><span class="gn">美在传统·民族民间艺术风采（五星）· 邢语涵 · 文旅部民族民间文艺发展中心 <span class="lv lv-no">待确认</span></span></div>
+  <div class="rowline"><span class="g1">7</span><span class="gn">美在传统·民族民间艺术风采（三星）· 周诗诗 · 文旅部民族民间文艺发展中心 <span class="lv lv-no">待确认</span></span></div>
+  <div class="rowline"><span class="g1">8</span><span class="gn">全国青少年安全与应急科普创新大赛 · 张涵雯 · 中国灾害防御协会 <span class="lv lv-no">待确认</span></span></div>
+  <div class="rowline"><span class="g1">9</span><span class="gn">童心绘梦·广东省少年儿童绘画书法手工艺（初中绘画）省一等 · 彭智滢 · 省妇女儿童发展促进会 <span class="lv lv-no">待确认</span></span></div>
+  <div class="rowline"><span class="g1">10</span><span class="gn">童心绘梦·广东省少年儿童绘画书法手工艺（初中绘画）省三等 · 戴钰涵 · 省妇女儿童发展促进会 <span class="lv lv-no">待确认</span></span></div>
+  <div class="judge"><b>怎么看：</b>前 2 项教科院落款，稳填。后 8 项是<b>协会/组委会/中心/美院</b>落款，按科研处第 1 条口径<b>绩效可能不认</b>——不是作废，是<b>填之前先问科研处认不认</b>。职称材料里它们仍是你的指导成果佐证，别丢。</div>
+  <a class="go g" href="awards.html">去获奖台账核对 ›</a>
+</div>
+
+<!-- 空栏目 -->
+<div class="card" style="border-color:#a8381f;background:#fff8f2">
+  <h2 style="color:#a8381f">下面 4 类你表里是空的 <span class="tag t-no">这正是差距所在</span></h2>
+  <p class="hint" style="color:#8a2f18">比赛和指导你已经够了，别再堆微课课件。真正拉开差距的是这四类——好消息是<b>其中三类个人就能补</b>。</p>
+</div>
+
+<div class="card">
+  <h2>④ 论文发表 <span class="tag t-no">空</span> <span class="tag t-ok">个人能补</span></h2>
+  <div class="judge"><b>你的现状：</b>那篇 AIGC 跨学科论文是<b>获奖</b>，不是<b>发表</b>——填表这一栏要的是"正式发表 + 三大网检索凭证"。<b>怎么补：</b>把它改成正式投稿，投免费的对口刊（广东教育、美育、美术大观、中国艺术），见刊后截图知网/万方/维普凭证即可填。<b>这是你最顺的一条</b>——论文底子已经有了。</div>
+  <a class="go b" href="papers.html">去期刊库挑免费刊 ›</a>
+  <a class="go" href="career.html">看发表认定口径 ›</a>
+</div>
+
+<div class="card">
+  <h2>⑤ 课题研究 <span class="tag t-no">空</span> <span class="tag t-ok">个人能补</span></h2>
+  <div class="judge"><b>你的现状：</b>表里没填。<b>怎么补：</b>钉钉"26—27 学年课题主持人群"在跑，区级规划课题申报通知已发，<b>每学科组须报至少 1 份</b>，你可以直接报美术方向。<b>注意口径：</b>评职称要"主持，或参与且除主持人外排名前 6"、通过结题验收才算，光挂名没结题不算。</div>
+  <a class="go" href="keti.html">去课题作战室 ›</a>
+</div>
+
+<div class="card">
+  <h2>⑥ 著作出版 <span class="tag t-no">空</span> <span class="tag t-mid">能补，但周期长</span></h2>
+  <div class="judge no"><b>你的现状：</b>表里没填，全校也只有刘卫涛等少数人有（如《家校共育 36 问》）。<b>怎么补：</b>写书→出版→拿 ISBN 书号，周期以年计，<b>不适合短期冲</b>；评职称也不是必需（七选二里著作只是其中一条，可用论文/课题替代）。<b>建议：先放一放，把④⑤补上更划算。</b></div>
+  <a class="go" href="career.html">看著作认定口径 ›</a>
+</div>
+
+<div class="card">
+  <h2>⑦ 承担区级及以上教研活动 <span class="tag t-no">空</span> <span class="tag t-mid">多数靠安排，晒好课能主动争取</span></h2>
+  <div class="judge"><b>直接回答你的问题——不是完全没办法：</b><br>表里 21 条样例全是"主题讲座、观点报告、晒好课分享"这类，主办都是宝安区教科院，<b>确实主要靠教研员/学校推荐承担</b>，个人直接报名机会少。<br>但"<b>万名教师晒好课</b>"是面向全体教师公开的——你盯钉钉里每周的公开课表，主动认领一次，上完就能填进这一栏。<br><b>最现实的做法：</b>先在校内/区级公开课上一次，请教研员给你承担区级活动的机会；评课手册可以先备着。</div>
+  <a class="go" href="pingke.html">去评课手册 ›</a>
+  <a class="go b" href="awards.html">记一次活动 ›</a>
+</div>
+
+<div class="qa">
+  <h2>填表前记住科研处三条硬规则</h2>
+  <div class="q">Q：什么样的证书才算？</div>
+  <div class="a">A：只认<b>教育行政部门落款</b>——写"教育局/教科院/教育厅/教育部"才算；<b>协会、报社、公司、组委会的不算</b>（这就是上面后 8 项要打问号的原因）。</div>
+  <div class="q">Q：时间怎么算？</div>
+  <div class="a">A：上一轮 2025.7.1—2026.6.30 <b>已交</b>；你下一次申报（2027 上半年）大概率是 <b>2026.7.1—2027.6.30</b>。<b>2026 年 9 月以后拿的证书正好落下一轮</b>，别填进已交那张表。</div>
+  <div class="q">Q：要不要附证明？</div>
+  <div class="a">A：必须附<b>奖状/证书照片</b>，没有=不认定。拿到当天就拍照。区级证书可先去 <b>cert.baoan.edu.cn:236</b> 查能否查到。论文还要<b>三大网检索凭证</b>。</div>
+</div>
+
+<p class="foot">数据来源：科研处钉钉原表逐行实查（2025—2026 学年）· 判定以学校科研处最终审核为准<br>本页只做对照与提醒，不代替填报 · 农场内部条目，随科研处新通知更新</p>
+
+</main>
+</body>
+</html>
