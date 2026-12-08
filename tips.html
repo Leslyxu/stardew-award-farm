@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>公众号干货 · 评职避坑</title>
+<style>
+:root{
+ --ink:#3a2a18; --ink2:#6b5638; --ink3:#a08c6c;
+ --line:#4a2f18; --paper:#fdf6e5; --card:#fffdf6;
+ --yellow:#ffd964; --green:#cdeaa5; --blue:#c3e2f7; --red:#e05a3a;
+ --g:#2f7d4f; --p:#8a5ab5;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);
+ font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+ padding:14px 0 40px;-webkit-font-smoothing:antialiased;
+ background-image:radial-gradient(rgba(74,47,24,.045) 1px,transparent 1%);background-size:14px 14px}
+main{max-width:600px;margin:0 auto;padding:0 16px}
+a{color:#8a5a2b}
+.top{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 10px}
+.back{font-size:12.5px;color:var(--ink3);text-decoration:none;font-weight:700}
+.who{font-size:12.5px;color:var(--ink3)}
+h1{font-size:23px;line-height:1.3;margin:6px 0 6px;letter-spacing:.01em}
+.sub{font-size:13px;line-height:1.65;color:var(--ink2);margin:0 0 14px}
+.sub b{color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:0 0 12px}
+.st{background:var(--card);border:2.5px solid var(--line);border-radius:12px;padding:9px 8px 8px;
+ box-shadow:3px 3px 0 rgba(74,47,24,.14);text-align:center}
+.st .n{font-size:21px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
+.st .l{font-size:10.5px;color:var(--ink3);margin-top:2px;letter-spacing:.02em;white-space:nowrap}
+.st.ok .n{color:var(--g)} .st.no .n{color:var(--red)}
+.card{background:var(--card);border:2.5px solid var(--line);border-radius:14px;
+ box-shadow:4px 4px 0 rgba(74,47,24,.14);padding:14px;margin:0 0 12px}
+.card h2{margin:0 0 3px;font-size:15px;font-weight:900;letter-spacing:.02em;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.card .hint{margin:0 0 10px;font-size:11.5px;color:var(--ink3);line-height:1.6}
+.tag{display:inline-block;font-size:10.5px;font-weight:900;padding:2px 8px;border-radius:999px;line-height:1.7;white-space:nowrap}
+.t-ok{background:#dcecc6;color:#3a6b1e;border:1.5px solid #8fbf62}
+.t-no{background:#fbdcd4;color:#a8381f;border:1.5px solid #e6a08c}
+.t-mid{background:#fbe6cb;color:#96601a;border:1.5px solid #e0b874}
+.rowline{display:flex;gap:7px;align-items:flex-start;padding:7px 0;border-top:1px dashed rgba(74,47,24,.2);font-size:12.5px;line-height:1.6}
+.rowline:first-of-type{border-top:0}
+.rowline .g1{flex:0 0 20px;font-weight:900;color:var(--ink3)}
+.rowline .gn{flex:1}
+.rowline .gn b{color:var(--ink)}
+.rowline .lv{font-size:10.5px;font-weight:900;padding:1px 6px;border-radius:6px;white-space:nowrap}
+.lv-ok{background:#e0eecb;color:#3f6b25} .lv-no{background:#fbdcd4;color:#a8381f}
+.judge{margin-top:9px;background:#fff8ec;border:1.5px solid #d8b98a;border-radius:9px;padding:9px 10px;font-size:12px;line-height:1.7;color:var(--ink2)}
+.judge b{color:var(--ink)}
+.judge.no{background:#fff3f0;border-color:#e0a08c}
+.judge.ok{background:#f4faec;border-color:#a8cf82}
+.go{display:inline-flex;align-items:center;font:inherit;font-size:12px;font-weight:900;color:#fff;
+ background:#8a5ab5;border:2px solid #5e3a85;border-radius:9px;padding:5px 10px;text-decoration:none;margin-top:8px}
+.go.g{background:#2f7d4f;border-color:#1f5533}
+.go.b{background:#2a5f96;border-color:#1b3f66}
+.qa{background:#fff6f2;border:2.5px solid #a8381f;border-radius:14px;padding:14px;margin:0 0 12px;box-shadow:4px 4px 0 rgba(74,47,24,.14)}
+.qa h2{margin:0 0 8px;font-size:15px;font-weight:900;color:#a8381f}
+.qa .q{font-size:12.5px;font-weight:900;color:#8a2f18;margin:10px 0 3px}
+.qa .a{font-size:12.5px;line-height:1.75;color:var(--ink2)}
+.qa .a b{color:#8a2f18}
+.foot{margin-top:16px;font-size:11px;color:var(--ink3);line-height:1.7;text-align:center}
+@media(max-width:420px){h1{font-size:20px}.stats{grid-template-columns:repeat(2,1fr)}}
+</style><style>
+details{border:1.5px dashed rgba(74,47,24,.3);border-radius:9px;margin:8px 0;background:rgba(255,255,255,.55)}
+details summary{cursor:pointer;padding:8px 10px;font-weight:800;font-size:12.5px;color:var(--ink);list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸ ";color:var(--red);font-weight:900}
+details[open] summary::before{content:"▾ "}
+details .dbody{padding:0 11px 10px;font-size:12px;line-height:1.7;color:var(--ink2)}
+details .dbody b{color:var(--ink)}
+.mini{font-size:11px;color:var(--ink3);line-height:1.6}
+.chk{list-style:none;margin:0;padding:0}
+.chk li{padding:5px 0 5px 22px;position:relative;font-size:12.5px;line-height:1.6;border-top:1px dashed rgba(74,47,24,.15)}
+.chk li:first-child{border-top:0}
+.chk li::before{content:"□";position:absolute;left:2px;top:5px;color:var(--red);font-weight:900}
+.chk li.done::before{content:"✓";color:var(--g)}
+.chk li.done{color:var(--ink3)}
+</style>
+
+<body>
+<main>
+
+<div class="top">
+  <a class="back" href="index.html">‹ 回农场</a>
+  <div class="who">许绮璇 · 美术 · 航瑞中学</div>
+</div>
+
+<h1>公众号干货 · 评职避坑</h1>
+<p class="sub">这轮把大量公众号翻了个遍，<b>只留深圳/广东本地官方能对上的</b>，外地口径和中介引流话术一律剔除。给你按「你用得上」重排成 7 组：<b>材料清单、答辩、退回原因、继续教育、述职写法、时间线、信息甄别</b>。免费能做的优先标绿。</p>
+
+<div class="stats">
+  <div class="st ok"><div class="n">23</div><div class="l">官方材料项</div></div>
+  <div class="st ok"><div class="n">7</div><div class="l">答辩大忌</div></div>
+  <div class="st no"><div class="n">30+</div><div class="l">退回原因</div></div>
+  <div class="st ok"><div class="n">90</div><div class="l">继续教育学时</div></div>
+</div>
+
+<!-- 1 材料清单 -->
+<div class="card">
+  <h2>① 深圳高级职称 · 完整材料清单 <span class="tag t-ok">去班级管理版</span></h2>
+  <p class="hint">依据：深圳市高级教师职称材料清单（官方清单，公众号转载逐项核对）。已把与你无关的<b>班级管理类证明整体剔除</b>，只留你用得上的。<b>每项都要"证书+文件+过程材料"三件套</b>，缺一就被退。</p>
+
+  <details open><summary>基本条件（8 项，学校开证明为主）</summary><div class="dbody">
+    <ul class="chk">
+      <li>师德师风证明（历任学校分别开，年数够）</li>
+      <li>年度考核证明（合格次数够，近 2 年合格以上）</li>
+      <li>未受处理处分证明（历任学校开）</li>
+      <li>继续教育证明（学校认证开具，见第 4 组）</li>
+      <li>教师资格证 / 学历学位证 / 一级教师职称证</li>
+      <li>任现职（一级教师）证明 + 人事系统人员信息表</li>
+    </ul>
+  </div></details>
+
+  <details><summary>学历资历 · 硬门槛（2 项）</summary><div class="dbody">
+    <ul class="chk">
+      <li>一级教师岗位满 5 年（本科/学士/硕士）或博士满 2 年</li>
+      <li><b>城镇教师要有 1 年以上薄弱学校或农村学校任教经历</b>（支教、民办、少数民族班、选派支教年限可视为；职级制校长交流轮岗可视同）——这条是硬门槛，早核</li>
+    </ul>
+  </div></details>
+
+  <details><summary>育人工作（班级管理类已略，留这几项）</summary><div class="dbody">
+    <ul class="chk">
+      <li>育人工作成绩佐证（面向初中生身心发展、引导健康成长的成绩）</li>
+      <li>育人经验总结材料或案例</li>
+      <li>教师同行评价高的佐证</li>
+      <li>开展家访、家校共育效果好的佐证</li>
+    </ul>
+    <p class="mini">注：原清单里的班级年限/班级表彰类证明与你的情况无关，已整体剔除；育人板块用<b>学科育人、社团辅导、学情帮扶</b>这几项顶上即可。</p>
+  </div></details>
+
+  <details><summary>课程教学（8 项，多要过程材料）</summary><div class="dbody">
+    <ul class="chk">
+      <li>教学业绩佐证（形成教学风格、业绩显著）</li>
+      <li>学情分析报告（本人签字，近 1 年 1 份）</li>
+      <li>周课时量证明（<b>附近 5 年原始课表</b>，教务处盖章）</li>
+      <li>循环教学证明（初中循环教学 1 次以上，或毕业班把关 3 年）</li>
+      <li>教学示范证明（<b>每年校级公开课 1 次以上</b>，或区级以上示范课 1 次，或区级以上教学比赛奖）</li>
+      <li>其他课程教学证明（活动课程/选修课/社团指导）</li>
+      <li>教学满意度证明（近 5 年学生满意度调查）</li>
+      <li>课程改革、教学方法成果佐证（已推广运用）</li>
+    </ul>
+  </div></details>
+
+  <details open><summary>教研科研（七选二 · 你只差这块，重点看）</summary><div class="dbody">
+    <p class="mini">七项满足两项即可，你最适合走 <b>④论文 + ①课题</b>：</p>
+    <ul class="chk">
+      <li class="done">④ 论文 2 篇（1 篇育人方面，至少 1 篇专业论文<b>正式刊物发表</b>或区级以上宣读）——附封皮/扉页/目录/论文，<b>还要国家新闻出版署查询 + 三大网检索佐证</b></li>
+      <li>① 课题：主持或参与（<b>除主持人外排名前 6</b>）本学科区级以上课题，通过结题验收/成果鉴定</li>
+      <li>③ 教学/教研成果获市教学成果二等奖、省三等奖以上（前 6）</li>
+      <li>② 著作：本人撰写≥4 万字（周期长，暂缓，见农场发表认定页）</li>
+      <li>⑤ 教材/教师用书（主编或参编、除主编外前 6）</li>
+      <li>⑥ 省级教研基地项目 / 资源被市级以上采用</li>
+      <li>⑦ 研究成果转化为市级以上政策文件或决策参考（前 6）</li>
+    </ul>
+  </div></details>
+
+  <details><summary>示范引领 + 其他（4 项）</summary><div class="dbody">
+    <ul class="chk">
+      <li>承担区级以上教研活动任务证明</li>
+      <li>教育教学带头人证明（指导青年教师有成效）</li>
+      <li>优先申报证明（区级以上人民政府/教育行政部门/教研部门表彰）</li>
+      <li>校内兼职（教研组长/备课组长等）、支边支教、交流轮岗证明</li>
+    </ul>
+  </div></details>
+  <p class="mini" style="margin-top:8px">⚠️ 全表材料<b>有效证明时间有截止日</b>（清单样例为 2024.12.31，你按 2027 上半年申报轮次的实际截止日走）——截止后新增的成果不计入本轮。</p>
+</div>
+
+<!-- 2 答辩 -->
+<div class="card">
+  <h2>② 答辩 · 高级全员要考 <span class="tag t-no">硬仗</span></h2>
+  <p class="hint">官方依据：《广东省中小学教师职称评审办法》第二十一条——对申报正高级、高级的教师<b>组织面试答辩，答辩结果作为评审的重要依据</b>。多源交叉后，下面这些是一线反复验证的。</p>
+  <div class="rowline"><div class="g1">1</div><div class="gn"><b>讲课是生死线</b>：一线经验帖原话——讲课约 70 分，基本决定成败；把课研究透，答辩提问多半就指向备课核心点。</div></div>
+  <div class="rowline"><div class="g1">2</div><div class="gn"><b>4 分钟亮剑</b>：前 4 分钟把教学重点和核心亮给评委；临近结束没讲到关键，宁可跳中间直接收尾，保完整。</div></div>
+  <div class="rowline"><div class="g1">3</div><div class="gn"><b>板书必须有</b>：整节无板书＝教学设计缺失、重难点不清。居中写课题，主板列要点/导图，副板留示范区，离场前擦净。</div></div>
+  <div class="rowline"><div class="g1">4</div><div class="gn"><b>无生也要有互动</b>：设计 2—3 处真实感师生互动，有提问、有补充、有点评，用转述语带出答案，别全程自说自话。</div></div>
+  <div class="rowline"><div class="g1">5</div><div class="gn"><b>三步应答法</b>：先接话（"感谢提问，我谈谈做法"争 3 秒）→ 再举例（搬真实教学实例，讲试错也行）→ 拿不准就诚恳收尾（"积累还不够系统，请评委指教"）。真诚比硬撑得分高。</div></div>
+  <div class="rowline"><div class="g1">6</div><div class="gn"><b>别反驳评委</b>：追问时最忌"您可能没理解我的意思"——态度比内容更败好感。</div></div>
+  <div class="rowline"><div class="g1">7</div><div class="gn"><b>七大忌速记</b>：拖时间、无板书、答卡壳、假互动、反驳辩解、照本宣科、自我介绍泄信息（<b>进场不做自我介绍</b>）。</div></div>
+  <div class="judge"><b>高频提问（按你的材料准备）：</b>本课设计依据什么｜学情与差异化怎么做的｜你的论文/课题如何转化到课堂｜对新课标、"双减"的理解｜未来三年职业规划｜最大优势和不足（要带证据，别说虚的）。<br><b>练法：</b>每学期一次"10 分钟微型课 + 5 分钟问答"，录像复盘。答辩题大多从你提交的论文、课题、公开课里出，<b>材料核心数据要熟到能脱口</b>。</div>
+</div>
+
+<!-- 3 退回原因 -->
+<div class="card">
+  <h2>③ 材料退回 · 高频原因自查 <span class="tag t-no">最易翻车</span></h2>
+  <p class="hint">深圳官方指南：申报材料不符合规定的，<b>一次性告知补正，逾期未补正视为放弃</b>。退回绝大多数不是能力问题，是细节。按下面逐条自查（外地经验已剔，只留普适硬规则）。</p>
+  <details open><summary>资格类（条件不符最硬，先核这 4 条）</summary><div class="dbody">
+    <ul class="chk">
+      <li><b>任职年限从聘任文件落款起算</b>，不是证书发证日——按足年足月，差半年就被退</li>
+      <li><b>单位名称与公章完全一致</b>（集团校/分校/校区最易错），从聘任文件、课表、考核表上抄，别凭记忆</li>
+      <li>申报系列级别选错＝整单重填、附件全废（中小学教师系列，选定不可逆）</li>
+      <li>师德承诺书<b>须本人手写签名</b>，打印/电子签名可能判无效</li>
+      <li>工作经历别断档/重叠，借调、轮岗、支教、进修单独成段注证明人</li>
+    </ul>
+  </div></details>
+  <details><summary>业绩佐证类（只有证书没有过程，直接打折）</summary><div class="dbody">
+    <ul class="chk">
+      <li>课时量证明要<b>教务处盖章 + 近 5 年原始课表</b>，只写"周课时 X 节"不认</li>
+      <li>公开课要有<b>教案、听课记录、评价表</b>，一张奖状不认；还要主办单位通知</li>
+      <li>指导青年要有<b>结对文件 + 指导过程记录 + 对方成长成果</b>三件套，一封感谢信没用</li>
+      <li>获奖要有<b>正式表彰文件</b>（能核主办方与层级），只有证书照片不够</li>
+      <li>奖项看主办方——<b>学会/协会/组委会/平台办的比赛可能不在白名单</b>，绩效可能不认（你的后 8 项指导奖同理，先问科研处）</li>
+      <li>家访、社团、德育写了要能举证（方案+记录+成效），纯文字说明不认</li>
+      <li>别堆材料：把 5 件说得清的事做到完美 &gt; 20 件各一句</li>
+    </ul>
+  </div></details>
+  <details><summary>教研成果类（你主攻这块，红线最密）</summary><div class="dbody">
+    <ul class="chk">
+      <li>刊物要在<b>国家新闻出版署可查</b>，刊名一字不差，<b>查询截图附在论文后</b></li>
+      <li><b>增刊、专刊、副刊、论文集、一号多刊一律不算</b>；用稿通知/清样稿不算已发表</li>
+      <li>知网/万方/维普要能<b>检索到全文</b>（只题目录/摘要不够）</li>
+      <li><b>论文方向与任教学科一致</b>——美术老师交班级管理随笔可能被判不相关</li>
+      <li>作者位次按实际填，别按理想填；合著注明本人撰写章节字数</li>
+      <li>课题要<b>完整链条</b>：立项文件 + 开题 + 中期 + 结题 + 成果应用，只有结证书不认，还要写本人排名与分工</li>
+      <li>交<b>查重报告</b>，重复率超阈值不予送审</li>
+      <li>系统填的代表作标题要与上传附件<b>一字不差</b></li>
+    </ul>
+  </div></details>
+  <details><summary>形式类（最冤也最好改）</summary><div class="dbody">
+    <ul class="chk">
+      <li>扫描件清晰、方向正、不缺页、无反光遮挡</li>
+      <li>该盖的章齐全，别盖在空白处，复印件注"与原件相符"</li>
+      <li>文件命名"材料名称+姓名"，别叫"1""新建文档""扫描件"</li>
+      <li>上传前核对系统与附件信息一致，别传旧版本</li>
+    </ul>
+  </div></details>
+</div>
+
+<!-- 4 继续教育 -->
+<div class="card">
+  <h2>④ 继续教育 2026 新规 <span class="tag t-ok">公需课免费</span></h2>
+  <p class="hint">广东官方口径（省人社厅/教师继续教育平台通知）。这是职称的<b>硬性前置</b>，且公需课不花钱，务必按时做完。</p>
+  <div class="rowline"><div class="g1">1</div><div class="gn"><b>90 学时 = 公需 30 + 专业 42 + 选修 18</b>，三类<b>不能互相替代</b>，缺一类当年就不通过。</div></div>
+  <div class="rowline"><div class="g1">2</div><div class="gn"><b>2026 公需课两个专题</b>任选一学满 30 学时："人工智能赋能高质量发展" / "加快培育发展新质生产力"。</div></div>
+  <div class="rowline"><div class="g1">3</div><div class="gn"><b>免费平台</b>：广东省教师继续教育信息管理平台（广东二师在线）jsglpt.gds.edu.cn；学完自动同步，通常 14 个工作日到专技网。</div></div>
+  <div class="rowline"><div class="g1">4</div><div class="gn"><b>时间红线：2027 年 4 月 30 日截止</b>，逾期不提供补学——2027 上半年申报前必须搞定。</div></div>
+  <div class="rowline"><div class="g1">5</div><div class="gn">专业课/选修课可在平台申报；<b>发表论文、出版专著、完成课题等成果可折抵学时</b>（部分高校口径每项计 28 学时，<b>中小学以本校人事/科研处口径为准，先问一句</b>）。</div></div>
+  <div class="judge ok">职称申报只要求提供<b>评审年度的继续教育证书</b>——系统在省专技系统打印、学校盖章。你 2027 上半年申报，重点盯 2026 年度这张证书是否合格。</div>
+</div>
+
+<!-- 5 述职写法 -->
+<div class="card">
+  <h2>⑤ 述职报告 / 教学述评写法 <span class="tag t-ok">能短期补</span></h2>
+  <p class="hint">多篇一线经验交叉：评委最反感"热爱教育事业、认真备课"这类抒情——<b>无法举证 = 无法判断你的能力</b>。核心六字：<b>去抒情、重实绩</b>。</p>
+  <div class="rowline"><div class="g1">1</div><div class="gn"><b>开篇 150 字</b>：基本信息、一级聘任时间、任教学科、核心成效，干净务实不抒情。</div></div>
+  <div class="rowline"><div class="g1">2</div><div class="gn"><b>师德落地写实</b>：用学困生帮扶、家访、特殊学生关爱等真实小事，别喊口号。</div></div>
+  <div class="rowline"><div class="g1">3</div><div class="gn"><b>教学履职量化（全文最重）</b>：年均课时、毕业班经历、公开课次数、质量提升、培优补差成效——<b>用数据，能与附件一一对应</b>。</div></div>
+  <div class="rowline"><div class="g1">4</div><div class="gn"><b>育人板块</b>：没有班级管理岗位的，重点写<b>学科德育、课后服务育人、社团指导、学情帮扶、心理疏导</b>，把这块补实。</div></div>
+  <div class="rowline"><div class="g1">5</div><div class="gn"><b>教研科研拔高</b>：课题分工与成效、论文、优质课、校本教研、师徒结对，写清个人分工和级别。</div></div>
+  <div class="judge"><b>教学述评写成闭环，别写散文：</b>学情基线（用数据说起点）→ 目标与策略 → 过程证据 → 成效对比（前后测数据）→ 反思与迭代。<br>全程可举证，通篇"认真备课"评委无法给分。<b>反思要写"正在改进的不足"</b>，别过度自我否定、别归因外部。</div>
+</div>
+
+<!-- 6 时间线 -->
+<div class="card">
+  <h2>⑥ 时间线 · 2027 上半年申报倒推 <span class="tag t-mid">踩点</span></h2>
+  <p class="hint">广东职称评审通用节奏（官方文件 + 本地申报指南），具体以你校/区通知为准。</p>
+  <div class="rowline"><div class="g1">现在</div><div class="gn"><b>筹备期</b>：补继续教育学时、梳理 3—5 项核心业绩、投论文（见刊要半年！）、核学历社保;<b>成果有截止日，新增成果可能赶不上本轮</b>。</div></div>
+  <div class="rowline"><div class="g1">1—3月</div><div class="gn"><b>网上申报</b>：系统开放，单位公示不少于 5 个工作日；<b>最晚 2 月中填完</b>，留时间应对退回。</div></div>
+  <div class="rowline"><div class="g1">4—6月</div><div class="gn"><b>评审答辩</b>：评委会核验材料、全员答辩；全省 6 月底前完成。</div></div>
+  <div class="rowline"><div class="g1">6—8月</div><div class="gn"><b>公示发证</b>：公示 5—7 个工作日，无异议后广东政务服务网下电子证书，与纸质同等效力。</div></div>
+  <div class="judge no"><b>两件现在就得做、临时补不了的：</b>①论文见刊要排期半年以上，越晚越来不及；②课题从立项到结题要 1—3 年，没结题不给分。<b>能短期补的：</b>继续教育、述职写法、答辩状态、论文查重检索材料。</div>
+</div>
+
+<!-- 7 甄别 -->
+<div class="card" style="border-color:#a8381f;background:#fff8f2">
+  <h2 style="color:#a8381f">⑦ 公众号信息甄别 · 只看深圳的 <span class="tag t-no">避中介</span></h2>
+  <p class="hint" style="color:#8a2f18">这轮翻公众号踩到一个坑：不少"职称干货"号其实是中介，文末挂微信号"免费领资料/包过/通过率 82%"。<b>信息可对，渠道别信。</b></p>
+  <div class="rowline"><div class="g1">✓</div><div class="gn"><b>可信来源</b>：深圳市人社局《职称评审申报指南》、广东省人社厅/教育厅标准条件、佛山人社局转发原文、科研处钉钉原表、学校通知。</div></div>
+  <div class="rowline"><div class="g1">✗</div><div class="gn"><b>中介号特征</b>：文末加微信"免费分析/包过/绿色通道/通过率数字"、"扫码领资料"、卖"答辩定制/课题申报服务"——<b>全是引流，别付费、别给资料</b>。</div></div>
+  <div class="rowline"><div class="g1">✗</div><div class="gn"><b>外地口径不套用</b>：别的省、别的市的"几年/几篇/多少分"只作参考，<b>一律以深圳/广东和本校文件为准</b>。</div></div>
+  <div class="rowline"><div class="g1">✓</div><div class="gn"><b>本地核验</b>：区级证书先去 <b>cert.baoan.edu.cn:236</b> 查能否查到；刊物上 <b>nppa.gov.cn</b> 查 CN 号；论文看三大网。<b>每项业绩"证书+文件+过程材料"三件套</b>。</div></div>
+  <div class="judge no"><b>一句话原则：</b>免费、官方、能核验的才做；要你掏钱、加微信、发个人资料的，一律绕开。最终算不算，以本校科研处/评委会审核为准。</div>
+</div>
+
+<p class="foot">来源：深圳市人社局《职称评审申报指南》· 广东省中小学教师职称评审办法/标准条件 · 广东省继续教育官方通知 · 多篇一线公众号经验交叉核对（已剔除外地口径与中介引流）· 2026-12 核<br>本页只做对照与提醒，不代替填报，也不代写任何材料 · 农场内部条目，随官方新通知更新</p>
+
+</main>
+</body>
+</html>
