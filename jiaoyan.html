@@ -52,13 +52,13 @@ h1{font-size:23px;line-height:1.3;margin:6px 0 6px;letter-spacing:.01em}
 
 .rowline{display:flex;gap:7px;align-items:flex-start;padding:7px 0;border-top:1px dashed rgba(74,47,24,.2);font-size:12.5px;line-height:1.65}
 .rowline:first-of-type{border-top:0}
-.rowline .g1{flex:0 0 22px;font-weight:900;color:var(--ink3);font-size:11px;padding-top:2px}
+.rowline .g1{flex:0 0 auto;white-space:nowrap;min-width:22px;font-weight:900;color:var(--ink3);font-size:11px;padding-top:2px}
 .rowline .gn{flex:1}
 .rowline .gn b{color:var(--ink)}
 .judge{margin-top:9px;background:#fff8ec;border:1.5px solid #d8b98a;border-radius:9px;padding:9px 10px;font-size:12px;line-height:1.75;color:var(--ink2)}
 .judge b{color:var(--ink)}
 .judge.ok{background:#f4faec;border-color:#a8cf82}
-.judge.no{background:#fff3f0;border-color:#e0a08c}
+.judge.bad{background:#fff3f0;border-color:#e0a08c}
 .judge.blue{background:#f2f7fc;border-color:#9dbdd9}
 .say{background:#f7f3fb;border:1.5px solid #c3aede;border-radius:9px;padding:9px 10px;font-size:12px;line-height:1.8;color:#4a3560;margin:8px 0 0}
 .say q{quotes:"“" "”";font-weight:700;color:#5b3d7d}
@@ -145,7 +145,7 @@ td b{color:var(--ink)}
     <span style="font-size:11px;color:#6b5b7d">——三句话里包含：身份、内容、能给别人的东西、服从安排。不要问“有没有名额”，问“排哪周”。</span>
   </div>
 
-  <div class="judge no"><b>常见被拒原因（提前避开）：</b>① 只说要上课，没有具体课题；② 时间说“我都行”，教研员没法排；③ 要教研员帮你借场地/调课——这些是自己先跟学校协调好，再报。</div>
+  <div class="judge bad"><b>常见被拒原因（提前避开）：</b>① 只说要上课，没有具体课题；② 时间说“我都行”，教研员没法排；③ 要教研员帮你借场地/调课——这些是自己先跟学校协调好，再报。</div>
 </div>
 
 <!-- 3 命题 -->
@@ -215,7 +215,7 @@ td b{color:var(--ink)}
     <b>③ 活动结束后：</b><q>X 老师，今天活动照片和课件我整理好了，发您存档。下次有需要随时叫我。</q>
   </div>
 
-  <div class="judge no"><b>三个别做：</b>① 别在群里公开问“谁能带我”，私聊教研员；② 别只交 PPT 不留痕，没照片等于没发生；③ 别等活动结束才要证书，当场要最顺。</div>
+  <div class="judge bad"><b>三个别做：</b>① 别在群里公开问“谁能带我”，私聊教研员；② 别只交 PPT 不留痕，没照片等于没发生；③ 别等活动结束才要证书，当场要最顺。</div>
 </div>
 
 <div class="card" style="border-color:#2f7d4f;background:#f6fbf0">

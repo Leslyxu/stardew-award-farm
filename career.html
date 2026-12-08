@@ -128,6 +128,22 @@ ol.traps li b{display:block;font-weight:900;margin-bottom:2px}
 
 /* 键盘可见焦点：无障碍 */
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #c98b2d;outline-offset:2px;border-radius:4px}
+
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 4px;padding-bottom:2px}
+.tscroll table{min-width:560px}
+.tscroll::-webkit-scrollbar{height:5px}
+.tscroll::-webkit-scrollbar-thumb{background:#d9c7a4;border-radius:3px}
+
+@media(max-width:520px){
+ .tscroll:has(.mobtbl){overflow-x:visible}
+ .mobtbl{display:block;min-width:0!important;width:100%}
+ .mobtbl tr{display:block;border:1.5px solid #e0d2b4;border-radius:10px;padding:8px 10px;margin:0 0 8px;background:#fffdf7}
+ .mobtbl tr:first-child{display:none}
+ .mobtbl td{display:flex;gap:7px;border:0;padding:2px 0;font-size:12.5px;line-height:1.6}
+ .mobtbl td::before{content:attr(data-l);flex:0 0 56px;color:#a08c6c;font-weight:900;font-size:10.5px;line-height:1.9}
+ .mobtbl td:first-child{display:block;white-space:normal!important;font-weight:900;font-size:13px;padding:0 0 5px;margin:0 0 4px;border-bottom:1px dashed #e5ded2}
+ .mobtbl td:first-child::before{display:none}
+}
 </style>
 
 <style>
@@ -218,23 +234,23 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))!important}
 <h2 id="jx">③ 绩效加不加分<span>看学校自己的细则，不是全市统一</span></h2>
 <div class="card">
 <p>绩效是<b>各校自己定量化细则</b>，没有全市统一标准。从各地公开的学校细则看，通行做法是：</p>
-<table class="tbl">
+<div class="tscroll"><table class="tbl mobtbl">
 <tr><th>成果类型</th><th>常见赋分（示例）</th><th>说明</th></tr>
-<tr><td>正式发表论文</td><td>国家级4 / 省级3 / 市级2</td><td>需 CN+ISSN；增刊、专刊、论文集不赋分</td></tr>
-<tr><td>教育学会获奖论文</td><td>省市级学会按教研室<b>折半</b></td><td>有细则直接写"省市级教育学会按省市级教研室论文折半赋分"</td></tr>
-<tr><td>指导学生获奖</td><td>按级别另算</td><td>和本人获奖同等重要，别只盯自己</td></tr>
-</table>
+<tr><td data-l="成果类型">正式发表论文</td><td data-l="常见赋分（示例）">国家级4 / 省级3 / 市级2</td><td data-l="说明">需 CN+ISSN；增刊、专刊、论文集不赋分</td></tr>
+<tr><td data-l="成果类型">教育学会获奖论文</td><td data-l="常见赋分（示例）">省市级学会按教研室<b>折半</b></td><td data-l="说明">有细则直接写"省市级教育学会按省市级教研室论文折半赋分"</td></tr>
+<tr><td data-l="成果类型">指导学生获奖</td><td data-l="常见赋分（示例）">按级别另算</td><td data-l="说明">和本人获奖同等重要，别只盯自己</td></tr>
+</table></div>
 <p>所以学会征文对绩效：<b class="mid">可能有，但折半、分值低、且有年度上限</b>。真正拉开绩效差距的是正式发表和获奖指导。本校具体认不认、折多少，要看科研处那本绩效细则——那才是最硬的依据。</p>
 </div>
 
 <h2 id="yours">④ 手上的材料，有没有能用的<span>逐份核对过了</span></h2>
 <div class="card">
 <p>手上是两份材料：<b>2026 投稿包</b> 和一份<b>清单文本</b>。逐份核对如下：</p>
-<table class="tbl">
+<div class="tscroll"><table class="tbl mobtbl">
 <tr><th>材料</th><th>里面是什么</th><th>能评职称/绩效吗</th></tr>
-<tr><td>投稿包 9 个文件夹</td><td>全是"要去投稿"的要求、正文草稿、申报表模板、作品占位</td><td class="no">✗ 一份都没发表，没有样刊、没有证书、没有收录证明</td></tr>
-<tr><td>粘贴文本</td><td>赛事/课题清单和写作话术，含“把已发论文打包评奖”一类提示</td><td class="no">✗ 是清单和话术，不是成果本身</td></tr>
-</table>
+<tr><td data-l="材料">投稿包 9 个文件夹</td><td data-l="里面是什么">全是"要去投稿"的要求、正文草稿、申报表模板、作品占位</td><td class="no" data-l="能评职称/绩效吗">✗ 一份都没发表，没有样刊、没有证书、没有收录证明</td></tr>
+<tr><td data-l="材料">粘贴文本</td><td data-l="里面是什么">赛事/课题清单和写作话术，含“把已发论文打包评奖”一类提示</td><td class="no" data-l="能评职称/绩效吗">✗ 是清单和话术，不是成果本身</td></tr>
+</table></div>
 <p><b>结论：这两份材料里，目前没有任何一样是"已发表、能拿去评职称"的成果。</b>两份都是“准备去投”的材料，没有一份已发表。</p>
 <p><b class="k y">建议</b>：如果目标是评职称或绩效，优先级应该是——<b>①先把一篇正式论文投到有刊号、三大网能查的期刊（周期 3—6 个月，要提前）</b>；②学会征文当练手和绩效小额加分，别当主力；③赛事指导奖、课题，才是现在就能攒的硬材料。</p>
 </div>
@@ -266,13 +282,13 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))!important}
 
 <div class="card">
 <h3>C. 免费投稿平台 · 别再花冤枉钱</h3>
-<table class="tbl">
+<div class="tscroll"><table class="tbl mobtbl">
 <tr><th>平台</th><th>能干什么</th><th>收费吗</th></tr>
-<tr><td><a href="https://www.ncpssd.org/" target="_blank" rel="noopener">国家哲学社会科学文献中心</a></td><td>免费下载社科/教育类全文</td><td class="yes">完全免费</td></tr>
-<tr><td>中国知网「作者投稿平台」</td><td>直接投期刊，跟踪审稿</td><td class="yes">不收费</td></tr>
-<tr><td>各刊官网/官方邮箱</td><td><b>最推荐</b>：绕开中介，直投编辑部</td><td class="yes">不收费</td></tr>
-<tr><td>省/市教育学会征文</td><td>练手 + 绩效加分</td><td class="yes">一般不收费</td></tr>
-</table>
+<tr><td data-l="平台"><a href="https://www.ncpssd.org/" target="_blank" rel="noopener">国家哲学社会科学文献中心</a></td><td data-l="能干什么">免费下载社科/教育类全文</td><td class="yes" data-l="收费吗">完全免费</td></tr>
+<tr><td data-l="平台">中国知网「作者投稿平台」</td><td data-l="能干什么">直接投期刊，跟踪审稿</td><td class="yes" data-l="收费吗">不收费</td></tr>
+<tr><td data-l="平台">各刊官网/官方邮箱</td><td data-l="能干什么"><b>最推荐</b>：绕开中介，直投编辑部</td><td class="yes" data-l="收费吗">不收费</td></tr>
+<tr><td data-l="平台">省/市教育学会征文</td><td data-l="能干什么">练手 + 绩效加分</td><td class="yes" data-l="收费吗">一般不收费</td></tr>
+</table></div>
 <p><b class="k r">红线</b>凡是<b>收"发表费""版面费代交""包发核心"</b>的中介，一律不碰。<b>正规期刊投稿不通过中介，编辑部邮箱投稿本身是免费的。</b>刊号真伪去<a href="https://www.nppa.gov.cn/" target="_blank" rel="noopener">国家新闻出版署 ›</a>查。</p>
 </div>
 
@@ -287,15 +303,15 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))!important}
 
 <div class="card star">
 <h3>你缺的：表里"有栏目、你却为空"的四类硬材料</h3>
-<table class="tbl">
+<div class="tscroll"><table class="tbl mobtbl">
 <tr><th>职称硬通货</th><th>表里有吗</th><th>你手上有吗</th><th>结论</th></tr>
-<tr><td>① 正式发表论文（CN/ISSN+三大网）</td><td class="no">空白</td><td class="no">✗ 全是"准备投"</td><td class="no">最大缺口</td></tr>
-<tr><td>② 出版著作/教材（ISBN）</td><td class="no">空白</td><td class="no">✗ 无</td><td class="mid">缺口·周期长</td></tr>
-<tr><td>③ 主持或参与（排名前 6）县级以上课题并结题验收</td><td class="no">空白</td><td class="no">✗ 无</td><td class="yes">可补·有入口</td></tr>
-<tr><td>④ 政府/教育局教学成果奖</td><td class="no">空白</td><td class="no">✗ 无</td><td class="mid">缺口·难</td></tr>
-<tr><td>⑤ 个人专业创作/入会/作品展</td><td class="no">空白</td><td class="no">✗ 无</td><td class="yes">可补·对口</td></tr>
-<tr><td>⑥ 指导学生获奖（白名单指导奖）</td><td class="mid">仅 1 条</td><td class="no">✗ 无</td><td class="yes">最易补</td></tr>
-</table>
+<tr><td data-l="职称硬通货">① 正式发表论文（CN/ISSN+三大网）</td><td class="no" data-l="表里有吗">空白</td><td class="no" data-l="你手上有吗">✗ 全是"准备投"</td><td class="no" data-l="结论">最大缺口</td></tr>
+<tr><td data-l="职称硬通货">② 出版著作/教材（ISBN）</td><td class="no" data-l="表里有吗">空白</td><td class="no" data-l="你手上有吗">✗ 无</td><td class="mid" data-l="结论">缺口·周期长</td></tr>
+<tr><td data-l="职称硬通货">③ 主持或参与（排名前 6）县级以上课题并结题验收</td><td class="no" data-l="表里有吗">空白</td><td class="no" data-l="你手上有吗">✗ 无</td><td class="yes" data-l="结论">可补·有入口</td></tr>
+<tr><td data-l="职称硬通货">④ 政府/教育局教学成果奖</td><td class="no" data-l="表里有吗">空白</td><td class="no" data-l="你手上有吗">✗ 无</td><td class="mid" data-l="结论">缺口·难</td></tr>
+<tr><td data-l="职称硬通货">⑤ 个人专业创作/入会/作品展</td><td class="no" data-l="表里有吗">空白</td><td class="no" data-l="你手上有吗">✗ 无</td><td class="yes" data-l="结论">可补·对口</td></tr>
+<tr><td data-l="职称硬通货">⑥ 指导学生获奖（白名单指导奖）</td><td class="mid" data-l="表里有吗">仅 1 条</td><td class="no" data-l="你手上有吗">✗ 无</td><td class="yes" data-l="结论">最易补</td></tr>
+</table></div>
 <p><b class="k g">诊断</b>真正拉开差距的是 <b>①论文 ③课题 ⑤专业创作 ⑥学生指导奖</b>——这四块奖杯农场里都有现成入口，照着投就行。<b class="no">注意：课题必须"结题验收"才算——立项通知书不算、还在做的项目不算；主持最稳，参与也认，但须排在除主持人外前 6 名。论文要拿到样刊+三大网可查，录用通知不算。</b></p>
 </div>
 

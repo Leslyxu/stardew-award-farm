@@ -66,7 +66,10 @@ body:not(.js) #rest,body:not(.js) #hint,body:not(.js) .picks .pk b{display:none!
 .nrow{display:flex;gap:10px;align-items:baseline;padding:7px 0;border-top:1px dashed #e5ded2}
 .nrow:first-of-type{border-top:0;padding-top:2px}
 .nrow span{font-size:12.8px;color:#5d5346;font-weight:700;line-height:1.45}
-.nrow i{font-style:normal;font-size:11px;color:#a2543f;font-weight:800;white-space:nowrap;margin-left:auto;flex:0 0 auto}
+.nrow{flex-wrap:wrap}
+.nrow span{flex:1 1 auto;min-width:0}
+.nrow i{font-style:normal;font-size:11px;color:#a2543f;font-weight:800;white-space:normal;flex:1 1 100%;margin-left:0;line-height:1.6}
+@media(min-width:560px){.nrow{flex-wrap:nowrap}.nrow i{white-space:nowrap;margin-left:auto;flex:0 0 auto}}
 .fbn a{color:#2b6f95;font-weight:800}
 .pk{font:inherit;font-size:11.5px;font-weight:800;color:var(--ink2);background:var(--card);
  border:2.5px solid rgba(74,47,24,.26);border-radius:12px;padding:8px 4px 7px;cursor:pointer;
@@ -533,7 +536,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))!important}
  <p class="fbl">市级以上：市教育局体系（市美育基本功、写生大赛、美润鹏城）+ 工会/文联体系；点「市级以上」筛选只看市、省、国家级</p>
  <p class="fbn">12-02 的「高中 AI 赋能案例」限高中，本学段不适用，已单列。</p>
  <p class="fbn">看到这段，说明页面脚本没有运行起来。请用手机自带浏览器（Safari / Chrome）重新打开一次；仍然这样，说明脚本未加载完成，请用手机自带浏览器重新打开。</p>
- <p class="fbn"><a href="submit.html">急投成稿（三件能直接交）›</a> ｜ <a href="papers.html">论文与课题库（348 条）›</a> ｜ <a href="theory.html">理论前沿（2025—2026）›</a> ｜ <a href="map.html">研究趋势（什么在涨、什么在退）›</a> ｜ <a href="career.html">发表与认定›</a> ｜ <a href="next.html">未来6个月›</a> ｜ <a href="keti.html">课题作战室›</a> ｜ <a href="write.html">论文写作台›</a> ｜ <a href="match.html">赛事雷达›</a> ｜ <a href="title.html">职称材料台›</a> ｜ <a href="awards.html">获奖台账›</a> ｜ <a href="mybase.html">我的家底·填表对照›</a> ｜ <a href="tips.html">公众号干货·避坑›</a> ｜ <a href="tips2.html">干货第二辑›</a> ｜ <a href="tips3.html">评审人视角›</a> ｜ <a href="tips4.html">出题人手册›</a> ｜ <a href="jiaoyan.html">教研·命题·评卷›</a> ｜ <a href="pingke.html">美术评课手册›</a> ｜ <a href="tools.html">科研工具箱›</a> ｜ <a href="check.html">论文硬闸门›</a></p>
+ <p class="fbn"><a href="submit.html">急投成稿（三件能直接交）›</a> ｜ <a href="papers.html">论文与课题库（348 条）›</a> ｜ <a href="theory.html">理论前沿（2025—2026）›</a> ｜ <a href="map.html">研究趋势（什么在涨、什么在退）›</a> ｜ <a href="career.html">发表与认定›</a> ｜ <a href="next.html">未来6个月›</a> ｜ <a href="keti.html">课题作战室›</a> ｜ <a href="write.html">论文写作台›</a> ｜ <a href="match.html">赛事雷达›</a> ｜ <a href="stu.html">学生报名页›</a> ｜ <a href="title.html">职称材料台›</a> ｜ <a href="awards.html">获奖台账›</a> ｜ <a href="mybase.html">我的家底·填表对照›</a> ｜ <a href="tips.html">公众号干货·避坑›</a> ｜ <a href="tips2.html">干货第二辑›</a> ｜ <a href="tips3.html">评审人视角›</a> ｜ <a href="tips4.html">出题人手册›</a> ｜ <a href="jiaoyan.html">教研·命题·评卷›</a> ｜ <a href="pingke.html">美术评课手册›</a> ｜ <a href="tools.html">科研工具箱›</a> ｜ <a href="check.html">论文硬闸门›</a></p>
 </div></div>
 <p class="lead" id="lead1">这周最急</p>
 <section class="urgent" id="urgent" hidden></section>
@@ -801,23 +804,31 @@ function offBadge(it){
 
 function stuText(){
  var list=stuF==='sf'?STU.filter(function(x){return !!x.sf}):STU.filter(function(x){return x.id!=='cn-meiyu-workshop'});
- var L=['各位家长好～ 🔴下面这些比赛孩子有兴趣可以自己报名～',''];
- if(stuF==='sf') L.push('下面 '+list.length+' 项白名单比赛都能投书法作品，孩子练书法的可以自己按下面方式报名～每一项写了报名时间、去哪报、怎么报。');
- else L.push('下面每一项都标了国家级/省级白名单第几项，时间、去哪报、交什么、怎么报都写全了，孩子自己报名就好～');
+ var B='https://leslyxu.github.io/stardew-award-farm/';
+ var L=['各位家长好～ 下面是孩子现在能参加的美术比赛（'+list.length+' 项，都是教育部/省教育厅白名单或教育局主办）。',''];
+ L.push('【先说清楚怎么报】');
+ L.push('① 下面这几项都是国家级/省级白名单，要家长按【怎么报】自己上网报，每项都写了三步，照着做就行。');
+ L.push('② 全部免费：报名费、评审费都不收。有人让你交钱、买名额，就是骗子。');
+ L.push('③ 另外一批区级、市级比赛是「学校统一报送」——作品交到 A613，学校统一报，不用家长上网，清单看这一页：https://leslyxu.github.io/stardew-award-farm/stu.html');
+ L.push('④ 拿不准的，直接问许老师，别自己猜。');
  L.push('');
  list.forEach(function(s,i){
   var x=STUX[s.id]||{};
   L.push((i+1)+'、'+s.nm);
   L.push('【级别】'+(x.type||('国家级/省级白名单第'+s.no+'项')));
+  L.push('【能报什么】'+(STU_CAT[s.id]||'书画类'));
   L.push('【报名时间】'+s.when);
-  L.push('【去哪报名】'+(x.entry||s.where));
+  L.push('【怎么报】'+(x.entry||s.where));
   (x.steps||[]).forEach(function(t,j){L.push('  第'+(j+1)+'步：'+t)});
   L.push('【交什么】'+s.what);
   L.push('【作品规格】'+s.size);
+  L.push('【看详情】'+B+'stu.html#'+(STU_LINK[s.id]||''));
   L.push('');
  });
- L.push('自己按上面方式报名就好哈～');
- L.push('小提示：时间每年由主办方重新发布，报名前先看当年公众号公告；寄原作等主办方通知，别自己先寄。老师不代报、也没有任何费用。');
+ L.push('完整 29 项（含区级、市级、书法、AI 绘画）都在这一页，手机点开就能看：');
+ L.push(B+'stu.html');
+ L.push('');
+ L.push('小提示：时间每年由主办方重新发布，报名前先看当年公告；寄原作等主办方通知，别自己先寄。所有比赛都不收费，有人收钱就是骗子。');
  return L.join('\n');
 }
 
@@ -889,6 +900,9 @@ return nav+
  '<p class="snote">完整资料：<a href="submit.html" style="color:#a2462a;font-weight:800">急投成稿›</a>　<a href="papers.html" style="color:#1856a8;font-weight:800">论文课题库›</a>　<a href="world.html" style="color:#1f6f43;font-weight:800">🌍国际库(能引/能投/能检索)›</a>　<a href="mindmap.html" style="color:#1856a8;font-weight:800">思维导图›</a>　<a href="theory.html" style="color:#1856a8;font-weight:800">理论前沿›</a>　<a href="map.html" style="color:#1856a8;font-weight:800">研究趋势›</a>　<a href="career.html" style="color:#1856a8;font-weight:800">发表认定›</a>　<a href="next.html" style="color:#1856a8;font-weight:800">未来6个月›</a>　<a href="keti.html" style="color:#1856a8;font-weight:800">课题作战室›</a>　<a href="write.html" style="color:#1856a8;font-weight:800">论文写作台›</a>　<a href="match.html" style="color:#1856a8;font-weight:800">赛事雷达›</a>　<a href="title.html" style="color:#1856a8;font-weight:800">职称材料›</a>　<a href="awards.html" style="color:#1856a8;font-weight:800">获奖台账›</a>　<a href="mybase.html" style="color:#a2462a;font-weight:800">我的家底·填表对照›</a>　<a href="tips.html" style="color:#8a5ab5;font-weight:800">公众号干货·避坑›</a>　<a href="tips2.html" style="color:#8a5ab5;font-weight:800">干货第二辑›</a>　<a href="tips3.html" style="color:#2a5f96;font-weight:800">评审人视角›</a>　<a href="tips4.html" style="color:#a8381f;font-weight:800">出题人手册›</a>　<a href="tools.html" style="color:#1856a8;font-weight:800">科研工具箱›</a></p>';
 })();
 
+var STU_CAT={'cn-xws':'绘画 / 书法 / 摄影 / 雕塑 / 剪纸','cn-paint-31':'绘画（含绘本）/ 书法 / 摄影 / 造型 / 数字美术','cn-haiyang':'创意设计 / 绘画 / 数字艺术','cn-aiart':'AI 辅助生成数字艺术','gd-hmqc':'书法组 / 美术组 / 当代艺术组（含 AI）','gd-yjhk':'书画 / 手作 / 展演','cn-meiyu-workshop':'工作坊 / 视觉艺术传承创新'};
+var STU_LINK={'cn-xws':'xw','cn-paint-31':'qh','cn-haiyang':'hy','cn-aiart':'ai','gd-hmqc':'hm','gd-yjhk':'yq','cn-meiyu-workshop':'gzf'};
+
 function renderStu(){
  var sfN=STU.filter(function(s){return !!s.sf}).length;
  var list=stuF==='sf'?STU.filter(function(s){return !!s.sf}):STU;
@@ -906,7 +920,8 @@ function renderStu(){
    '<span><i>报名</i>'+esc(s.when)+'</span>'+
    '<span><i>入口</i>'+esc(x.entry||s.where)+lnk+'</span>'+
    steps+
-   '<span><i>规格</i>'+esc(s.size)+'</span></div>';
+   '<span><i>规格</i>'+esc(s.size)+'</span>'+
+   '<span><a href="stu.html#'+(STU_LINK[s.id]||'')+'" style="color:#a2462a;font-weight:900">能报哪些类目、交给谁 ›</a></span></div>';
  }).join('');
  if(!list.length) t='<p class="snote">没有匹配的赛事，换个词试试（可搜赛事名、主办单位、书法）。</p>';
  return '<div class="sbox">'+
@@ -915,7 +930,7 @@ function renderStu(){
   '<div class="fseg" style="margin-top:9px">'+
    '<button class="sf-stu fs'+(stuF!=='sf'?' on':'')+'" data-v="all">全部 '+STU.length+'</button>'+
    '<button class="sf-stu fs'+(stuF==='sf'?' on':'')+'" data-v="sf">只看书法 '+sfN+'</button></div>'+
-  '<p>每一项都标了比赛类型、报名时间和三步报名法。复制后直接发家长群，家长照着做就能报。这 '+STU.length+' 项都在教育部、广东省教育厅白名单内；<a href="match.html" style="color:#1856a8;font-weight:800">完整 9 项见赛事雷达 ›</a>——这里挑的是最适合转给家长的 '+STU.length+' 项。</p>'+
+  '<p>每一项都标了比赛类型、报名时间和三步报名法。复制后直接发家长群，家长照着做就能报。这 '+STU.length+' 项都在教育部、广东省教育厅白名单内；<a href="match.html" style="color:#1856a8;font-weight:800">完整 29 项见赛事雷达（含区级、市级） ›</a>——这里挑的是最适合转给家长的 '+STU.length+' 项。</p>'+
   '<button class="go" id="cpStu2">复制清单 · 转发给家长</button></div>'+
   '<p class="sh">赛事明细（按报名顺序）</p>'+t+
   '<p class="snote">报名时间与入口每年由主办方重新发布，以当年公告为准。作品原件等主办方发寄件通知后再寄。</p>';
@@ -1476,7 +1491,7 @@ document.addEventListener('click',function(e){
    if(t){var d=t.closest('details'); if(d)d.open=true; t.scrollIntoView({behavior:'smooth',block:'start'});}}
  if(e.target.id==='cpPk')cpText(window.__pkBody||'','已复制，粘到 Word 里改校名');
 });
-var BUILD='2026-12-09 07:20',VER='216';
+var BUILD='2026-12-09 08:45',VER='218';
 $('#dt').textContent=BUILD.slice(5)+' 更新 · v'+VER;
 
 /* ============ 真刷新系统：云端动态流 + 实时时钟 + 真对比 ============ */
@@ -1608,7 +1623,7 @@ if(/[?&]r=\d+/.test(location.search)){var e=document.getElementById('dt');
 (function(){
 var HERE=(location.pathname.split('/').pop()||'index.html').split('?')[0]||'index.html';
 var PRIMARY=[['index.html','首页','home'],['papers.html','科研','book'],['world.html','国际','globe'],['mindmap.html','导图','tree'],['title.html','职称','pen']];
-var SECOND=[['submit.html','急投成稿'],['jiaoyan.html','教研·命题·评卷'],['pingke.html','评课手册（用不上可跳过）'],['papers.html','论文库'],['lab.html','科研实操台'],['world.html','国际库'],['mindmap.html','思维导图'],['theory.html','理论前沿'],['map.html','研究趋势'],['career.html','发表认定'],['next.html','未来6个月'],['keti.html','课题作战室'],['write.html','论文写作台'],['match.html','赛事雷达'],['title.html','职称材料'],['awards.html','获奖台账'],['mybase.html','我的家底'],['tips.html','公众号干货'],['tips2.html','干货第二辑'],['tips3.html','评审人视角'],['tips4.html','出题人手册'],['tools.html','科研工具箱'],['check.html','论文硬闸门']];
+var SECOND=[['submit.html','急投成稿'],['jiaoyan.html','教研·命题·评卷'],['pingke.html','评课手册（用不上可跳过）'],['papers.html','论文库'],['lab.html','科研实操台'],['world.html','国际库'],['mindmap.html','思维导图'],['theory.html','理论前沿'],['map.html','研究趋势'],['career.html','发表认定'],['next.html','未来6个月'],['keti.html','课题作战室'],['write.html','论文写作台'],['match.html','赛事雷达'],['stu.html','学生报名页'],['title.html','职称材料'],['awards.html','获奖台账'],['mybase.html','我的家底'],['tips.html','公众号干货'],['tips2.html','干货第二辑'],['tips3.html','评审人视角'],['tips4.html','出题人手册'],['tools.html','科研工具箱'],['check.html','论文硬闸门']];
 var ICON={home:'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',
  book:'M4 4.5h11a2 2 0 0 1 2 2V20H6a2 2 0 0 1-2-2z M4 4.5a2 2 0 0 1 2-2h9v2 M8 8h6 M8 12h6',
  globe:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20 M2 12h20 M12 2c3 3 3 17 0 20 M12 2c-3 3-3 17 0 20',

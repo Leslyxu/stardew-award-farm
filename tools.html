@@ -77,7 +77,7 @@ tr:last-child td{border-bottom:0}
 .tc .jd{font-size:11px;line-height:1.65;padding:6px 8px;border-radius:7px;margin:6px 0}
 .tc .jd.yes{background:#eef6e3;color:#2c4018}
 .tc .jd.half{background:#fff8dc;color:#5c4515}
-.tc .jd.no{background:#f5efe6;color:#7a6440}
+.tc .jd.jdno{background:#f5efe6;color:#7a6440}
 .cmd{display:flex;align-items:stretch;gap:6px;margin-top:7px}
 .cmd code{flex:1;min-width:0;font:11px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
  background:#f0e8d4;border-radius:7px;padding:7px 8px;overflow-wrap:anywhere;color:#5b3f1c}
@@ -93,6 +93,11 @@ tr:last-child td{border-bottom:0}
  th,td{padding:6px 5px}
  .cmd{flex-direction:column}
 }
+
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 4px;padding-bottom:2px}
+.tscroll table{min-width:560px}
+.tscroll::-webkit-scrollbar{height:5px}
+.tscroll::-webkit-scrollbar-thumb{background:#d9c7a4;border-radius:3px}
 </style>
 </head>
 <body>
@@ -123,7 +128,7 @@ tr:last-child td{border-bottom:0}
 <div class="card" id="s0">
   <h2><span class="no">0</span>九个数：谁热、谁冷、谁对口</h2>
   <p class="hint">星数 2026-12-06 查的，会变。"对口"指你这个美术老师 + 职称评聘场景，不是绝对好坏。</p>
-  <table class="tw">
+  <div class="tscroll"><table class="tw">
     <tr><th>工具</th><th>星数</th><th>对你</th></tr>
     <tr><td><b>ARS 学术全流程</b></td><td>约 6 万</td><td><span class="sc m">最强但偏英文</span></td></tr>
     <tr><td><b>Nature Skills</b></td><td>约 5.6 万</td><td><span class="sc n">偏理工顶刊</span></td></tr>
@@ -136,7 +141,7 @@ tr:last-child td{border-bottom:0}
     <tr><td><b>Kaggle 竞赛</b></td><td>66</td><td><span class="sc n">别装</span></td></tr>
     <tr><td><b>中文期刊调研</b></td><td>10</td><td><span class="sc m">太小众</span></td></tr>
     <tr><td><b>出题人 skill</b><br><span style="font-size:11px;color:#777">academic-paper-reviewer</span></td><td>母仓 6 万</td><td><span class="sc y">已入仓 · 评审框架最硬</span></td></tr>
-  </table>
+  </table></div>
   <div class="note">
     <b>星数不等于能用。</b>6 万星的 ARS 强在英文论文流水线、同行评审模拟；千星级的 humanities 强在中文文献防编造、术语表和 21 条文本检查。<b>你写的是中文美术教学论文，后者天天用得上，前者偶尔用。</b>
   </div>
@@ -153,14 +158,14 @@ tr:last-child td{border-bottom:0}
     但要说清楚：<b>它原生是"模拟期刊审稿"，不是"职称出题"。</b>五席评审团（对口、方法、领域、跨界、挑刺）本来是用来评论文的。我做的，是把它的评审量表反过来用——<b>先设淘汰线，再排队</b>——才变成你说的"出题人意识"。这是用法迁移，不是它自带的功能，不能神化。
   </div>
 
-  <table class="tw">
+  <div class="tscroll"><table class="tw">
     <tr><th>核查项</th><th>实测</th><th>说明</th></tr>
     <tr><td><b>上游星标</b></td><td><b>60,075 ★</b></td><td>学术研究 skill 第一梯队；同页第 0 节写的 ARS 就是它</td></tr>
     <tr><td><b>单技能体量</b></td><td>SKILL.md 58KB＋29 个文件，共 677KB</td><td>有评分表、五席 agent、模板、校准与复审协议，是完整工程</td></tr>
     <tr><td><b>单技能独立热度</b></td><td>无独立仓库；48 ★ 合集转载</td><td>靠母仓出名，不是自己涨到 6 万</td></tr>
     <tr><td><b>许可证</b></td><td>CC BY-NC 4.0</td><td>可非商业转载，必须署名；不能拿去卖</td></tr>
     <tr><td><b>中文适配</b></td><td>默认英文期刊语境</td><td>判据要手动改成职称口径，不能直接照搬"创新性/贡献"那套</td></tr>
-  </table>
+  </table></div>
 
   <div class="tagline">② 它对你到底怎么用（不是玄学押题）</div>
   <div class="bd" style="font-size:12.5px;line-height:1.8;margin:6px 0 12px">
@@ -185,14 +190,14 @@ tr:last-child td{border-bottom:0}
   <h2><span class="no">*</span>真实可用性实测（2026-12-06）</h2>
   <p class="hint">不是看介绍，是当天把这套装上、跑了一遍、踩了坑之后的记录。<b>只对"你写中文美术教学论文"这个场景打分。</b></p>
 
-  <table class="tw">
+  <div class="tscroll"><table class="tw">
     <tr><th>功能</th><th>宣传</th><th>实测</th><th>对你</th></tr>
     <tr><td><b>防编造文献</b></td><td>R1 硬规则</td><td><b>实打实抓到 4 条我凭印象编的假文献</b>，逼我换成真实检索的条目</td><td><span class="sc y">4/5 最有用</span></td></tr>
     <tr><td><b>文本质检</b></td><td>21 条规则、6 维度</td><td>能跑。抓到"笔者/本研究"自称混用、参考文献格式缺标识；误报：把表格罗列当"缺论证连接"</td><td><span class="sc y">3.5/5 有用</span></td></tr>
     <tr><td><b>文献检索</b></td><td>8 个数据库</td><td><b>8 个里只有 2 个真能用</b>（openalex、crossref，还都是英文库）。中文的：知网<b>没配 key</b>（不是库里没有）、万方 0 条、国家哲社 404、CORE 时好时坏（限流）</td><td><span class="sc n">1/5 基本没用</span></td></tr>
     <tr><td><b>脚本稳定性</b></td><td>开箱即用</td><td><b>装完直接报错</b>——缺 4 处导入。我修了才跑得动（补丁在下面第 6 节）</td><td><span class="sc n">2/5 要打补丁</span></td></tr>
     <tr><td><b>术语表</b></td><td>350+ 条、19 学科</td><td>中文人文社科术语，文学历史哲学为主，<b>美术教育用得上的没几条</b></td><td><span class="sc m">2/5 一般</span></td></tr>
-  </table>
+  </table></div>
 
   <div class="ok">
     <b>一句话结论：</b>把它当<b>"中文论文质检员"</b>，值，装了不亏——投稿前跑一遍，能挡住假文献和低级错误。<br>
@@ -225,7 +230,7 @@ tr:last-child td{border-bottom:0}
   </div>
 
   <div class="tagline">② 文献管理 + AI 工具：Reddit 上被反复推荐的，按"你能不能用"排序</div>
-  <table class="tw">
+  <div class="tscroll"><table class="tw">
     <tr><th>工具</th><th> reddit / V2EX 口碑</th><th>对你（中文美术老师）</th></tr>
     <tr><td><a href="https://notebooklm.google.com/" target="_blank" rel="noopener"><b>NotebookLM ↗</b></a></td><td>免费，上传 PDF 后基于你的文档回答，<b>带出处、不瞎编</b>，r/PhD 常推</td><td><span class="sc y">最该试</span> 把你收集的论文丢进去问，不怕它编造；<b>需能访问 Google</b>（要科学上网），国内不便就用 Zotero</td></tr>
     <tr><td><a href="https://www.zotero.org/" target="_blank" rel="noopener"><b>Zotero ↗</b></a></td><td>开源免费、浏览器抓取、Word 插引用，科研圈默认答案</td><td><span class="sc y">免费首选</span> 中文靠"茉莉花"插件补齐；云空间只有 300MB</td></tr>
@@ -235,7 +240,7 @@ tr:last-child td{border-bottom:0}
     <tr><td><a href="https://www.perplexity.ai/" target="_blank" rel="noopener"><b>Perplexity ↗</b></a></td><td>带实时引用搜索，r/academia 拿来替代 ChatGPT 起步调研</td><td><span class="sc m">可辅助</span> 回答带出处可点开核对；别拿它的话直接当论文引用</td></tr>
     <tr><td><b>Jenni AI</b></td><td>Reddit 差评集中：<b>会编造根本不存在的论文引用</b></td><td><span class="sc n">别用</span> 你最怕的假引用，它专门制造</td></tr>
     <tr><td><b>EndNote / Mendeley</b></td><td>EndNote 贵（2000+元）；Mendeley 桌面版已停更</td><td><span class="sc n">不用考虑</span> 对你写中文普刊论文是杀鸡用牛刀</td></tr>
-  </table>
+  </table></div>
 
   <div class="warn" style="margin:12px 0">
     <b>③ 期刊软文打假（重要）：</b>搜索"美术论文发表"跳出来的"XX本期刊 3 天见刊、几乎不退稿、包过"——<b>全是中介引流话术</b>，不是期刊官方政策。真期刊（《中国美术教育》《美术教育研究》《中国中小学美术》《艺术大观》等）确实存在，但<b>没有"包过"这回事</b>，审稿周期、版面费以期刊官方公告为准。核实一本刊真不真，只认一个地方：<b><a href="https://www.nppa.gov.cn/" target="_blank" rel="noopener">国家新闻出版署"期刊/期刊社查询" ↗</a></b>（可查 CN/ISSN），再上知网看它最近一期。<b>凡是让你先交钱"包发表"的，一律拉黑。</b>
@@ -258,7 +263,7 @@ tr:last-child td{border-bottom:0}
   <div class="tc">
     <div class="th"><b>shepsci/kaggle-skill</b><span class="star">★ 66</span><span class="sc n">别装</span></div>
     <p class="bd">Kaggle 数据科学竞赛的检索、数据集下载、notebook 执行、提交。需要 API token。</p>
-    <p class="jd no"><b>对你：</b>数据科学比赛，跟美术、职称完全无关。列出来只是让你知道"搜比赛 skill 会搜到它"，<b>不用装</b>。</p>
+    <p class="jd jdno"><b>对你：</b>数据科学比赛，跟美术、职称完全无关。列出来只是让你知道"搜比赛 skill 会搜到它"，<b>不用装</b>。</p>
   </div>
 
   <div class="ok">
@@ -315,7 +320,7 @@ tr:last-child td{border-bottom:0}
   <div class="tc no1">
     <div class="th"><b>Nature Skills</b><span class="star">★ 约 5.6 万</span><span class="sc n">不用装</span></div>
     <p class="bd">Nature 风格的论文润色、图表配色、投稿返修信。5.6 万星，热度第二。</p>
-    <p class="jd no"><b>对你：</b>面向自然科学顶刊，要求实验数据和科研图。<b>你的中文美术教学论文用不上</b>，别被星数唬住。</p>
+    <p class="jd jdno"><b>对你：</b>面向自然科学顶刊，要求实验数据和科研图。<b>你的中文美术教学论文用不上</b>，别被星数唬住。</p>
   </div>
 </div>
 
@@ -341,7 +346,7 @@ tr:last-child td{border-bottom:0}
   <div class="tc no1">
     <div class="th"><b>sci-select</b><span class="star">—</span><span class="sc n">别装</span></div>
     <p class="bd">SCI / SSCI 期刊查询与选刊，看影响因子、中科院分区、审稿速度。</p>
-    <p class="jd no"><b>对你：</b>SCI 是理工科和英文期刊体系，中文美术教学论文不走这条路。</p>
+    <p class="jd jdno"><b>对你：</b>SCI 是理工科和英文期刊体系，中文美术教学论文不走这条路。</p>
   </div>
 
   <div class="ok">
@@ -414,7 +419,7 @@ tr:last-child td{border-bottom:0}
 <div class="card" id="s6">
   <h2><span class="no">6</span>给你的组合：装这三个就够</h2>
   <p class="hint">不是越多越好。装太多，AI 不知道该用哪个，反而乱。</p>
-  <table class="tw">
+  <div class="tscroll"><table class="tw">
     <tr><th>优先级</th><th>装什么</th><th>什么时候用</th></tr>
     <tr><td><b>不用装</b></td><td><a href="check.html" style="font-weight:900">论文硬闸门（本网站）</a></td><td><b>打开网址就能查假引用、格式错</b>，任何设备通用，这是你真正的第一道关</td></tr>
     <tr><td><b>必装</b></td><td>humanities-thesis</td><td>写论文、改申报书、查文献真假——<b>天天用</b></td></tr>
@@ -422,7 +427,7 @@ tr:last-child td{border-bottom:0}
     <tr><td><b>建议加</b></td><td>ARS reviewer</td><td>投稿前让"魔鬼代言人"审一遍</td></tr>
     <tr><td><b>可选</b></td><td>design-judge</td><td>整理学生比赛申报材料时参考</td></tr>
     <tr><td><b>不装</b></td><td>Kaggle、Nature、sci-select</td><td>跟你的场景无关</td></tr>
-  </table>
+  </table></div>
 
   <div class="ok" style="margin:10px 0">
     <b>本机已经替你装好的（9 个，这台设备直接能用）：</b><br>

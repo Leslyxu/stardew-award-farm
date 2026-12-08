@@ -41,14 +41,14 @@ h1{font-size:23px;line-height:1.3;margin:6px 0 6px;letter-spacing:.01em}
 .t-mid{background:#fbe6cb;color:#96601a;border:1.5px solid #e0b874}
 .rowline{display:flex;gap:7px;align-items:flex-start;padding:7px 0;border-top:1px dashed rgba(74,47,24,.2);font-size:12.5px;line-height:1.6}
 .rowline:first-of-type{border-top:0}
-.rowline .g1{flex:0 0 20px;font-weight:900;color:var(--ink3)}
+.rowline .g1{flex:0 0 auto;white-space:nowrap;min-width:20px;font-weight:900;color:var(--ink3)}
 .rowline .gn{flex:1}
 .rowline .gn b{color:var(--ink)}
 .rowline .lv{font-size:10.5px;font-weight:900;padding:1px 6px;border-radius:6px;white-space:nowrap}
 .lv-ok{background:#e0eecb;color:#3f6b25} .lv-no{background:#fbdcd4;color:#a8381f}
 .judge{margin-top:9px;background:#fff8ec;border:1.5px solid #d8b98a;border-radius:9px;padding:9px 10px;font-size:12px;line-height:1.7;color:var(--ink2)}
 .judge b{color:var(--ink)}
-.judge.no{background:#fff3f0;border-color:#e0a08c}
+.judge.bad{background:#fff3f0;border-color:#e0a08c}
 .judge.ok{background:#f4faec;border-color:#a8cf82}
 .go{display:inline-flex;align-items:center;font:inherit;font-size:12px;font-weight:900;color:#fff;
  background:#8a5ab5;border:2px solid #5e3a85;border-radius:9px;padding:5px 10px;text-decoration:none;margin-top:8px}
@@ -107,7 +107,7 @@ details .dbody b{color:var(--ink)}
   <div class="rowline"><div class="g1">4</div><div class="gn"><b>查重</b>：核心 ≤10%，普刊 ≤15%；<b>整段引用图像说明也算重复</b>，要改写。引用图片注意版权，公开展览/馆藏作品可正常配图。</div></div>
   <div class="rowline"><div class="g1">5</div><div class="gn"><b>小切口比宏大理论更容易过外审</b>：单幅作品、地方美术、小众艺术家；带教学案例、作品研究、创新实践的通过率更高。拒绝只写"上课流程"的流水账。</div></div>
   <div class="judge ok"><b>投稿渠道（免费）</b>：优先官网在线投稿系统或官方邮箱，匿名稿（删姓名单位）+ 图片包 + 投稿信（300 字讲创新点）；投稿信写三点即可：研究创新、匹配本刊栏目、无一稿多投。保存稿件编号查进度。<b>收到录用通知前绝不付费</b>；出刊后留纸质样刊+录用通知+三大网检索截图。</div>
-  <div class="judge no"><b>避坑</b>：假刊套刊（先查国家新闻出版署 CN 号）、中介预收定金/高额保录、"一周见刊"、一稿多投（多数期刊拉黑，3 个月无回复才可转投）。作品赏析≠学术论文——核心百分百拒收，必须带教学/研究/创新观点。</div>
+  <div class="judge bad"><b>避坑</b>：假刊套刊（先查国家新闻出版署 CN 号）、中介预收定金/高额保录、"一周见刊"、一稿多投（多数期刊拉黑，3 个月无回复才可转投）。作品赏析≠学术论文——核心百分百拒收，必须带教学/研究/创新观点。</div>
 </div>
 
 <!-- 2 美术说课 -->
@@ -131,7 +131,7 @@ details .dbody b{color:var(--ink)}
   <div class="rowline"><div class="g1">眼神</div><div class="gn">"三点一线"——目光在主评委与其他评委间自然流转，每个停留 1—2 秒，别盯一个人、别游离、别一直看稿。</div></div>
   <div class="rowline"><div class="g1">问好</div><div class="gn">进门问好、落座前等示意；45° 鞠躬不过猛；<b>答辩试讲不做自我介绍</b>（怕泄露身份被判作弊），问好话术简洁不模板化。</div></div>
   <div class="rowline"><div class="g1">语速</div><div class="gn">语速适中偏慢、吐字清晰；回答前停顿两秒理思路；不抢话、不打断评委；答完可礼貌问"我的回答是否清楚，需要补充吗"。</div></div>
-  <div class="judge no"><b>三个减分动作</b>：迟到（部分地区按放弃处理）、打断评委、过度紧张声音发抖。<b>提前到场</b>熟悉环境、手机静音、带纸质材料备用。答辩是交流不是审讯——把评委当"特殊学生"，讲真实故事比堆理论有说服力。</div>
+  <div class="judge bad"><b>三个减分动作</b>：迟到（部分地区按放弃处理）、打断评委、过度紧张声音发抖。<b>提前到场</b>熟悉环境、手机静音、带纸质材料备用。答辩是交流不是审讯——把评委当"特殊学生"，讲真实故事比堆理论有说服力。</div>
 </div>
 
 <!-- 4 材料归档 -->
@@ -156,7 +156,7 @@ details .dbody b{color:var(--ink)}
   <div class="rowline"><div class="g1">4</div><div class="gn"><b>获奖证书要配红头文件</b>：只传证书不认，要同步传评选通知+获奖名单文件相互印证。特别是优质课/示范课，还要教育行政部门推荐参赛资料。</div></div>
   <div class="rowline"><div class="g1">5</div><div class="gn"><b>业绩写数据不写形容词</b>："教学效果显著"等于没说；要写"所带X个班X人、及格率从X%提升到X%、公开课X节"。写明本人独立负责/主导模块。</div></div>
   <div class="rowline"><div class="g1">6</div><div class="gn"><b>附件格式</b>：统一转 PDF/JPG（苹果 HEIC 打不开）；复印件盖学校公章+审核人签名；文件命名"姓名_材料名_年份"。<b>没有某项要点"无"，不能留空白</b>。</div></div>
-  <div class="judge no"><b>三条红线</b>：①社保单位、劳动合同单位、申报盖章单位<b>三者名称必须一致</b>，挂靠社保查实取消资格、3 年禁报；②论文录用通知<b>不能替代见刊原件</b>；③评作业绩材料截止申报年度 12 月 31 日，次年产生的不能算。<br><b>填报三原则</b>：宁慢勿快（检查再提交）、宁细勿粗（对照文件填）、宁早勿晚（留退回修改时间）。</div>
+  <div class="judge bad"><b>三条红线</b>：①社保单位、劳动合同单位、申报盖章单位<b>三者名称必须一致</b>，挂靠社保查实取消资格、3 年禁报；②论文录用通知<b>不能替代见刊原件</b>；③评作业绩材料截止申报年度 12 月 31 日，次年产生的不能算。<br><b>填报三原则</b>：宁慢勿快（检查再提交）、宁细勿粗（对照文件填）、宁早勿晚（留退回修改时间）。</div>
 </div>
 
 <!-- 6 课题选题 -->
@@ -184,7 +184,7 @@ details .dbody b{color:var(--ink)}
   <div class="rowline"><div class="g1">核验1</div><div class="gn"><b>国家新闻出版署</b>查 CN 刊号——查不到的全是非法刊。</div></div>
   <div class="rowline"><div class="g1">核验2</div><div class="gn"><b>三大网</b>查是否正常收录，且<b>在单位人事认可的目录里</b>——别发完不认，钱白花。</div></div>
   <div class="rowline"><div class="g1">核验3</div><div class="gn"><b>期刊官网</b>核对投稿邮箱和主办单位，别点搜索广告的钓鱼网站。</div></div>
-  <div class="judge no"><b>四类直接绕开</b>：假刊套刊、查重要求特别松的、版面费低得离谱的、"一周就能见刊"的。参考文献选近 3—5 年（占比≥60%），格式按 GB/T 7714；普刊 3000—5000 字、核心 5000—8000 字，图表 300dpi 以上——细节到位初审通过率翻倍。<b>先投校刊/教育公众号练手</b>积累修改经验。</div>
+  <div class="judge bad"><b>四类直接绕开</b>：假刊套刊、查重要求特别松的、版面费低得离谱的、"一周就能见刊"的。参考文献选近 3—5 年（占比≥60%），格式按 GB/T 7714；普刊 3000—5000 字、核心 5000—8000 字，图表 300dpi 以上——细节到位初审通过率翻倍。<b>先投校刊/教育公众号练手</b>积累修改经验。</div>
 </div>
 
 <!-- 8 信息甄别补充 -->
@@ -194,7 +194,7 @@ details .dbody b{color:var(--ink)}
   <div class="rowline"><div class="g1">✗</div><div class="gn">话术模板："包过/通过率82%/绿色通道/全年超低优惠/名额有限/一对一陪跑/先付定金"——<b>全是引流</b>。</div></div>
   <div class="rowline"><div class="g1">✗</div><div class="gn">凡是让你"加微信发个人资料、付费定制答辩/课题/论文"的，一律绕开。<b>正规投稿、申报、继续教育都在官方系统自己完成</b>。</div></div>
   <div class="rowline"><div class="g1">✓</div><div class="gn">这批可采信的干货：美术论文图像论证格式（多本投稿指南一致）、答辩题结构（多篇答辩题库一致）、材料归档命名法（多份整理经验一致）、网报 6 大坑（广东系统操作手册+填报指南一致）。<b>共同点：能交叉验证、不卖服务</b>。</div></div>
-  <div class="judge no"><b>记住：</b>免费、官方、能交叉验证的才往农场里放；要钱、要微信、要个人资料的，我把它们挡在这页之外。最终算不算，以本校科研处/评委会审核为准。</div>
+  <div class="judge bad"><b>记住：</b>免费、官方、能交叉验证的才往农场里放；要钱、要微信、要个人资料的，我把它们挡在这页之外。最终算不算，以本校科研处/评委会审核为准。</div>
 </div>
 
 <p class="foot">来源：多份美术投稿指南 · 初中美术职称讲课逐字稿与答辩题库 · 中国教师报面试指南 · 广东省职称申报系统操作手册与填报指南 · 100 个美育立项课题清单 · 广东继续教育官方规则（交叉核对，已剔除外地细节与中介引流）· 2026-12 核<br>本页只做对照与提醒，不代替填报，也不代写任何材料 · 农场内部条目，随官方新通知更新</p>

@@ -41,14 +41,14 @@ h1{font-size:23px;line-height:1.3;margin:6px 0 6px;letter-spacing:.01em}
 .t-mid{background:#fbe6cb;color:#96601a;border:1.5px solid #e0b874}
 .rowline{display:flex;gap:7px;align-items:flex-start;padding:7px 0;border-top:1px dashed rgba(74,47,24,.2);font-size:12.5px;line-height:1.6}
 .rowline:first-of-type{border-top:0}
-.rowline .g1{flex:0 0 20px;font-weight:900;color:var(--ink3)}
+.rowline .g1{flex:0 0 auto;white-space:nowrap;min-width:20px;font-weight:900;color:var(--ink3)}
 .rowline .gn{flex:1}
 .rowline .gn b{color:var(--ink)}
 .rowline .lv{font-size:10.5px;font-weight:900;padding:1px 6px;border-radius:6px;white-space:nowrap}
 .lv-ok{background:#e0eecb;color:#3f6b25} .lv-no{background:#fbdcd4;color:#a8381f}
 .judge{margin-top:9px;background:#fff8ec;border:1.5px solid #d8b98a;border-radius:9px;padding:9px 10px;font-size:12px;line-height:1.7;color:var(--ink2)}
 .judge b{color:var(--ink)}
-.judge.no{background:#fff3f0;border-color:#e0a08c}
+.judge.bad{background:#fff3f0;border-color:#e0a08c}
 .judge.ok{background:#f4faec;border-color:#a8cf82}
 .go{display:inline-flex;align-items:center;font:inherit;font-size:12px;font-weight:900;color:#fff;
  background:#8a5ab5;border:2px solid #5e3a85;border-radius:9px;padding:5px 10px;text-decoration:none;margin-top:8px}
@@ -258,7 +258,7 @@ details .dbody b{color:var(--ink)}
   <div class="rowline"><div class="g1">1—3月</div><div class="gn"><b>网上申报</b>：系统开放，单位公示不少于 5 个工作日；<b>最晚 2 月中填完</b>，留时间应对退回。</div></div>
   <div class="rowline"><div class="g1">4—6月</div><div class="gn"><b>评审答辩</b>：评委会核验材料、全员答辩；全省 6 月底前完成。</div></div>
   <div class="rowline"><div class="g1">6—8月</div><div class="gn"><b>公示发证</b>：公示 5—7 个工作日，无异议后广东政务服务网下电子证书，与纸质同等效力。</div></div>
-  <div class="judge no"><b>两件现在就得做、临时补不了的：</b>①论文见刊要排期半年以上，越晚越来不及；②课题从立项到结题要 1—3 年，没结题不给分。<b>能短期补的：</b>继续教育、述职写法、答辩状态、论文查重检索材料。</div>
+  <div class="judge bad"><b>两件现在就得做、临时补不了的：</b>①论文见刊要排期半年以上，越晚越来不及；②课题从立项到结题要 1—3 年，没结题不给分。<b>能短期补的：</b>继续教育、述职写法、答辩状态、论文查重检索材料。</div>
 </div>
 
 <!-- 7 甄别 -->
@@ -269,7 +269,7 @@ details .dbody b{color:var(--ink)}
   <div class="rowline"><div class="g1">✗</div><div class="gn"><b>中介号特征</b>：文末加微信"免费分析/包过/绿色通道/通过率数字"、"扫码领资料"、卖"答辩定制/课题申报服务"——<b>全是引流，别付费、别给资料</b>。</div></div>
   <div class="rowline"><div class="g1">✗</div><div class="gn"><b>外地口径不套用</b>：别的省、别的市的"几年/几篇/多少分"只作参考，<b>一律以深圳/广东和本校文件为准</b>。</div></div>
   <div class="rowline"><div class="g1">✓</div><div class="gn"><b>本地核验</b>：区级证书先去 <b>cert.baoan.edu.cn:236</b> 查能否查到；刊物上 <b>nppa.gov.cn</b> 查 CN 号；论文看三大网。<b>每项业绩"证书+文件+过程材料"三件套</b>。</div></div>
-  <div class="judge no"><b>一句话原则：</b>免费、官方、能核验的才做；要你掏钱、加微信、发个人资料的，一律绕开。最终算不算，以本校科研处/评委会审核为准。</div>
+  <div class="judge bad"><b>一句话原则：</b>免费、官方、能核验的才做；要你掏钱、加微信、发个人资料的，一律绕开。最终算不算，以本校科研处/评委会审核为准。</div>
 </div>
 
 <p class="foot">来源：深圳市人社局《职称评审申报指南》· 广东省中小学教师职称评审办法/标准条件 · 广东省继续教育官方通知 · 多篇一线公众号经验交叉核对（已剔除外地口径与中介引流）· 2026-12 核<br>本页只做对照与提醒，不代替填报，也不代写任何材料 · 农场内部条目，随官方新通知更新</p>

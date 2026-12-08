@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>学生参赛 · 怎么报、报什么、交给谁</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{
+ --ink:#3a2a18; --ink2:#6b5638; --ink3:#a08c6c;
+ --line:#4a2f18; --paper:#fdf6e5; --card:#fffdf6;
+ --red:#a8381f; --g:#2f7d4f; --b:#2a5f96; --p:#8a5ab5;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);
+ font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+ padding:14px 0 60px;-webkit-font-smoothing:antialiased;
+ background-image:radial-gradient(rgba(74,47,24,.045) 1px,transparent 1%);background-size:14px 14px}
+main{max-width:640px;margin:0 auto;padding:0 16px}
+a{color:#8a5a2b}
+.top{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 10px}
+.back{font-size:12.5px;color:var(--ink3);text-decoration:none;font-weight:700}
+.who{font-size:12.5px;color:var(--ink3)}
+h1{font-size:24px;line-height:1.32;margin:6px 0 8px;letter-spacing:.01em}
+.sub{font-size:13.5px;line-height:1.75;color:var(--ink2);margin:0 0 14px}
+.sub b{color:var(--ink)}
+.card{background:var(--card);border:2.5px solid var(--line);border-radius:14px;
+ box-shadow:4px 4px 0 rgba(74,47,24,.14);padding:14px;margin:0 0 12px}
+.card h2{margin:0 0 6px;font-size:17px;font-weight:900;letter-spacing:.02em;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.no{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:7px;
+ background:var(--line);color:#fff;font-size:12.5px;font-weight:900;flex:0 0 22px}
+.hint{font-size:12.5px;color:var(--ink3);line-height:1.7;margin:0 0 10px}
+
+/* 三步 */
+.steps{display:grid;gap:9px;margin-top:4px}
+.step{display:flex;gap:10px;align-items:flex-start;background:#fff8ec;border:1.5px solid #d8b98a;border-radius:10px;padding:10px 11px}
+.step .sn{flex:0 0 26px;height:26px;border-radius:8px;background:var(--red);color:#fff;font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center}
+.step .st{font-size:14.5px;line-height:1.65}
+.step .st b{color:var(--red)}
+
+/* 链接盒 */
+.linkbox{margin-top:10px;background:#f2f7fc;border:1.5px dashed #9dbdd9;border-radius:10px;padding:10px 11px}
+.linkbox .lb{font-size:12px;color:#3d5f80;font-weight:900;margin-bottom:4px}
+.linkbox code{display:block;font-size:12.5px;color:#1856a8;word-break:break-all;line-height:1.6;background:#fff;border-radius:7px;padding:7px 9px;border:1px solid #cfe0ee}
+
+/* 分类 chips */
+.seg{display:flex;flex-wrap:wrap;gap:7px;margin:2px 0 12px}
+.seg a{font-size:12.5px;font-weight:900;text-decoration:none;color:var(--ink2);background:#fff;border:1.5px solid #d9c7a4;border-radius:999px;padding:5px 11px}
+.seg a.on{background:var(--line);color:#fff;border-color:var(--line)}
+
+/* 比赛卡 */
+.ev{border:2px solid #e0d2b4;border-radius:12px;padding:12px;margin:0 0 10px;background:#fffdf7}
+.ev.open{border-color:#a8381f;box-shadow:3px 3px 0 rgba(168,56,31,.13)}
+.evh{display:flex;align-items:flex-start;gap:7px;flex-wrap:wrap}
+.evn{font-size:15.5px;font-weight:900;line-height:1.45;flex:1 1 100%}
+.chip{display:inline-block;font-size:11px;font-weight:900;padding:2px 8px;border-radius:999px;line-height:1.7;white-space:nowrap}
+.c-lv{background:#efe4cc;color:#6b5638}
+.c-open{background:#fbdcd4;color:#a8381f;border:1px solid #e6a08c}
+.c-next{background:#fff0c9;color:#96601a;border:1px solid #e0bc6a}
+.c-wait{background:#e8eef4;color:#3d5f80;border:1px solid #9dbdd9}
+.c-past{background:#eee9e0;color:#8a7a5c;border:1px solid #cfc2a8}
+.due{font-size:14px;font-weight:900;color:var(--red);margin:7px 0 6px}
+.ev.past .due{color:#8a7a5c;font-weight:700}
+.kv{display:grid;grid-template-columns:64px 1fr;gap:4px 8px;font-size:13.5px;line-height:1.65;margin:6px 0 0}
+.kv dt{font-weight:900;color:var(--ink3);font-size:12.5px;padding-top:1px;white-space:nowrap}
+.kv dd{margin:0;color:var(--ink2)}
+.kv dd b{color:var(--ink)}
+.howline{margin-top:8px;padding:8px 10px;border-radius:8px;font-size:13.5px;line-height:1.7}
+.how-school{background:#f4faec;border:1.5px solid #a8cf82;color:#2f5d1f}
+.how-self{background:#f2f7fc;border:1.5px solid #9dbdd9;color:#1b4a75}
+.how-wait{background:#fff8ec;border:1.5px solid #d8b98a;color:#7a5a1f}
+.howline b{font-weight:900}
+.cp{margin-top:9px;font:inherit;font-size:12.5px;font-weight:900;color:#fff;background:var(--line);border:2px solid var(--line);
+ border-radius:9px;padding:7px 13px;cursor:pointer;box-shadow:2px 2px 0 rgba(74,47,24,.18)}
+.cp:active{transform:translate(1px,1px);box-shadow:1px 1px 0 rgba(74,47,24,.18)}
+.cp.ghost{background:#fff;color:var(--ink)}
+.msg{display:inline-block;margin-left:8px;font-size:12px;font-weight:900;color:var(--g);min-height:1em}
+
+/* 类目表 */
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0 2px}
+th,td{border:1.5px solid #e0d2b4;padding:7px 8px;text-align:left;vertical-align:top;line-height:1.6}
+th{background:#f3e7cd;font-weight:900;font-size:12px;white-space:nowrap}
+td.cat{font-weight:900;color:var(--ink);white-space:nowrap}
+
+.note{margin-top:10px;background:#fff8ec;border-left:4px solid #d8b98a;border-radius:0 9px 9px 0;padding:9px 11px;font-size:12.5px;line-height:1.75;color:var(--ink2)}
+.warn{margin-top:10px;background:#fff3f0;border-left:4px solid var(--red);border-radius:0 9px 9px 0;padding:9px 11px;font-size:12.5px;line-height:1.75;color:#8a2f18}
+.ok{margin-top:10px;background:#f4faec;border-left:4px solid #7aa94f;border-radius:0 9px 9px 0;padding:9px 11px;font-size:12.5px;line-height:1.75;color:#2f5d1f}
+details.pastbox{margin-top:4px}
+details.pastbox summary{font-size:13.5px;font-weight:900;color:var(--ink3);cursor:pointer;padding:6px 0}
+footer{margin-top:18px;font-size:11.5px;color:var(--ink3);text-align:center;line-height:1.8}
+@media(max-width:420px){
+ h1{font-size:21px}
+ .kv{grid-template-columns:62px 1fr}
+ table{font-size:11.5px}
+ th,td{padding:5px 6px}
+ .cp{width:100%;margin-top:8px}
+ .msg{display:block;margin:6px 0 0}
+}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><a class="back" href="index.html">← 回农场</a><span class="who">航瑞中学 · 美术 · 许老师</span></div>
+
+<h1>学生参赛：报什么、怎么报、交给谁</h1>
+<p class="sub">先把最重要的一句说清楚：<b>这里绝大多数比赛，你不用自己上网报名。</b>你只要把作品做好、交到 <b>A613 美术办公室</b>，学校统一报送。真正要你自己拿手机报的，只有 2 个，下面单独写了。</p>
+
+<div class="seg">
+  <a href="#s1" class="on">① 现在就能交（5）</a>
+  <a href="#s2">② 寒假后交（11）</a>
+  <a href="#s3">③ 等学校通知（7）</a>
+  <a href="#s4">④ 我该报哪一类</a>
+  <a href="#s5">⑤ 已截止（6）</a>
+</div>
+
+<div class="card" style="border-color:#a8381f;background:#fff8f2">
+  <h2 style="color:#a8381f"><span class="no" style="background:#a8381f">1</span>只要做三件事</h2>
+  <div class="steps">
+    <div class="step"><div class="sn">1</div><div class="st"><b>挑一个。</b>看下面「现在就能交」，选你有把握的。<b>一次只报一个</b>，别贪多——同时做三个，最后三个都交不出来。</div></div>
+    <div class="step"><div class="sn">2</div><div class="st"><b>按尺寸做。</b>每张卡都写了「要交什么」：多大、几张、要不要写说明。尺寸不对是作品被退回的第一原因。</div></div>
+    <div class="step"><div class="sn">3</div><div class="st"><b>交到 A613。</b>作品背面贴报名表（老师会发），写上班级、姓名、作品名。<b>不用自己在网上注册</b>。</div></div>
+  </div>
+  <div class="linkbox">
+    <div class="lb">把这一页发给同学 / 家长（长按复制）</div>
+    <code id="shareurl">https://leslyxu.github.io/stardew-award-farm/stu.html</code>
+  </div>
+  <button class="cp" id="cpAll" style="margin-top:10px">复制「整页说明」发班级群</button><span class="msg" id="mAll"></span>
+</div>
+
+<div class="card" style="border-color:#2a5f96;background:#f5f9fd">
+  <h2 style="color:#1b4a75"><span class="no" style="background:#2a5f96">!</span>只有这 2 个要你自己上网报</h2>
+  <div class="howline how-self"><b>① 全国版图知识竞赛</b>（国家级 · 白名单）<br>手机打开 <b>pecmnr.cn/gjbt</b> → 点「学生注册」→ 选「个人」→ 填学校、班级、姓名。小学 20 题 10 分钟，中学 40 题 20 分钟，<b>能答两次，取高分</b>，不花钱。</div>
+  <div class="howline how-self" style="margin-top:8px"><b>② 深圳市学生网络夏令营 · 电脑绘画</b>（区选拔 · 2027/2/23）<br>用<b>宝教通</b>账号登录上传，账号由学校统一开通，老师会发给你。<b>没有账号就找许老师要</b>，别自己注册。</div>
+  <div class="note">除这两个，其余全部是<b>「交作品给老师，学校统一报」</b>。有人让你加微信、交报名费、买“内部名额”，一律是骗子——这几个赛<b>都不收费</b>。</div>
+</div>
+
+<!-- ===== 1 现在就能交 ===== -->
+<div class="card" id="s1">
+  <h2><span class="no">①</span>现在就能交 · 5 个</h2>
+  <p class="hint">按截止日排的，最急的在最前面。<b>红色「快截止」= 两周内</b>，先做这个。</p>
+  <div id="list-open"></div>
+</div>
+
+<!-- ===== 2 寒假后 ===== -->
+<div class="card" id="s2">
+  <h2><span class="no">②</span>寒假后交 · 11 个</h2>
+  <p class="hint">现在不用急，但<b>寒假是最好的准备时间</b>——开学一堆作业，画不完的。挑一个寒假里画完，开学直接交。</p>
+  <div id="list-next"></div>
+</div>
+
+<!-- ===== 3 等通知 ===== -->
+<div class="card" id="s3">
+  <h2><span class="no">③</span>等学校通知 · 7 个</h2>
+  <p class="hint">这些是<b>区里推荐、层层选拔</b>的，个人报不进去，要学校先选。你现在能做的是<b>把作品准备好</b>，通知一来就能交。</p>
+  <div id="list-wait"></div>
+</div>
+
+<!-- ===== 4 类目 ===== -->
+<div class="card" id="s4">
+  <h2><span class="no">④</span>有哪些类目 · 你适合报哪个</h2>
+  <p class="hint">不知道自己算哪一类，就看这张表。<b>「你准备什么」那一列，就是你要交的东西。</b></p>
+  <table>
+    <tr><th style="width:76px">类目</th><th>哪些比赛有这个类目 · 你要准备什么</th></tr>
+    <tr><td class="cat">绘画</td><td>几乎全部：全国绘画书法比赛、希望颂、致敬英雄、环境健康杯、艺术展演、科幻绘画。<br><b>准备：</b>4 开或 8 开画纸一幅（科幻画必须 4 开）+ 200 字创意说明。</td></tr>
+    <tr><td class="cat">书法</td><td>深圳主题书法大赛、笔墨中国、规范汉字、现场书法大赛、翰墨青春。<br><b>准备：</b>硬笔或毛笔一幅，按通知尺寸；笔墨中国还要录 <b>1—3 分钟书写讲解视频</b>。</td></tr>
+    <tr><td class="cat">文创设计</td><td>创艺宝安·学子有礼、海洋文化创意设计。<br><b>准备：</b>实物一件（长宽高 ≤25cm）+ <b>200 字设计说明</b>，说明里写清用了哪个宝安元素。</td></tr>
+    <tr><td class="cat">数字艺术<br>/AI</td><td>网络夏令营电脑绘画、全国 AI 数字艺术大赛、廉洁主题 AI 创作、翰墨青春当代艺术组。<br><b>准备：</b>电子文件（JPG/PNG，长边 ≥2000px）+ 创作说明；AI 作品要写明用了什么工具、哪部分是自己的想法。</td></tr>
+    <tr><td class="cat">摄影</td><td>全国绘画书法比赛摄影项、希望颂、艺术展演、少儿艺术花会。<br><b>准备：</b>原图（不要压缩）+ 作品名 + 一句话说明拍摄想法。</td></tr>
+    <tr><td class="cat">手作<br>/雕塑<br>/剪纸</td><td>希望颂（含剪纸、雕塑）、粤见花开（手作）、艺术展演（手工艺）。<br><b>准备：</b>实物 + 多角度照片 3 张（正面、侧面、细节），实物别太大，方便运送。</td></tr>
+    <tr><td class="cat">征文<br>/演讲</td><td>畅想未来宝安（征文/演讲）、致敬英雄（征文/演讲）、环境健康杯（征文）。<br><b>准备：</b>800—1500 字，写自己真实做过的事，别抄范文。</td></tr>
+    <tr><td class="cat">知识<br>竞答</td><td>全国版图知识竞赛（唯一一个）。<br><b>准备：</b>不用作品，手机答题，10—20 分钟，免费，能答两次。</td></tr>
+  </table>
+  <div class="ok"><b>怎么选：</b>有现成作品的，报「绘画 / 书法」；会电脑画的，报「数字艺术」；动手强的，报「手作」；<b>什么都没准备的，先报版图知识竞赛</b>——不用画画，手机上 20 分钟就有一个国家级证书。</div>
+</div>
+
+<!-- ===== 5 已截止 ===== -->
+<div class="card" id="s5">
+  <h2><span class="no">⑤</span>已截止 · 6 个（明年再来）</h2>
+  <p class="hint">这些今年报不了了，但<b>明年大概还是这个时间</b>，记下来，别再错过。</p>
+  <details class="pastbox" open>
+    <summary>点开看是哪 6 个、明年几月盯</summary>
+    <div id="list-past"></div>
+  </details>
+</div>
+
+<footer>
+  作品交到 A613 美术办公室 · 许绮璇老师<br>
+  页面更新：2026-12-09 · 信息以学校/区教育局正式通知为准
+</footer>
+</main>
+
+<script>
+var BASE='https://leslyxu.github.io/stardew-award-farm/';
+
+var S=[
+/* ---------- open ---------- */
+{id:'wc',name:'创艺宝安·学子有礼 宝安区中小学生文创设计大赛',lv:'区',st:'open',hot:1,due:'12 月 16 日（交作品）',
+ cat:'文创设计 —— 宝安元素五选一：历史人文 / 自然生态 / 民俗风情 / 地标建筑 / 非遗文化',
+ need:'实物作品 1 件（长宽高各不超过 25cm）+ 200 字设计说明；作品背面贴报名表',
+ how:'school',where:'交到 A613 美术办公室，背面贴好报名表（班级、姓名、作品名）'},
+
+{id:'ms',name:'宝安区中小学校美术教育成果作品征集',lv:'区',st:'open',hot:1,due:'12 月 10 日（最急）',
+ cat:'学生美术作品 —— 绘画 / 书法 / 手工，按区文件分类',
+ need:'作品原件 1 件（或高清照片）+ 作品名 + 指导教师姓名',
+ how:'school',where:'交给许老师，学校统一扫描、用学校账号上传区教学资源平台（你不用自己传）'},
+
+{id:'sf',name:'深圳市中小学生主题书法大赛（第十四届·经典传学）',lv:'市',st:'open',due:'12 月 31 日',
+ cat:'书法 —— 小学硬笔 / 小学毛笔 / 中学硬笔 / 中学毛笔（四个组，只能报一个）',
+ need:'书法作品 1 幅，按通知尺寸写；内容要出自经典诗文，落款写清班级姓名',
+ how:'school',where:'先交许老师做校内选拔，选上的由学校统一推荐报送'},
+
+{id:'hm',name:'「翰墨青春·传承岭南」广东青少年书画大赛（第十届）',lv:'省',st:'open',due:'12 月 31 日',
+ cat:'书法组 / 美术组 / 当代艺术组（含 AI 辅助创作）—— 三选一',
+ need:'作品原件或高清照片 + 报名信息表；AI 作品要附创作说明（用了什么工具、创意在哪）',
+ how:'school',where:'交给许老师走学校集体报名；也可以自己在官方公众号报名（二选一，别重复报）'},
+
+{id:'bt',name:'「美丽中国」第七届全国版图知识竞赛',lv:'国',st:'open',hot:1,due:'2027 年 3 月 31 日（现在就能答）',
+ cat:'知识竞答 —— 不用交作品，手机答题：小学 20 题 10 分钟、中学 40 题 20 分钟',
+ need:'一部手机 + 学校全称、班级、姓名；<b>能答两次，取高分</b>',
+ how:'self',where:'手机打开 pecmnr.cn/gjbt →「学生注册」→ 选「个人」→ 填信息 → 开始答题。免费'},
+
+/* ---------- next ---------- */
+{id:'wl',name:'深圳市学生网络夏令营宝安区选拔赛 · 电脑绘画',lv:'区',st:'next',due:'2027 年 2 月 23 日',
+ cat:'数字艺术 —— 电脑绘画（限小学组、初中组）',
+ need:'电子作品 1 件（JPG/PNG，长边不小于 2000px）+ 作品名 + 100 字说明',
+ how:'school',where:'用<b>宝教通</b>账号登录上传；账号由学校统一开通，找许老师要，别自己注册'},
+
+{id:'qh',name:'全国中小学生绘画书法作品比赛（第三十一届）',lv:'国',st:'next',due:'通知待发（往年 4—6 月）',
+ cat:'绘画（含绘本）/ 书法 / 摄影 / 造型 / 数字美术 —— 五个赛项选一个',
+ need:'按赛项要求：绘画 4 开以内、书法一幅、摄影原图、造型实物照片',
+ how:'school',where:'学校统一报送，等许老师发通知和报名表'},
+
+{id:'mzgc',name:'「笔墨中国」汉字书写大赛（中华经典诵写讲大赛子项）',lv:'国',st:'next',due:'2027 年 5 月前后（先省赛选拔）',
+ cat:'书法 —— 硬笔 / 毛笔；学生组分小学组、中学组',
+ need:'书法作品 1 幅 + <b>1—3 分钟书写讲解短视频</b>（讲你怎么写、为什么这样写）',
+ how:'school',where:'交给许老师，学校汇总后报省里选拔；视频自己用手机横屏录'},
+
+{id:'yq',name:'「粤见花开」广东省青少年美育成果展示大展',lv:'省',st:'next',due:'2027 年 6 月 30 日',
+ cat:'书画 / 手作 / 展演 —— 综合类，可以交作品集',
+ need:'作品 1—3 件（书画原件或手作实物）+ 作品说明',
+ how:'school',where:'交给许老师统一送展（主办是省青少年宫协会，走学校/机构通道）'},
+
+{id:'hy',name:'全国中小学生海洋文化创意设计大赛',lv:'国',st:'next',due:'2027 年 6 月 30 日',
+ cat:'创意设计 / 绘画 / 数字艺术',
+ need:'作品 1 件 + 300 字设计说明（写清解决什么问题、为什么这样设计）',
+ how:'school',where:'学校集体报名，交给许老师'},
+
+{id:'ai',name:'全国青少年人工智能辅助生成数字艺术创作者大赛',lv:'国',st:'next',due:'2027 年 6 月 30 日',
+ cat:'数字艺术 —— AI 辅助生成（可以用 AI 工具，但要写清哪部分是你的创意）',
+ need:'电子作品 1 件 + 创作说明（工具名、提示词思路、你改了什么）',
+ how:'school',where:'学校集体报名，交给许老师'},
+
+{id:'gzf',name:'学校美育助力行动 · 青少年视觉艺术传承与创新工作坊展示',lv:'国',st:'next',due:'2027 年 6 月 30 日',
+ cat:'视觉艺术 —— 工作坊 / 传承创新（适合社团集体做）',
+ need:'工作坊成果：作品 3—5 件 + 过程照片 + 200 字简介',
+ how:'school',where:'由学校或区里选拔推荐，想参加先跟许老师说'},
+
+{id:'zx',name:'「致敬英雄」全国青少年文化艺术创作主题教育竞赛',lv:'国',st:'next',due:'2027 年 7 月 31 日',
+ cat:'绘画 / 书法 / 征文 / 演讲',
+ need:'按赛项交作品；征文 800—1500 字，写真实的人和事',
+ how:'school',where:'学校统一报送，交给许老师'},
+
+{id:'xw',name:'「希望颂」全国青少年书画艺术大展',lv:'国',st:'next',due:'2027 年 7 月 31 日',
+ cat:'绘画 / 书法 / 摄影 / 雕塑 / 剪纸 —— 门类最全，<b>全程不收报名费、评审费</b>',
+ need:'作品原件或高清照片 + 作品名；剪纸、雕塑交手作照片 3 张（正面、侧面、细节）',
+ how:'school',where:'学校统一报送，交给许老师'},
+
+{id:'hb',name:'全国中小学生「环境健康杯」征文绘画比赛',lv:'国',st:'next',due:'2027 年 4 月（往年）',
+ cat:'绘画 / 征文 —— 主题每年换（气候、水质、室内空气）',
+ need:'绘画 1 幅或征文 1 篇（800—1200 字）+ 100 字创作说明',
+ how:'school',where:'线上提交，学校统一报；你把作品交给许老师就行'},
+
+{id:'fy',name:'广东省「非遗少年说」展示活动',lv:'省',st:'next',due:'2027 年 4—5 月（往年）',
+ cat:'非遗技艺展示 / 短视频 / 作品 —— 个人或小组都能报',
+ need:'作品或短视频（1—3 分钟，横屏，说清你做的非遗项目）+ 100 字介绍',
+ how:'school',where:'交给许老师汇总报送；小组报的话组长收齐一起交'},
+
+/* ---------- wait ---------- */
+{id:'szys',name:'深圳市中小学艺术展演（艺术作品类）',lv:'市',st:'wait',due:'每年一次，等通知',
+ cat:'绘画 / 书法 / 手工艺',
+ need:'作品原件 1 件 + 作品名；<b>要区里推荐</b>，不是想报就能报',
+ how:'wait',where:'等学校通知，先在校内做出作品，区里来选时才有得交'},
+
+{id:'gdys',name:'广东省中小学生艺术展演（艺术作品类）',lv:'省',st:'wait',due:'三年一届，等通知',
+ cat:'绘画 / 书法篆刻 / 摄影 / 手工艺',
+ need:'作品原件；名额层层选拔，先在市里出线',
+ how:'wait',where:'等通知，市赛出线才轮得到'},
+
+{id:'gfb',name:'深圳市中小学规范汉字书写大赛',lv:'市',st:'wait',due:'往年 5—6 月',
+ cat:'硬笔 / 软笔 —— 学生组（老师也有教师组）',
+ need:'书写作品 1 幅，按通知格式；适合整班一起参加',
+ how:'wait',where:'等学校通知，通常整班组织，跟着班级报就行'},
+
+{id:'qsn',name:'广东省少儿艺术花会（美术书法摄影类）',lv:'省',st:'wait',due:'三年一届，等通知',
+ cat:'美术 / 书法 / 摄影 —— 走<b>区文化馆</b>通道，不是教育局通道',
+ need:'作品原件 + 作品说明；要先被区文化馆选上',
+ how:'wait',where:'等通知；想报可以问许老师有没有文化馆的选拔名额'},
+
+{id:'kh',name:'深圳市青少年科技创新大赛 · 科幻绘画',lv:'市',st:'wait',due:'往年 10 月',
+ cat:'科幻绘画 —— 独立赛项，<b>唯一有「市→省→国」完整上升通道的美术赛</b>',
+ need:'4 开画纸一幅 + 200 字创意说明（写清科学依据，不能只画得好看）',
+ how:'wait',where:'等学校通知，通常 9 月发；校里选上后报区、区报市'},
+
+{id:'khs',name:'广东省青少年科技创新大赛 · 科幻绘画',lv:'省',st:'wait',due:'往年 12 月（市赛晋级）',
+ cat:'科幻绘画',
+ need:'不用自己报 —— <b>市赛一等奖自动被报送省赛</b>',
+ how:'wait',where:'先打市赛，出线就自动进，不用管'},
+
+{id:'khg',name:'全国青少年科技创新大赛 · 科幻绘画',lv:'国',st:'wait',due:'次年 8 月（省赛晋级）',
+ cat:'科幻绘画',
+ need:'不用自己报 —— 省赛一等奖推荐参加',
+ how:'wait',where:'省赛出线后自动进；一幅画能连拿市、省、国三级'},
+
+/* ---------- past ---------- */
+{id:'cx',name:'「畅想未来宝安」绘画·征文·演讲大赛',lv:'区',st:'past',due:'报名 12 月 6 日已截止',
+ cat:'绘画 / 征文 / 演讲 —— 现场绘画，获奖有奖金',
+ need:'现场画，工具自备；征文 800 字左右',
+ how:'past',where:'今年已截止。明年 6 月前后盯学校通知'},
+
+{id:'xcf',name:'宝安区中小学生现场书法大赛（第九届）',lv:'区',st:'past',due:'2026 年 11 月 20 日已过',
+ cat:'书法 —— 现场书写，硬笔 / 毛笔',
+ need:'现场写，笔自备；学校先初选',
+ how:'past',where:'明年 11 月盯学校通知'},
+
+{id:'jd',name:'宝安区中小学生禁毒绘画创作比赛',lv:'区',st:'past',due:'2026 年 6 月 20 日已过',
+ cat:'绘画 —— 禁毒主题',
+ need:'绘画 1 幅 + 主题说明',
+ how:'past',where:'每年 6 月，明年跟班主任/政教处通知'},
+
+{id:'js',name:'深圳市预防近视作品征集（第七届）',lv:'市',st:'past',due:'2026 年 10 月 16 日已过',
+ cat:'绘画 / 海报',
+ need:'绘画或海报 1 幅，线上上传',
+ how:'past',where:'每年 9—10 月，开学第一课前后盯通知'},
+
+{id:'apec',name:'「APEC 深圳之约·我为深圳代言」创意作品征集',lv:'市',st:'past',due:'2026 年 11 月 15 日已过',
+ cat:'绘画 —— 要配<b>中英双语</b>创作说明',
+ need:'绘画 1 幅 + 中英双语说明',
+ how:'past',where:'今年已过；双语说明是加分项，可以提前准备'},
+
+{id:'lj',name:'宝安青年廉洁主题作品征集（AI 创作）',lv:'区',st:'past',due:'2026 年 9 月已过',
+ cat:'数字艺术 —— AI 辅助创作，零门槛',
+ need:'AI 生成作品 + 创作说明',
+ how:'past',where:'每年 9 月，明年盯团区委/学校通知'}
+];
+
+function lvName(l){return l==='国'?'国家级':l==='省'?'省级':l==='市'?'市级':'区级';}
+function esc(s){return s;}
+
+function howHTML(d){
+  if(d.how==='school') return '<div class="howline how-school"><b>怎么交：</b>'+d.where+'。<b>不用自己上网报名。</b></div>';
+  if(d.how==='self') return '<div class="howline how-self"><b>怎么报：</b>'+d.where+'</div>';
+  if(d.how==='wait') return '<div class="howline how-wait"><b>怎么报：</b>'+d.where+'</div>';
+  return '<div class="howline how-wait"><b>已经截止：</b>'+d.where+'</div>';
+}
+
+function card(d){
+  var stc=d.st==='open'?'c-open':d.st==='next'?'c-next':d.st==='wait'?'c-wait':'c-past';
+  var stt=d.st==='open'?'快截止':d.st==='next'?'寒假后':d.st==='wait'?'等通知':'已截止';
+  return '<div class="ev '+(d.st==='open'?'open ':'')+(d.st==='past'?'past':'')+'" id="'+d.id+'">'
+   +'<div class="evh"><div class="evn">'+d.name+'</div>'
+   +'<span class="chip c-lv">'+lvName(d.lv)+'</span><span class="chip '+stc+'">'+stt+'</span></div>'
+   +'<div class="due">截止：'+d.due+'</div>'
+   +'<dl class="kv"><dt>能报什么</dt><dd>'+d.cat+'</dd>'
+   +'<dt>要交什么</dt><dd>'+d.need+'</dd></dl>'
+   +howHTML(d)
+   +'<button class="cp ghost" data-cp="'+d.id+'">复制这条发给学生</button><span class="msg" id="m-'+d.id+'"></span>'
+   +'</div>';
+}
+
+function render(){
+  var g={open:'list-open',next:'list-next',wait:'list-wait',past:'list-past'};
+  Object.keys(g).forEach(function(k){
+    var box=document.getElementById(g[k]);
+    if(box) box.innerHTML=S.filter(function(d){return d.st===k;}).map(card).join('');
+  });
+}
+
+function txtOf(d){
+  return '【'+d.name+'】'+lvName(d.lv)+'\n'
+   +'截止：'+d.due+'\n'
+   +'能报：'+d.cat.replace(/<[^>]+>/g,'')+'\n'
+   +'要交：'+d.need.replace(/<[^>]+>/g,'')+'\n'
+   +'怎么交：'+d.where.replace(/<[^>]+>/g,'')+'\n'
+   +'详情：'+BASE+'stu.html#'+d.id;
+}
+
+function copy(txt,elId){
+  var el=document.getElementById(elId);
+  function done(){ if(el){ el.textContent='已复制 ✓'; setTimeout(function(){el.textContent='';},2400); } }
+  function fb(){
+    var ta=document.createElement('textarea'); ta.value=txt;
+    ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); done(); }catch(e){ if(el) el.textContent='复制失败，长按选中'; }
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done).catch(fb); }
+  else fb();
+}
+
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-cp]');
+  if(b){ var d=S.filter(function(x){return x.id===b.getAttribute('data-cp');})[0]; if(d) copy(txtOf(d),'m-'+d.id); return; }
+  if(e.target.id==='cpAll'){
+    var open=S.filter(function(d){return d.st==='open';});
+    var t='【航瑞中学 · 美术比赛报名通知】\n\n'
+      +'各位同学/家长：\n现在可以报的美术比赛有 '+open.length+' 个，最急的是 12 月 10 日。\n'
+      +'大部分比赛不用自己上网报名，把作品交到 A613 美术办公室即可，学校统一报送。\n\n'
+      +open.map(function(d,i){ return (i+1)+'．'+d.name+'\n   截止：'+d.due+'\n   能报：'+d.cat.replace(/<[^>]+>/g,''); }).join('\n\n')
+      +'\n\n只有「全国版图知识竞赛」要自己手机报：pecmnr.cn/gjbt\n'
+      +'全部比赛和尺寸要求看这一页：'+BASE+'stu.html\n\n航瑞中学 美术 许绮璇老师';
+    copy(t,'mAll');
+  }
+});
+
+render();
+</script>
+</body>
+</html>

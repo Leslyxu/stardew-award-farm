@@ -207,6 +207,7 @@ tr:last-child td{border-bottom:0}
 <div class="card" id="s0">
   <h2><span class="no">0</span>学生赛 · 29 项</h2>
   <p class="hint">勾上你要报的，最后可以一键复制成清单。筛选只作用于本节。<b>绿色「官方」</b>= 教育局/厅/部委办；<b>红色「白名单」</b>= 教育部竞赛名单在列；<b>灰色「协会」</b>= 学会、协会、基金会办；<b>黄色虚线「待核实」</b>= 主办方没查清，别急着报。</p>
+  <div class="ok" style="margin-top:0"><b>学生问“怎么报名、有哪些类目”——别口头解释，把这一页发给他：</b><a href="stu.html" style="font-weight:900">学生版报名页 ›</a>　每项都写了「能报什么、要交什么、交给谁」，手机打开就能看。<button class="cp ghost" id="cpStu" style="margin-left:6px;padding:4px 10px;font-size:11.5px">复制链接</button><span class="cpaste" id="cpstumsg" style="display:inline-block;margin-left:6px"></span></div>
 
   <div class="fseg">
     <button class="on" data-f="all">全部</button>
@@ -485,7 +486,7 @@ tr:last-child td{border-bottom:0}
   var STU=[
     /* ---- 现在能报 ---- */
     {id:'wc', org:'unk', track:'stu', name:'创艺宝安·学子有礼 宝安区中小学生文创设计大赛', lv:'区', st:'open', c:1,
-     due:'12/7（家长通知）· 12/16（学生通知）', hot:true,
+     due:'12/16（学生交作品）', hot:true,
      body:'宝安元素五选一（历史人文／自然生态／民俗风情／地标建筑／非遗文化），200 字设计说明，成品长宽高各不超 25cm。实物交 A613，背贴报名表。',
      use:'指导学生获奖 + 育人材料。这是你已经在推的，别断。'},
 
@@ -494,8 +495,8 @@ tr:last-child td{border-bottom:0}
      body:'区教科院主办，学生作品 + 指导教师。走区教学资源平台，需学校账号登录。',
      use:'既算指导奖，也算"资源被区级采用"。一次两份。'},
 
-    {id:'cx', org:'gov', track:'stu', name:'「畅想未来宝安」绘画·征文·演讲大赛', lv:'区', st:'open', c:1,
-     due:'报名 12/6', hot:true,
+    {id:'cx', org:'gov', track:'stu', name:'「畅想未来宝安」绘画·征文·演讲大赛', lv:'区', st:'past', c:1,
+     due:'报名 12/6 已截止', hot:true,
      body:'宝安日报社 + 团区委主办。现场绘画，获奖有现金奖励，优秀作品线下展出。问卷星报名。',
      use:'区级指导奖 + 媒体曝光，现场赛含金量高于投稿类。<b>但主办是报社+团区委、不是教育局落款</b>，按你校科研处口径可能不算“教育行政部门认定”，报之前问一句。'},
 
@@ -741,6 +742,9 @@ tr:last-child td{border-bottom:0}
      use:'市级奖。<b>区命题赛的升级版</b>：先拿区奖，再报这个；同一套卷可以两级用。'}
   ];
 
+  var BASE='https://leslyxu.github.io/stardew-award-farm/';
+  var SINFO={"wc":{"cat":"文创设计 —— 宝安元素五选一：历史人文 / 自然生态 / 民俗风情 / 地标建筑 / 非遗文化","where":"交到 A613 美术办公室，背面贴好报名表（班级、姓名、作品名）","due":"12 月 16 日（交作品）","st":"open"},"ms":{"cat":"学生美术作品 —— 绘画 / 书法 / 手工，按区文件分类","where":"交给许老师，学校统一扫描、用学校账号上传区教学资源平台（你不用自己传）","due":"12 月 10 日（最急）","st":"open"},"sf":{"cat":"书法 —— 小学硬笔 / 小学毛笔 / 中学硬笔 / 中学毛笔（四个组，只能报一个）","where":"先交许老师做校内选拔，选上的由学校统一推荐报送","due":"12 月 31 日","st":"open"},"hm":{"cat":"书法组 / 美术组 / 当代艺术组（含 AI 辅助创作）—— 三选一","where":"交给许老师走学校集体报名；也可以自己在官方公众号报名（二选一，别重复报）","due":"12 月 31 日","st":"open"},"bt":{"cat":"知识竞答 —— 不用交作品，手机答题：小学 20 题 10 分钟、中学 40 题 20 分钟","where":"手机打开 pecmnr.cn/gjbt →「学生注册」→ 选「个人」→ 填信息 → 开始答题。免费","due":"2027 年 3 月 31 日（现在就能答）","st":"open"},"wl":{"cat":"数字艺术 —— 电脑绘画（限小学组、初中组）","where":"用宝教通账号登录上传；账号由学校统一开通，找许老师要，别自己注册","due":"2027 年 2 月 23 日","st":"next"},"qh":{"cat":"绘画（含绘本）/ 书法 / 摄影 / 造型 / 数字美术 —— 五个赛项选一个","where":"学校统一报送，等许老师发通知和报名表","due":"通知待发（往年 4—6 月）","st":"next"},"mzgc":{"cat":"书法 —— 硬笔 / 毛笔；学生组分小学组、中学组","where":"交给许老师，学校汇总后报省里选拔；视频自己用手机横屏录","due":"2027 年 5 月前后（先省赛选拔）","st":"next"},"yq":{"cat":"书画 / 手作 / 展演 —— 综合类，可以交作品集","where":"交给许老师统一送展（主办是省青少年宫协会，走学校/机构通道）","due":"2027 年 6 月 30 日","st":"next"},"hy":{"cat":"创意设计 / 绘画 / 数字艺术","where":"学校集体报名，交给许老师","due":"2027 年 6 月 30 日","st":"next"},"ai":{"cat":"数字艺术 —— AI 辅助生成（可以用 AI 工具，但要写清哪部分是你的创意）","where":"学校集体报名，交给许老师","due":"2027 年 6 月 30 日","st":"next"},"gzf":{"cat":"视觉艺术 —— 工作坊 / 传承创新（适合社团集体做）","where":"由学校或区里选拔推荐，想参加先跟许老师说","due":"2027 年 6 月 30 日","st":"next"},"zx":{"cat":"绘画 / 书法 / 征文 / 演讲","where":"学校统一报送，交给许老师","due":"2027 年 7 月 31 日","st":"next"},"xw":{"cat":"绘画 / 书法 / 摄影 / 雕塑 / 剪纸 —— 门类最全，全程不收报名费、评审费","where":"学校统一报送，交给许老师","due":"2027 年 7 月 31 日","st":"next"},"hb":{"cat":"绘画 / 征文 —— 主题每年换（气候、水质、室内空气）","where":"线上提交，学校统一报；你把作品交给许老师就行","due":"2027 年 4 月（往年）","st":"next"},"fy":{"cat":"非遗技艺展示 / 短视频 / 作品 —— 个人或小组都能报","where":"交给许老师汇总报送；小组报的话组长收齐一起交","due":"2027 年 4—5 月（往年）","st":"next"},"szys":{"cat":"绘画 / 书法 / 手工艺","where":"等学校通知，先在校内做出作品，区里来选时才有得交","due":"每年一次，等通知","st":"wait"},"gdys":{"cat":"绘画 / 书法篆刻 / 摄影 / 手工艺","where":"等通知，市赛出线才轮得到","due":"三年一届，等通知","st":"wait"},"gfb":{"cat":"硬笔 / 软笔 —— 学生组（老师也有教师组）","where":"等学校通知，通常整班组织，跟着班级报就行","due":"往年 5—6 月","st":"wait"},"qsn":{"cat":"美术 / 书法 / 摄影 —— 走区文化馆通道，不是教育局通道","where":"等通知；想报可以问许老师有没有文化馆的选拔名额","due":"三年一届，等通知","st":"wait"},"kh":{"cat":"科幻绘画 —— 独立赛项，唯一有「市→省→国」完整上升通道的美术赛","where":"等学校通知，通常 9 月发；校里选上后报区、区报市","due":"往年 10 月","st":"wait"},"khs":{"cat":"科幻绘画","where":"先打市赛，出线就自动进，不用管","due":"往年 12 月（市赛晋级）","st":"wait"},"khg":{"cat":"科幻绘画","where":"省赛出线后自动进；一幅画能连拿市、省、国三级","due":"次年 8 月（省赛晋级）","st":"wait"},"cx":{"cat":"绘画 / 征文 / 演讲 —— 现场绘画，获奖有奖金","where":"今年已截止。明年 6 月前后盯学校通知","due":"报名 12 月 6 日已截止","st":"past"},"xcf":{"cat":"书法 —— 现场书写，硬笔 / 毛笔","where":"明年 11 月盯学校通知","due":"2026 年 11 月 20 日已过","st":"past"},"jd":{"cat":"绘画 —— 禁毒主题","where":"每年 6 月，明年跟班主任/政教处通知","due":"2026 年 6 月 20 日已过","st":"past"},"js":{"cat":"绘画 / 海报","where":"每年 9—10 月，开学第一课前后盯通知","due":"2026 年 10 月 16 日已过","st":"past"},"apec":{"cat":"绘画 —— 要配中英双语创作说明","where":"今年已过；双语说明是加分项，可以提前准备","due":"2026 年 11 月 15 日已过","st":"past"},"lj":{"cat":"数字艺术 —— AI 辅助创作，零门槛","where":"每年 9 月，明年盯团区委/学校通知","due":"2026 年 9 月已过","st":"past"}};
+
   var ALL=STU.concat(TEA);
   var KEY='match_v2', picked={};
   try{ picked=JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ picked={}; }
@@ -772,6 +776,8 @@ tr:last-child td{border-bottom:0}
       +'<span class="lv '+lvClass(d.lv)+'">'+lvName(d.lv)+'</span>'
       +'</div>'
       +'<div class="ed">'+d.body+'</div>'
+      +((d.track==='stu'&&SINFO[d.id])?'<div class="ed" style="margin-top:-2px;color:#2f5d1f"><b>能报：</b>'+SINFO[d.id].cat+'</div>'
+        +'<div class="ed" style="margin-top:-2px;color:#1b4a75"><b>怎么交：</b>'+SINFO[d.id].where+'</div>':'')
       +'<div><span class="due '+(d.st==='past'?'off':(d.hot?'hot':''))+'">'+(d.st==='past'?'':'截止 ')+d.due+'</span>'
       +'<span class="og '+(d.org||'unk')+'">'+(ORG[d.org]||'待核实')+'</span></div>'
       +'<div class="use"><b>顶哪条：</b>'+d.use+'</div>'
@@ -862,20 +868,37 @@ tr:last-child td{border-bottom:0}
       var msg=document.getElementById(msgId||'cpmsg');
       if(!sel.length){ if(msg) msg.textContent=titleEmpty; return; }
       var txt='我要报的（'+sel.length+' 项）\n\n'+sel.map(function(d,i){
-        return (i+1)+'. '+d.name+'（'+lvName(d.lv)+'）\n   截止：'+d.due+'\n   要交：'+strip(d.body)+'\n   顶哪条：'+strip(d.use);
+        var si=SINFO[d.id]||{};
+        return (i+1)+'. '+d.name+'（'+lvName(d.lv)+'）\n   截止：'+d.due
+          +(si.cat?'\n   能报：'+si.cat:'')
+          +'\n   要交：'+strip(d.body)
+          +(si.where?'\n   怎么交：'+si.where:'')
+          +'\n   顶哪条：'+strip(d.use)
+          +'\n   详情：'+BASE+'stu.html#'+d.id;
       }).join('\n\n');
       copyText(txt,msgId);
     });
   }
 
   fill('cpPick','cpmsg','还没勾选，先点方框',function(d){ return d.track==='stu'; });
+  var cpStu=document.getElementById('cpStu');
+  if(cpStu) cpStu.addEventListener('click',function(){
+    copyText('家长/同学你好，航瑞中学美术比赛报名看这一页（手机打开）：'+BASE+'stu.html\n里面每一项都写了能报什么、要交什么、交给谁。大部分不用自己上网报名，作品交到 A613 美术办公室即可。','cpstumsg');
+  });
 
   var cpAll=document.getElementById('cpAll');
   if(cpAll) cpAll.addEventListener('click',function(){
     var sel=STU.filter(function(d){ return d.st==='open'||d.st==='next'; });
-    var txt='接下来 7 个月能报的学生赛（'+sel.length+' 项）\n\n'+sel.map(function(d,i){
-      return (i+1)+'. '+d.name+'（'+lvName(d.lv)+'）\n   截止：'+d.due+'\n   顶哪条：'+strip(d.use);
-    }).join('\n\n');
+    var txt='接下来 7 个月能报的学生赛（'+sel.length+' 项）\n\n'
+      +'大部分不用自己上网报名：作品交到 A613 美术办公室，学校统一报送。\n'
+      +'全部类目、尺寸、报名方式：'+BASE+'stu.html\n\n'
+      +sel.map(function(d,i){
+        var si=SINFO[d.id]||{};
+        return (i+1)+'. '+d.name+'（'+lvName(d.lv)+'）\n   截止：'+d.due
+          +(si.cat?'\n   能报：'+si.cat:'')
+          +(si.where?'\n   怎么交：'+si.where:'')
+          +'\n   详情：'+BASE+'stu.html#'+d.id;
+      }).join('\n\n');
     copyText(txt,'cpmsg');
   });
 
