@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>出题人手册 · 第四辑</title>
+<style>
+:root{
+ --ink:#3a2a18; --ink2:#6b5638; --ink3:#a08c6c;
+ --line:#4a2f18; --paper:#fdf6e5; --card:#fffdf6;
+ --yellow:#ffd964; --green:#cdeaa5; --blue:#c3e2f7; --red:#e05a3a;
+ --g:#2f7d4f; --p:#8a5ab5;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);
+ font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+ padding:14px 0 40px;-webkit-font-smoothing:antialiased;
+ background-image:radial-gradient(rgba(74,47,24,.045) 1px,transparent 1%);background-size:14px 14px}
+main{max-width:600px;margin:0 auto;padding:0 16px}
+a{color:#8a5a2b}
+.top{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 10px}
+.back{font-size:12.5px;color:var(--ink3);text-decoration:none;font-weight:700}
+.who{font-size:12.5px;color:var(--ink3)}
+h1{font-size:23px;line-height:1.3;margin:6px 0 6px;letter-spacing:.01em}
+.sub{font-size:13px;line-height:1.65;color:var(--ink2);margin:0 0 14px}
+.sub b{color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:0 0 12px}
+.st{background:var(--card);border:2.5px solid var(--line);border-radius:12px;padding:9px 8px 8px;
+ box-shadow:3px 3px 0 rgba(74,47,24,.14);text-align:center}
+.st .n{font-size:21px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
+.st .l{font-size:10.5px;color:var(--ink3);margin-top:2px;letter-spacing:.02em;white-space:nowrap}
+.st.ok .n{color:var(--g)} .st.no .n{color:var(--red)}
+.card{background:var(--card);border:2.5px solid var(--line);border-radius:14px;
+ box-shadow:4px 4px 0 rgba(74,47,24,.14);padding:14px;margin:0 0 12px}
+.card h2{margin:0 0 3px;font-size:15px;font-weight:900;letter-spacing:.02em;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.card .hint{margin:0 0 10px;font-size:11.5px;color:var(--ink3);line-height:1.6}
+.tag{display:inline-block;font-size:10.5px;font-weight:900;padding:2px 8px;border-radius:999px;line-height:1.7;white-space:nowrap}
+.t-ok{background:#dcecc6;color:#3a6b1e;border:1.5px solid #8fbf62}
+.t-no{background:#fbdcd4;color:#a8381f;border:1.5px solid #e6a08c}
+.t-mid{background:#fbe6cb;color:#96601a;border:1.5px solid #e0b874}
+.rowline{display:flex;gap:7px;align-items:flex-start;padding:7px 0;border-top:1px dashed rgba(74,47,24,.2);font-size:12.5px;line-height:1.6}
+.rowline:first-of-type{border-top:0}
+.rowline .g1{flex:0 0 20px;font-weight:900;color:var(--ink3)}
+.rowline .gn{flex:1}
+.rowline .gn b{color:var(--ink)}
+.rowline .lv{font-size:10.5px;font-weight:900;padding:1px 6px;border-radius:6px;white-space:nowrap}
+.lv-ok{background:#e0eecb;color:#3f6b25} .lv-no{background:#fbdcd4;color:#a8381f}
+.judge{margin-top:9px;background:#fff8ec;border:1.5px solid #d8b98a;border-radius:9px;padding:9px 10px;font-size:12px;line-height:1.7;color:var(--ink2)}
+.judge b{color:var(--ink)}
+.judge.no{background:#fff3f0;border-color:#e0a08c}
+.judge.ok{background:#f4faec;border-color:#a8cf82}
+.go{display:inline-flex;align-items:center;font:inherit;font-size:12px;font-weight:900;color:#fff;
+ background:#8a5ab5;border:2px solid #5e3a85;border-radius:9px;padding:5px 10px;text-decoration:none;margin-top:8px}
+.go.g{background:#2f7d4f;border-color:#1f5533}
+.go.b{background:#2a5f96;border-color:#1b3f66}
+.qa{background:#fff6f2;border:2.5px solid #a8381f;border-radius:14px;padding:14px;margin:0 0 12px;box-shadow:4px 4px 0 rgba(74,47,24,.14)}
+.qa h2{margin:0 0 8px;font-size:15px;font-weight:900;color:#a8381f}
+.qa .q{font-size:12.5px;font-weight:900;color:#8a2f18;margin:10px 0 3px}
+.qa .a{font-size:12.5px;line-height:1.75;color:var(--ink2)}
+.qa .a b{color:#8a2f18}
+.foot{margin-top:16px;font-size:11px;color:var(--ink3);line-height:1.7;text-align:center}
+@media(max-width:420px){h1{font-size:20px}.stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+<style>
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:9px 0;border-radius:8px}
+table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.55;background:#fff;min-width:520px}
+table.tbl th{background:#f3e6c8;border:1.5px solid #b99a6b;padding:6px 7px;text-align:left;font-weight:900;color:#5a3a18;white-space:nowrap}
+table.tbl td{border:1.5px solid #d8c39a;padding:6px 7px;vertical-align:top}
+table.tbl tr:nth-child(even) td{background:#fffaf0}
+.badge{display:inline-block;font-size:10.5px;font-weight:900;padding:1px 6px;border-radius:6px;border:1.5px solid;margin-left:4px;vertical-align:1px;white-space:nowrap}
+.b-off{color:#1d6b3f;border-color:#1d6b3f;background:#e8f6ec}
+.b-per{color:#8a4a12;border-color:#c98a3a;background:#fff3e2}
+.b-self{color:#6b5a8a;border-color:#9b86bd;background:#f4efff}
+.subhead{font-size:13px;font-weight:900;color:#8a2f18;margin:14px 0 4px;padding-left:8px;border-left:4px solid #c96a45}
+.quote{background:#fff8e8;border:1.5px dashed #c9a15e;border-radius:8px;padding:9px 11px;font-size:13px;line-height:1.7;margin:8px 0;color:#5a3a18}
+.big{font-size:15px;font-weight:900;color:#a8381f}
+</style>
+
+</head>
+<body>
+<main>
+
+<div class="top">
+  <a class="back" href="index.html">‹ 回农场</a>
+  <div class="who"><a href="tips.html">第一辑›</a> · <a href="tips2.html">第二辑›</a> · <a href="tips3.html">第三辑›</a> · 许绮璇 · 航瑞中学</div>
+</div>
+
+<h1>出题人手册 · 第四辑</h1>
+<p class="sub">这一辑只讲一件事：<b>评委怎么“出题”</b>。评审不是随机抽题，也不是看你写得多漂亮——是<b>先设淘汰线，再从你的材料里找题问你</b>。所以材料就是题库：写得越空，越没题可出，越容易被判“不是真做的”；写得越具体，越会被追问，但只要答得上，分就是你的。</p>
+
+<div class="stats">
+  <div class="st ok"><div class="n">9</div><div class="l">审稿判断点</div></div>
+  <div class="st ok"><div class="n">6</div><div class="l">真实评分表</div></div>
+  <div class="st ok"><div class="n">5</div><div class="l">答辩必问题</div></div>
+  <div class="st no"><div class="n">0</div><div class="l">要花钱</div></div>
+</div>
+
+<!-- 0 -->
+<div class="card">
+  <h2>⓪ 先看懂出题人的三条底层规则</h2>
+  <p class="hint">这三条不是技巧，是评审现场真实运行的方式。看懂了，后面每一栏你都知道该写到什么颗粒度。</p>
+
+  <div class="rowline"><div class="g1">1</div><div class="gn"><b>评审是减法，不是加法。</b>专家不是逐项给你加分，而是<b>先把明显不行的毙掉</b>（题目太大、文献太老、前期不沾边、方法堆砌），再在剩下的里面排队。<b>你的第一目标不是“写得多好”，是别掉进被淘汰的那 60%。</b><span class="badge b-per">评审人方法</span></div></div>
+
+  <div class="rowline"><div class="g1">2</div><div class="gn"><b>答辩的题，是从你的材料里长出来的。</b>广东省面试答辩操作指引原文：专业问题由评委“<b>根据审阅申报人的业绩成果、论文著作、课题报告等情况事先拟定</b>”。一题问业绩，一题问论文/课题。<b>你材料里最虚的那一块，就是最容易被出题的那一块。</b><span class="badge b-off">官方原文</span></div></div>
+
+  <div class="rowline"><div class="g1">3</div><div class="gn"><b>“写得空”不等于安全，等于没证据。</b>评委一天看几十份“核心素养”“立德树人”的宏大题目，看到一份“初三美术<u>纹样再设计</u>任务链怎么改才让学生会用”的具体材料，眼睛会亮——因为<b>只有具体的东西才经得起追问，也只有具体的东西能证明是你做的</b>。</div></div>
+
+  <div class="subhead">三道关，谁在出题、拿什么出题</div>
+  <div class="tblwrap"><table class="tbl">
+    <tr><th>关卡</th><th>出题人</th><th>他手里有什么</th><th>他先干什么</th><th>时间</th></tr>
+    <tr><td><b>论文初审</b></td><td>期刊编辑</td><td>题目、摘要、格式、参考文献</td><td>3 分钟扫“像不像一篇论文”</td><td>≈3 分钟</td></tr>
+    <tr><td><b>论文外审</b></td><td>2—3 位同行</td><td>全文</td><td>按“九个有”逐项判，找硬伤</td><td>1—3 个月</td></tr>
+    <tr><td><b>课题盲审</b></td><td>匿名专家</td><td>7—8 页论证活页</td><td>减法：先毙 60%，再排队</td><td>8—10 分钟/份</td></tr>
+    <tr><td><b>职称答辩</b></td><td>3—5 位评委</td><td>你全部申报材料</td><td>从材料里拟 2 道专业题</td><td>15 分钟</td></tr>
+    <tr><td><b>说课/讲课</b></td><td>学科评委</td><td>指定范围/现场抽题</td><td>看目标、活动、评价是否闭环</td><td>15/20/30—45 分钟</td></tr>
+  </table></div>
+</div>
+
+<!-- 1 论文 -->
+<div class="card">
+  <h2>① 论文：编辑的九道判断题 <span class="tag t-ok">评审人亲述</span></h2>
+  <p class="hint">来源：《新华文摘》原总编辑张耀铭提出的核心期刊审稿“九个有”，多场高校讲座与编辑访谈反复引用。<b>这不是玄学，是九个可以逐条自查的开关。</b></p>
+
+  <div class="tblwrap"><table class="tbl">
+    <tr><th>判断点</th><th>编辑心里的问题</th><th>不及格长什么样</th><th>你要给的证据</th></tr>
+    <tr><td><b>有值</b></td><td>这个问题值得研究吗？</td><td>伪问题、重复别人、大而空</td><td>政策依据＋课堂里的真现象＋一组数据</td></tr>
+    <tr><td><b>有识</b></td><td>你自己有什么判断？</td><td>堆常识、复述别人、没有观点</td><td>一句能被反驳、也能被证据撑住的观点</td></tr>
+    <tr><td><b>有术</b></td><td>方法配得上问题吗？</td><td>方法堆砌、“实验法”却没有对照</td><td>方法—任务—数据的对应表</td></tr>
+    <tr><td><b>有货</b></td><td>材料扎实吗？</td><td>空谈理念、只有二手资料</td><td>课堂实录、学生作品、前后测、访谈原话</td></tr>
+    <tr><td><b>有眼</b></td><td>题目一眼看得懂吗？</td><td>“浅谈/初探/之我见”、没有对象</td><td>学段＋具体问题＋抓手，20—25 字</td></tr>
+    <tr><td><b>有面</b></td><td>摘要说清做了什么吗？</td><td>只有背景，没有结果和结论</td><td>目的—方法—结果—结论，四句话</td></tr>
+    <tr><td><b>有准</b></td><td>关键词能检索到吗？</td><td>生造词、太泛、凑数</td><td>3 个核心概念，用学科通用词</td></tr>
+    <tr><td><b>有根</b></td><td>文献脉络清楚吗？</td><td>张三李四罗列、全是老文献</td><td>共识—分歧—缺口，近 3—5 年为主</td></tr>
+    <tr><td><b>有假</b></td><td>规范到位吗？（“假”指不规范）</td><td>参考文献缺页码、格式乱、引用漏标</td><td>GB/T 7714、逐条核对、图表自明</td></tr>
+  </table></div>
+
+  <div class="subhead">初审 3 分钟的真实扫描顺序</div>
+  <div class="rowline"><div class="g1">1</div><div class="gn"><b>标题（约10秒）</b>：有没有对象、有没有具体问题、像不像“还没想好写什么”。<b>“浅谈”“浅析”“之我见”在编辑眼里≈“随便交个作业”。</b></div></div>
+  <div class="rowline"><div class="g1">2</div><div class="gn"><b>摘要（约30秒）</b>：有没有方法、有没有结果、有没有一句能记住的结论。只有背景和意义的摘要，直接被判“没内容”。</div></div>
+  <div class="rowline"><div class="g1">3</div><div class="gn"><b>图表（约30秒）</b>：能不能“三秒看懂”。图题直接写结论，坐标轴、单位、样本量齐全；图注不写清，等于没做。</div></div>
+  <div class="rowline"><div class="g1">4</div><div class="gn"><b>参考文献（约30秒）</b>：近 5 年占比、有没有核心刊、格式是否统一。<b>编辑常用这一栏判断“是不是真读过文献”。</b></div></div>
+  <div class="rowline"><div class="g1">5</div><div class="gn"><b>格式与篇幅（约30秒）</b>：是否符合征稿要求、字数是否匹配、有没有一稿多投痕迹。<b>不合规的稿，内容再好也先退回。</b></div></div>
+
+  <div class="subhead">三类最常见的退稿理由（编辑口径）</div>
+  <div class="quote">《出版科学》编辑部主任杨丹丹把退稿归为三类：<b>①对投稿期刊定位判断有偏；②对选题创新度把握失当；③对选题范围适中把握失当。</b>翻成大白话：投错了刊、旧瓶装新酒、题目大到做不完。</div>
+
+  <div class="subhead">硬指标（不同刊不同，投前以征稿启事为准）</div>
+  <div class="rowline"><div class="g1">·</div><div class="gn"><b>查重</b>：核心刊常见要求 5%—10%；美术教育类普刊多为 15%—20%（《美术教育研究》一线口径 <15%，《中国美术教育》20% 以内、最好 15% 以下）。<b>不是越低越好，是不能有整段搬运。</b></div></div>
+  <div class="rowline"><div class="g1">·</div><div class="gn"><b>文献</b>：编辑经验值——近 5 年文献≥60%、核心刊引用≥80%、自引 2—3 篇为宜。<b>这是经验值，不是硬规定，但能反映“你有没有在读”。</b></div></div>
+  <div class="rowline"><div class="g1">·</div><div class="gn"><b>篇幅</b>：核心刊多 10000 字以上；美术教育类多为 5000—8000 字。先看目标刊最近 3 期，照着它的“体型”写。</div></div>
+
+  <div class="subhead">美术论文独有的加分项：图像论证</div>
+  <div class="rowline"><div class="g1">★</div><div class="gn">美术教育论文和纯文字学科最大的不同：<b>你可以用作品说话</b>。学生作品、创作过程图、学习单、课堂照片、前后对比图，都是“有货”的直接证据。<b>要求</b>：图片 300dpi、图注写清“谁/何时/什么任务/哪一步”、学生作品进正文要脚注说明来源与授权、别只放“好看的成果图”而不放“过程中的失败图”。</div></div>
+  <div class="judge"><b>对你这篇 AIGC 论文的直接用法：</b>把“学生用 AI 生成—筛选—再手绘”的三阶段过程图、两版学习单、前后测作品对比放进去，比再多理论都更能证明“这是你课堂上真做的”。<b>但别把“获奖”写成“发表”——这是两件事。</b></div>
+</div>
+
+<!-- 2 课题 -->
+<div class="card">
+  <h2>② 课题：活页就是“出题材料” <span class="tag t-ok">评分表</span></h2>
+  <p class="hint">课题盲审是匿名活页，专家一上午看 20—40 份。<b>他不是来欣赏文采的，只想知道三件事：你要解决什么问题？你打算怎么做？凭什么是你能做成？</b></p>
+
+  <div class="subhead">专家的 8 分钟减法路径</div>
+  <div class="tblwrap"><table class="tbl">
+    <tr><th>时间</th><th>他在看什么</th><th>他在决定什么</th></tr>
+    <tr><td class="num">前 30 秒</td><td>题目、摘要、整体排版</td><td>这是个大题目，还是个真问题？</td></tr>
+    <tr><td class="num">1—3 分钟</td><td>选题依据＋文献综述</td><td>这个人读没读过文献？问题真不真？</td></tr>
+    <tr><td class="num">3—5 分钟</td><td>研究内容＋思路方法</td><td>他到底打算怎么做？做得出来吗？</td></tr>
+    <tr><td class="num">5—8 分钟</td><td>创新、基础、条件</td><td>凭什么是他来做？</td></tr>
+  </table></div>
+  <div class="quote"><b>关键认知：</b>评审是减法。专家先毙掉“题目太大、文献太老、前期不沾边、方法堆砌”的，再在剩下的里面排队。<b>你要做的，是先不掉进被淘汰的那 60%。</b></div>
+
+  <div class="subhead">活页 7—8 页，篇幅不要平均用力</div>
+  <div class="tblwrap"><table class="tbl">
+    <tr><th>栏目</th><th>建议占比</th><th>为什么</th></tr>
+    <tr><td>选题依据</td><td class="num">25%</td><td>立项与否，六成看这里</td></tr>
+    <tr><td>研究内容</td><td class="num">25%</td><td>决定你能不能做出来</td></tr>
+    <tr><td>思路方法</td><td class="num">20%</td><td>方法和问题对不对得上</td></tr>
+    <tr><td>研究基础</td><td class="num">10%</td><td>证明你能做成</td></tr>
+    <tr><td>创新之处</td><td class="num">10%</td><td>小而实，别吹牛</td></tr>
+    <tr><td>参考文献</td><td class="num">5%</td><td>细节见功底</td></tr>
+    <tr><td>预期成果</td><td class="num">5%</td><td>略写，别吹大</td></tr>
+  </table></div>
+
+  <div class="subhead">真实评分表：全国教育科学规划课题（申请评审书所附评分表，2013 修订版模板，表内注明“权重仅供参考”）<span class="badge b-off">官方表格</span></div>
+  <div class="tblwrap"><table class="tbl">
+    <tr><th>指标</th><th>权重</th><th>A 级（80—100）长什么样</th><th>D 级（0—40）长什么样</th></tr>
+    <tr><td><b>选题意义</b></td><td class="num">0.20</td><td>有重要创新性或应用性</td><td>基本属于重复性工作</td></tr>
+    <tr><td><b>研究基础</b></td><td class="num">0.15</td><td>已有相关成果丰富、熟悉现状、参考文献有代表性</td><td>没有相关成果、不了解现状、文献没代表性</td></tr>
+    <tr><td><b>课题设计</b></td><td class="num">0.40</td><td>目标明确、内容充实、思路清晰</td><td>目标不明确、内容空泛、思路模糊</td></tr>
+    <tr><td><b>研究方法</b></td><td class="num">0.15</td><td>方法适切</td><td>方法不当</td></tr>
+    <tr><td><b>研究条件</b></td><td class="num">0.10</td><td>完全具备</td><td>不具备</td></tr>
+  </table></div>
+  <div class="rowline"><div class="g1">!</div><div class="gn"><b>看权重就知道劲儿往哪使：</b>“课题设计”一项占 40%，是选题意义的 2 倍。<b>很多人把力气全花在“意义写得多宏大”，却在“目标—内容—方法—成果”对不上，这是最亏的丢分。</b>另有一票否决项：政治/意识形态问题、缺少申报内容。</div></div>
+
+  <div class="subhead">“一点淘汰法”：专家最先毙的三类</div>
+  <div class="rowline"><div class="g1">1</div><div class="gn"><b>选题新颖度不够</b>：已被研究透、没有新理论/新方法/新视角/新材料。<b>注意：不是非要“前无古人”，老问题换新场景也算新。</b></div></div>
+  <div class="rowline"><div class="g1">2</div><div class="gn"><b>问题不凸显</b>：通篇看不到“你要解决的那个问题”，全是背景和意义。<b>问题是灵魂，没有就直接出局。</b></div></div>
+  <div class="rowline"><div class="g1">3</div><div class="gn"><b>参考文献质量差</b>：全是老文献、没有近 3 年、没有核心刊、把公众号当主要文献。<b>专家原话：“近 3 年的参考文献一定要有。”</b></div></div>
+
+  <div class="subhead">题目：30 秒定生死</div>
+  <div class="quote"><b>公式：</b>【视角/理论】＋【学段/对象】＋【具体问题/抓手】＋【研究方式】<br>
+  <b>❌ 反例：</b>《核心素养导向下初中美术教学改革研究》——太大，谁都能做。<br>
+  <b>✅ 正例：</b>《初中美术“非遗扎染”单元中“纹样再设计”任务链的行动研究》——有学段、有载体、有具体抓手、有研究方式。</div>
+  <div class="rowline"><div class="g1">·</div><div class="gn"><b>三条铁律</b>：① 20—25 字以内，别写成一句话；② 不出现“初探、浅析、思考、研究与实践”——显得没底气；③ 学段＋具体场景＋抓手，三者缺一个就发空。</div></div>
+
+  <div class="subhead">选题依据要写三层，缺一不可</div>
+  <div class="rowline"><div class="g1">1</div><div class="gn"><b>政策依据（一段话）</b>：引最新文件——2022 版课程方案和课程标准、教育部近两年文件。<b>别再引 2010—2020 年的老纲要，专家一眼知道你没跟进。</b></div></div>
+  <div class="rowline"><div class="g1">2</div><div class="gn"><b>实践依据（最容易丢分）</b>：不要“随着时代发展，教育越来越重要”。要写“我们在教学中发现三个具体现象——现象A（有数据/课堂观察）、现象B、现象C，由此提炼出核心问题”。<b>有前测数据、访谈记录、作业样本，直接写进去，这是加分项。</b></div></div>
+  <div class="rowline"><div class="g1">3</div><div class="gn"><b>学术史梳理（不是文献罗列）</b>：三段式——已有共识是什么 → 有哪些分歧/不足 → 空白/缺口在哪（正是本课题要做的）。<b>“张三认为…李四认为…”叫读书笔记，不叫综述。</b></div></div>
+
+  <div class="subhead">研究方法：一个方法必须对应一个任务</div>
+  <div class="tblwrap"><table class="tbl">
+    <tr><th>方法</th><th>用来干什么</th><th>产出什么证据</th></tr>
+    <tr><td>文献法</td><td>第 1—3 个月，梳理已有框架</td><td>文献综述、概念界定</td></tr>
+    <tr><td>调查法（问卷+访谈）</td><td>第 4—5 个月，摸清现状</td><td>问卷统计、访谈记录</td></tr>
+    <tr><td>行动研究法</td><td>第 6—18 个月，在 2 个班迭代策略</td><td>教案、课堂实录、前后测</td></tr>
+    <tr><td>案例研究法</td><td>贯穿全程，选 6—8 个典型学生/班级</td><td>个案档案、作品序列</td></tr>
+  </table></div>
+  <div class="rowline"><div class="g1">!</div><div class="gn"><b>中小学课题最稳的组合：行动研究＋案例研究＋调查法。</b>不要轻易写“实验法”——没有严格对照组和前测后测，专家一眼看穿你做不了真实验。<b>六个方法全写上，等于一个都没说。</b></div></div>
+
+  <div class="subhead">创新：小、实、2—3 条，别吹</div>
+  <div class="rowline"><div class="g1">·</div><div class="gn">只能从三个地方找：<b>视角新</b>（别人研究城市，你研究薄弱校/农村校）、<b>载体新</b>（把老问题放进 AI、新课标任务群、新教材单元）、<b>方法新</b>（把项目式学习、学习科学诊断模型借过来）。每条一句话：“已有研究多在 X 情境下做，本研究在 Y 情境下，多走了 Z 这一步。”</div></div>
+  <div class="rowline"><div class="g1">✕</div><div class="gn"><b>禁区词</b>：“填补国内空白”“首次提出”“国内外领先”“具有重大理论意义”。<b>出现这些词，专家直接把你归为“吹牛档”。</b></div></div>
+
+  <div class="subhead">匿名活页的红线（踩一条就废稿/大降分）</div>
+  <div class="rowline"><div class="g1">✕</div><div class="gn">出现学校名、教师姓名、学生姓名、区/县名；出现“我校是XX示范校”“我们XX区是教育强区”这类可定位信息；写“本人”“我”（统一用“课题组”）；引用自己论文时带署名（改成“课题组前期研究发现…”）。</div></div>
+  <div class="judge"><b>给你的选题方向（结合你已有的 AIGC 论文）：</b>别做“AI 赋能初中美术教学研究”这种大题目。做成《初中美术“AI 草图—人工重构”任务链对创意实践素养影响的行动研究》——学段、载体、抓手、方法都有，且你手上已有前期课堂材料，<b>“前期成果与题目相关”这一项天然得分</b>。</div>
+</div>
+
+<!-- 3 职称答辩 -->
+<div class="card">
+  <h2>③ 职称答辩：题是你自己“写”给评委的 <span class="tag t-ok">官方量化</span></h2>
+  <p class="hint">广东省面试答辩操作指引给了明确的量化结构；深圳人社局 2025 年度问答明确：<b>申报高级必须全部答辩</b>。看清分值，就知道该把哪段讲透。</p>
+
+  <div class="tblwrap"><table class="tbl">
+    <tr><th>环节</th><th>时长</th><th>分值</th><th>评委在看什么</th></tr>
+    <tr><td><b>个人情况简述</b></td><td>5 分钟</td><td class="num">30</td><td>资历清不清、业绩硬不硬、有没有引领</td></tr>
+    <tr><td><b>专业问题（业绩）</b></td><td rowspan="2">共 10 分钟</td><td class="num">40</td><td>是不是你做的、贡献有多大、数据真不真</td></tr>
+    <tr><td><b>专业问题（论文/课题）</b></td><td class="num">30</td><td>是不是你自己想的、方法会不会、能不能落地</td></tr>
+    <tr><td><b>追问</b></td><td>可延长</td><td>—</td><td>原则上不超过 4 个问题，总时长不超 25 分钟</td></tr>
+  </table></div>
+  <div class="rowline"><div class="g1">·</div><div class="gn"><b>等级换算</b>：85 分及以上优，75—84 良，60—74 中，59 及以下差。<b>答辩结果不对外公布，但提交专业评审组，作为评议和投票的重要参考。</b><span class="badge b-off">省2016操作指引</span></div></div>
+  <div class="rowline"><div class="g1">·</div><div class="gn"><b>深圳官方口径</b>：高级（副高、正高）<b>全部</b>面试答辩；答辩情况<b>仅作为评委投票的参考依据，评审结果以评委投票结果为准</b>。<span class="badge b-off">深圳人社局2025问答</span></div></div>
+
+  <div class="subhead">评委从你材料里最常出的五道题</div>
+  <div class="tblwrap"><table class="tbl">
+    <tr><th>他问</th><th>他真正想验证</th><th>你的答题骨架</th></tr>
+    <tr><td>“你的核心创新点是什么？”</td><td>是不是你自己想的，还是抄的</td><td>一句差异＋一条证据＋一句边界（“我只解决了X，没解决Y”）</td></tr>
+    <tr><td>“这项成果你个人做了什么？”</td><td>是不是挂名、是不是团队成果</td><td>我负责 X 模块→具体做了 Y→产出 Z（可指到材料第几页）</td></tr>
+    <tr><td>“这个数据怎么来的？”</td><td>有没有水分、是不是编的</td><td>样本量＋工具＋时间＋统计方法＋原始记录在哪</td></tr>
+    <tr><td>“你遇到的最大困难是什么？”</td><td>是不是真做过</td><td>难点→试过什么→失败在哪→怎么调整→最后结果</td></tr>
+    <tr><td>“成果落地后有什么效果？”</td><td>有没有实际价值，还是纸上谈兵</td><td>前后测/作品对比/应用证明/谁在用</td></tr>
+  </table></div>
+
+  <div class="rowline"><div class="g1">!</div><div class="gn"><b>材料“一致性”是隐形炸弹。</b>评委会交叉比对申报表、教案、论文、证书上的<b>日期、项目名称、数据、排名</b>。一个获奖日期和证书差一天，就可能被追问十分钟。<b>答辩前逐字逐项对齐，别让低级错误把努力送掉。</b></div></div>
+  <div class="rowline"><div class="g1">·</div><div class="gn"><b>答不上来不等于完蛋。</b>不要编。可用：“感谢提问，这个新政策我还在深化理解；但基于我做的 X 和旧政策 Y，我的判断是 Z，接下来我会补 W。”<b>评委考的是理性思考与专业潜力，不是全知全能。</b></div></div>
+
+  <div class="subhead">说课/讲课/评课：现场出题，时间先记死</div>
+  <div class="tblwrap"><table class="tbl">
+    <tr><th>形式</th><th>时长</th><th>关键动作</th></tr>
+    <tr><td><b>说课</b></td><td class="num">15 分钟以内</td><td>入场→自我介绍并递交材料→限选课题说课→退场→评委独立打分</td></tr>
+    <tr><td><b>评课</b></td><td class="num">20 分钟以内</td><td>统一听课/看录像→闭卷式书面评课→退场</td></tr>
+    <tr><td><b>讲课</b></td><td class="num">30—45 分钟</td><td>指定内容即时讲，或到常态课堂听完整节课</td></tr>
+  </table></div>
+  <div class="rowline"><div class="g1">·</div><div class="gn"><b>考核组提前 3 天联系，指定说课范围（不限于现教课程）。</b><span class="badge b-off">省考核指引</span>所以不要只准备“我现在教的那一课”，要准备整个学段的核心课型。</div></div>
+
+  <div class="subhead">美术学科答辩的高频方向（练口条用，不押题）</div>
+  <div class="rowline"><div class="g1">1</div><div class="gn"><b>核心素养怎么落地</b>：不要只报“审美感知、艺术表现、创意实践、文化理解”四个词。用<b>“一句定义＋一课例＋一条证据”</b>：我在四年级“水墨动物”单元第 1 课时让学生用不同水量画线条感受墨色梯度（审美感知），第 3 课时要求抓动态而非画得像（艺术表现），创作前自己设计一种不同于范画的笔墨处理（创意实践），赏析《虾》时讨论“留白为什么不画水却让人感到水”（文化理解）。<b>提前备 2 个能展开的课例：一个造型·表现，一个欣赏·评述。</b></div></div>
+  <div class="rowline"><div class="g1">2</div><div class="gn"><b>跨学科与美术本体</b>：核心一句——“跨学科是枝，美术本体是根。”三原则：素养锚定、真实问题驱动、美术表现作为最终落点。<b>评委要听的是你的边界意识，不是你能跨多少科。</b></div></div>
+  <div class="rowline"><div class="g1">3</div><div class="gn"><b>大概念/大单元</b>：说清“大概念是什么—单元目标怎么拆—评价怎么闭环”，别只堆“核心素养”四个字。</div></div>
+  <div class="rowline"><div class="g1">4</div><div class="gn"><b>“以美育人”怎么不是口号</b>：落到三个可观察行为——先让学生对作品产生真实感受再讲技法；允许不按范画来，把“你为什么这样处理”看得比“画得像不像”重；把课堂学到的形式美眼光迁移到校园、家乡建筑、日常用品。</div></div>
+  <div class="rowline"><div class="g1">5</div><div class="gn"><b>作业/评价</b>：分层设标、弹性选做、个性落地；评价看过程证据（草图、修改痕迹、创作说明），不只看最后一张画。</div></div>
+  <div class="judge"><b>提醒：</b>网上流传的“2026 美术答辩题库”多为机构整理，<b>只用来练“一句定义＋一课例＋一条证据”的口条，不要背答案</b>。评委一听模板腔，反而会追问得更狠。</div>
+</div>
+
+<!-- 4 反向工程 -->
+<div class="card">
+  <h2>④ 反向工程：把你的材料做成“扛得住追问”的题库</h2>
+  <p class="hint">既然题从材料里出，那就反过来：<b>每交一项成果，先替评委出五道题，自己答一遍。</b>答不上的，要么补证据，要么从材料里撤掉。</p>
+
+  <div class="subhead">每一项成果，先过这五问</div>
+  <div class="tblwrap"><table class="tbl">
+    <tr><th>#</th><th>自问</th><th>答不上来意味着</th></tr>
+    <tr><td>1</td><td>用一句话说清它是什么（不带形容词）</td><td>你自己也没想清，材料大概率是拼的</td></tr>
+    <tr><td>2</td><td>为什么这么做？政策/学情/问题各一句</td><td>动机虚，评委会判“为做而做”</td></tr>
+    <tr><td>3</td><td>证据在哪？能指到材料第几页</td><td>数据不可追溯，答辩必被追问</td></tr>
+    <tr><td>4</td><td>你个人做了什么？哪一步不可替代</td><td>会被判“挂名/团队成果”</td></tr>
+    <tr><td>5</td><td>效果怎么证明？前后对比/作品/应用</td><td>只有“我觉得有效”，没有说服力</td></tr>
+  </table></div>
+
+  <div class="subhead">五席评审自检（换五个脑子看同一份材料）</div>
+  <div class="tblwrap"><table class="tbl">
+    <tr><th>席位</th><th>他会问</th><th>你最怕的地方</th><th>现在补什么</th></tr>
+    <tr><td><b>对口席</b></td><td>这项跟美术教育对得上吗？</td><td>论文发在综合刊专栏、课题偏管理</td><td>把“美术”写进题目、方法、成果三处</td></tr>
+    <tr><td><b>方法席</b></td><td>你的方法能复现吗？</td><td>只说“我做了”，没说怎么做</td><td>补流程、样本、工具、时间线</td></tr>
+    <tr><td><b>领域席</b></td><td>你跟已有研究差在哪？</td><td>文献只罗列，没有缺口</td><td>写“共识—分歧—空白”三段</td></tr>
+    <tr><td><b>跨界席</b></td><td>别的学段/学科能用吗？</td><td>只适用于你一个班</td><td>说清边界与可迁移条件</td></tr>
+    <tr><td><b>挑刺席</b></td><td>如果只能信一半，哪一半是假的？</td><td>数据太好、成果太顺、没有失败</td><td>主动写局限、写失败、写没解决的部分</td></tr>
+  </table></div>
+
+  <div class="subhead">出题人最爱的三个点，提前写成 30 秒故事</div>
+  <div class="rowline"><div class="g1">1</div><div class="gn"><b>异常数据</b>：哪个班/哪次作业的结果出乎意料？为什么？<b>异常比平均分更能证明你真在看课堂。</b></div></div>
+  <div class="rowline"><div class="g1">2</div><div class="gn"><b>最大困难</b>：不是“时间不够”，而是具体到“学生用 AI 生成后不肯改，我试了三种办法，前两种失败，第三种是把‘改’变成‘与 AI 争论’才动起来”。</div></div>
+  <div class="rowline"><div class="g1">3</div><div class="gn"><b>你和别人不一样的那一步</b>：一句“别人通常…我改成…结果是…”。<b>这就是创新点的口语版，答辩时直接能用。</b></div></div>
+
+  <div class="subhead">一页纸“答辩题库”模板（现在就填）</div>
+  <div class="quote">
+  <b>成果1：</b>〔一句话〕｜证据页码：P__｜我个人做了：__｜效果数据：__｜可能被问：__｜我的一句话答案：__<br>
+  <b>成果2：</b>〔一句话〕｜证据页码：P__｜我个人做了：__｜效果数据：__｜可能被问：__｜我的一句话答案：__<br>
+  <b>成果3：</b>〔一句话〕｜证据页码：P__｜我个人做了：__｜效果数据：__｜可能被问：__｜我的一句话答案：__<br>
+  <b>论文：</b>创新点一句：__｜数据来源：__｜局限：__｜下一步：__<br>
+  <b>课题：</b>问题一句：__｜方法三件套：__｜结题证据：__｜分工：__
+  </div>
+  <div class="judge"><b>用法：</b>这张纸不是给评委看的，是你自己答辩前三天每天念一遍的。<b>凡是填不出来的空格，就是评委要问的地方。</b></div>
+</div>
+
+<!-- 5 原话墙 -->
+<div class="card">
+  <h2>⑤ 评审人原话墙：他们自己是怎么说的</h2>
+  <p class="hint">这一辑特意把原话单独拎出来——<b>不是二手转述，是评审人自己下的判断</b>。每句后面都标了出处性质，你对着改材料就行。</p>
+
+  <div class="quote"><b>张耀铭（《新华文摘》原总编辑）· 核心期刊审稿“九个有”</b><br>
+  “选题判断论文是否<b>有值</b>、观点判断作者是否<b>有识</b>、方法判断作者是否<b>有术</b>、资料判断论文是否<b>有货</b>、题目判断论文是否<b>有眼</b>、摘要判断论文是否<b>有面</b>、关键词判断论文是否<b>有准</b>、文献判断论文是否<b>有根</b>、规范判断论文是否<b>有假</b>。”<span class="badge b-per">评审人亲述</span></div>
+
+  <div class="quote"><b>杨丹丹（《出版科学》编辑部主任）· 退稿三类</b><br>
+  “退稿原因归纳为<b>对投稿期刊定位判断有偏、对选题创新度把握失当、对选题范围适中把握失当</b>三类。”<span class="badge b-per">评审人亲述</span></div>
+
+  <div class="quote"><b>课题盲审辅导专家 · 减法评审</b><br>
+  “评审是<b>减法</b>不是<b>加法</b>。专家先把明显不行的毙掉（题目太大、文献太老、前期不沾边、方法堆砌），再在剩下的里面排队。<b>你的目标不是‘写得多好’，而是先不掉进被淘汰的那 60%。</b>”<span class="badge b-self">方法整理</span></div>
+
+  <div class="quote"><b>广东省面试答辩操作指引 · 题从哪来</b><br>
+  “专业问题由面试答辩小组评委<b>根据审阅申报人的业绩成果、论文著作、课题报告等情况事先拟定</b>。其中，一题侧重申报人的教育教学工作经历和业绩成果，另一题侧重申报人的论文著作、课题报告、工作总结等。”<span class="badge b-off">官方原文</span></div>
+
+  <div class="quote"><b>深圳人社局 2025 年度职称问答 · 答辩怎么算</b><br>
+  “申报评审高级（副高级、正高级）职称的人员<b>必须全部进行面试答辩</b>……答辩情况<b>仅作为评委投票的参考依据。评审结果以评委投票结果为准。</b>”<span class="badge b-off">官方原文</span></div>
+
+  <div class="quote"><b>崔卫（《中国美术教育》执行主编、教育部学位论文评审专家）· 选题两道检验</b><br>
+  “一个有价值的选题需要同时通过两道检验：<b>一是该问题是否有解决的现实必要性，二是研究者自身是否具备解决该问题的能力</b>。”另主张“<b>小题大做</b>”，从宏大的教育课题里找具体可操作的小缺口。<span class="badge b-per">评审人亲述</span></div>
+
+  <div class="judge"><b>怎么用：</b>把每句原话改写成你材料里的一栏——<b>“有值”</b>对应选题依据第一段；<b>“有货”</b>对应你的学生作品与前后测；<b>“题从材料来”</b>对应你提前写好的答辩题库；<b>“两道检验”</b>对应你课题题目的现实必要性与可行性。<b>原话不是拿来引用的，是拿来当尺子的。</b></div>
+</div>
+
+<!-- 6 来源与红线 -->
+<div class="card">
+  <h2>⑥ 这页的來源分级与使用边界</h2>
+  <div class="rowline"><div class="g1">官</div><div class="gn"><b>官方原文</b>：广东省面试答辩操作指引（量化 30/70、15 分钟、追问≤4、等级换算）；深圳人社局 2025 年度职称问答（高级全部答辩、答辩仅作投票参考）；广东省说课讲课评课考核指引（15/20/30—45 分钟、提前 3 天指定范围）；全国教育科学规划课题评审书评分表（0.2/0.15/0.4/0.15/0.1）。<b>这些可以当尺子用。</b></div></div>
+  <div class="rowline"><div class="g1">人</div><div class="gn"><b>评审人亲述</b>：张耀铭“九个有”、杨丹丹退稿三类、核心期刊编辑初审路径、课题盲审“减法评审”。<b>这些是方法，不是分值，跨地区通用。</b></div></div>
+  <div class="rowline"><div class="g1">网</div><div class="gn"><b>自媒体整理</b>：活页篇幅占比、8 分钟评审路径、美术答辩高频题、五类追问。<b>只作练习与自查，不作政策依据；具体分值、年限、篇数一律以深圳当年申报通知和粤人社规〔2022〕30号为准。</b></div></div>
+  <div class="rowline"><div class="g1">✕</div><div class="gn"><b>一律不采信</b>：“包过/通过率 82%/内部渠道/付费改分/代写代投”；文末加微信卖“职称资料包”的，内容可看，交易别做。</div></div>
+  <div class="judge"><b>一句话收尾：</b>出题人意识，不是猜题，是<b>把材料做到“每一句都有人能追问、每一个追问你都答得上”</b>。到那个程度，评委问什么，你都不慌。</div>
+</div>
+
+<div class="foot">出题人手册 · 第四辑 ｜ 官方原文＋评审人亲述＋方法整理，已分级标注 ｜ 只认深圳/广东口径，外地分值不作依据 ｜ 免费 ｜ 许绮璇 · 航瑞中学 · 2026-12</div>
+
+</main>
+</body>
+</html>
