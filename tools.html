@@ -115,7 +115,7 @@ tr:last-child td{border-bottom:0}
 </div>
 
 <div class="jump">
-  <a href="#s0">0 热度表</a><a href="#s05">* 实测</a><a href="#s1">1 比赛</a><a href="#s2">2 论文课题</a>
+  <a href="#s0">0 热度表</a><a href="#s07">* 出题人</a><a href="#s05">* 实测</a><a href="#s1">1 比赛</a><a href="#s2">2 论文课题</a>
   <a href="#s3">3 杂志</a><a href="#s4">4 投稿</a><a href="#s5">5 换设备</a><a href="#s6">6 推荐组合</a><a href="check.html">→ 硬闸门</a>
 </div>
 
@@ -135,9 +135,48 @@ tr:last-child td{border-bottom:0}
     <tr><td><b>WenyuChiou 中文写作</b></td><td>548</td><td><span class="sc y">12-06 新装 · 改稿最对口</span></td></tr>
     <tr><td><b>Kaggle 竞赛</b></td><td>66</td><td><span class="sc n">别装</span></td></tr>
     <tr><td><b>中文期刊调研</b></td><td>10</td><td><span class="sc m">太小众</span></td></tr>
+    <tr><td><b>出题人 skill</b><br><span style="font-size:11px;color:#777">academic-paper-reviewer</span></td><td>母仓 6 万</td><td><span class="sc y">已入仓 · 评审框架最硬</span></td></tr>
   </table>
   <div class="note">
     <b>星数不等于能用。</b>6 万星的 ARS 强在英文论文流水线、同行评审模拟；千星级的 humanities 强在中文文献防编造、术语表和 21 条文本检查。<b>你写的是中文美术教学论文，后者天天用得上，前者偶尔用。</b>
+  </div>
+</div>
+
+<!-- 0.7 出题人 skill -->
+<div class="card" id="s07" style="border-color:#a8381f">
+  <h2><span class="no">*</span>出题人 skill 的底细（2026-12-09 核）</h2>
+  <p class="hint">你问"这个是较好、比较热门的吗，你判断了吗"——判断了，数据和结论都写在下面，不吹。</p>
+
+  <div class="tagline">① 先给结论：母仓是真热门，但这个技能本身不是"出题"的</div>
+  <div class="bd" style="font-size:12.5px;line-height:1.8;margin:6px 0 12px">
+    我用的是 <code>academic-paper-reviewer</code>，来自 <a href="https://github.com/Imbad0202/academic-research-skills" target="_blank" rel="noopener"><b>Imbad0202/academic-research-skills</b></a>。查了实时数据：<b>60,075 星、4,553 fork、2026-12-08 还在更新</b>——在 GitHub 学术研究类里是头部，不是冷门。<br>
+    但要说清楚：<b>它原生是"模拟期刊审稿"，不是"职称出题"。</b>五席评审团（对口、方法、领域、跨界、挑刺）本来是用来评论文的。我做的，是把它的评审量表反过来用——<b>先设淘汰线，再排队</b>——才变成你说的"出题人意识"。这是用法迁移，不是它自带的功能，不能神化。
+  </div>
+
+  <table class="tw">
+    <tr><th>核查项</th><th>实测</th><th>说明</th></tr>
+    <tr><td><b>上游星标</b></td><td><b>60,075 ★</b></td><td>学术研究 skill 第一梯队；同页第 0 节写的 ARS 就是它</td></tr>
+    <tr><td><b>单技能体量</b></td><td>SKILL.md 58KB＋29 个文件，共 677KB</td><td>有评分表、五席 agent、模板、校准与复审协议，是完整工程</td></tr>
+    <tr><td><b>单技能独立热度</b></td><td>无独立仓库；48 ★ 合集转载</td><td>靠母仓出名，不是自己涨到 6 万</td></tr>
+    <tr><td><b>许可证</b></td><td>CC BY-NC 4.0</td><td>可非商业转载，必须署名；不能拿去卖</td></tr>
+    <tr><td><b>中文适配</b></td><td>默认英文期刊语境</td><td>判据要手动改成职称口径，不能直接照搬"创新性/贡献"那套</td></tr>
+  </table>
+
+  <div class="tagline">② 它对你到底怎么用（不是玄学押题）</div>
+  <div class="bd" style="font-size:12.5px;line-height:1.8;margin:6px 0 12px">
+    ① <b>论文</b>：按"九个有"逐条过，最该补的是"有货"（学生作品、过程图、前后测）和"有眼"（题目去掉"浅谈/初探"）。<br>
+    ② <b>课题</b>：把活页当稿件，先让它挑四类必毙项——题目太大、文献太老、前期不沾边、方法堆砌。<br>
+    ③ <b>答辩</b>：每项成果填五格（是什么／我做了什么／证据在第几页／效果数据／可能被问什么）。<b>填不出来的空格，就是评委会问的地方。</b><br>
+    <b style="color:#a8381f">它不负责"押题"。</b>它负责把你材料里的空洞，按评审人的顺序一个个指出来。押题是结果，不是输入。
+  </div>
+
+  <div class="ok">
+    <b>已经放进这个仓库：</b><a href="skills/academic-paper-reviewer/SKILL.md" target="_blank" rel="noopener"><b>skills/academic-paper-reviewer/SKILL.md</b></a>（整套 29 个文件、含 LICENSE）。<br>
+    换设备要装时，把 <code>skills/academic-paper-reviewer</code> 整个目录复制到 <code>~/.claude/skills/</code> 即可。来源、许可、安装命令都写在 <a href="skills/README.md" target="_blank" rel="noopener"><b>skills/README.md</b></a>。
+  </div>
+
+  <div class="warn">
+    <b>一句话判断：</b>值得留、值得用，但别因为它"6 万星"就以为它懂职称。真正懂职称的是省文件和你学校的口径——它只是把那套口径变成一张能逐条打勾的表。
   </div>
 </div>
 
