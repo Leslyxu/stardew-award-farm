@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>教研 · 命题 · 评卷 · 一张表怎么把它填满</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{
+ --ink:#3a2a18; --ink2:#6b5638; --ink3:#a08c6c;
+ --line:#4a2f18; --paper:#fdf6e5; --card:#fffdf6;
+ --red:#a8381f; --g:#2f7d4f; --b:#2a5f96; --p:#8a5ab5;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);
+ font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+ padding:14px 0 40px;-webkit-font-smoothing:antialiased;
+ background-image:radial-gradient(rgba(74,47,24,.045) 1px,transparent 1%);background-size:14px 14px}
+main{max-width:600px;margin:0 auto;padding:0 16px}
+a{color:#8a5a2b}
+.top{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 10px}
+.back{font-size:12.5px;color:var(--ink3);text-decoration:none;font-weight:700}
+.who{font-size:12.5px;color:var(--ink3)}
+h1{font-size:23px;line-height:1.3;margin:6px 0 6px;letter-spacing:.01em}
+.sub{font-size:13px;line-height:1.7;color:var(--ink2);margin:0 0 14px}
+.sub b{color:var(--ink)}
+.card{background:var(--card);border:2.5px solid var(--line);border-radius:14px;
+ box-shadow:4px 4px 0 rgba(74,47,24,.14);padding:14px;margin:0 0 12px}
+.card h2{margin:0 0 3px;font-size:15.5px;font-weight:900;letter-spacing:.02em;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.card .hint{margin:0 0 10px;font-size:11.5px;color:var(--ink3);line-height:1.65}
+.no{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;
+ background:var(--line);color:#fff;font-size:11.5px;font-weight:900;flex:0 0 20px}
+.tag{display:inline-block;font-size:10.5px;font-weight:900;padding:2px 8px;border-radius:999px;line-height:1.7;white-space:nowrap}
+.t-ok{background:#dcecc6;color:#3a6b1e;border:1.5px solid #8fbf62}
+.t-no{background:#fbdcd4;color:#a8381f;border:1.5px solid #e6a08c}
+.t-mid{background:#fbe6cb;color:#96601a;border:1.5px solid #e0b874}
+.t-b{background:#d8e8f7;color:#1b4a75;border:1.5px solid #8db8dd}
+
+/* 阶梯 */
+.step{position:relative;padding:10px 0 10px 30px;border-left:2.5px dashed #c9ab7c;margin-left:8px}
+.step:last-child{border-left-color:transparent}
+.step .dot{position:absolute;left:-11px;top:11px;width:19px;height:19px;border-radius:50%;
+ background:#fff;border:2.5px solid var(--line);display:flex;align-items:center;justify-content:center;
+ font-size:10.5px;font-weight:900;color:var(--ink)}
+.step.on .dot{background:var(--g);border-color:#1f5533;color:#fff}
+.step .sh{font-size:13.5px;font-weight:900;margin:0 0 3px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.step .sd{font-size:12px;line-height:1.7;color:var(--ink2);margin:0}
+.step .sd b{color:var(--ink)}
+.meta{font-size:11px;color:var(--ink3);margin-top:4px;line-height:1.6}
+.meta span{margin-right:10px;white-space:nowrap}
+
+.rowline{display:flex;gap:7px;align-items:flex-start;padding:7px 0;border-top:1px dashed rgba(74,47,24,.2);font-size:12.5px;line-height:1.65}
+.rowline:first-of-type{border-top:0}
+.rowline .g1{flex:0 0 22px;font-weight:900;color:var(--ink3);font-size:11px;padding-top:2px}
+.rowline .gn{flex:1}
+.rowline .gn b{color:var(--ink)}
+.judge{margin-top:9px;background:#fff8ec;border:1.5px solid #d8b98a;border-radius:9px;padding:9px 10px;font-size:12px;line-height:1.75;color:var(--ink2)}
+.judge b{color:var(--ink)}
+.judge.ok{background:#f4faec;border-color:#a8cf82}
+.judge.no{background:#fff3f0;border-color:#e0a08c}
+.judge.blue{background:#f2f7fc;border-color:#9dbdd9}
+.say{background:#f7f3fb;border:1.5px solid #c3aede;border-radius:9px;padding:9px 10px;font-size:12px;line-height:1.8;color:#4a3560;margin:8px 0 0}
+.say q{quotes:"“" "”";font-weight:700;color:#5b3d7d}
+.go{display:inline-flex;align-items:center;font:inherit;font-size:12px;font-weight:900;color:#fff;
+ background:#8a5ab5;border:2px solid #5e3a85;border-radius:9px;padding:5px 10px;text-decoration:none;margin-top:8px;margin-right:6px}
+.go.g{background:#2f7d4f;border-color:#1f5533}
+.go.b{background:#2a5f96;border-color:#1b3f66}
+.go.r{background:#a8381f;border-color:#75260f}
+table{width:100%;border-collapse:collapse;font-size:11.5px;margin:8px 0 4px}
+th,td{border:1.5px solid #d3bb95;padding:6px 7px;text-align:left;line-height:1.6;vertical-align:top}
+th{background:#f6e6c9;font-weight:900;white-space:nowrap}
+td b{color:var(--ink)}
+.foot{margin-top:16px;font-size:11px;color:var(--ink3);line-height:1.7;text-align:center}
+@media(max-width:420px){h1{font-size:20px}.card{padding:12px}table{font-size:11px}th,td{padding:5px 6px}}
+</style>
+</head>
+<body>
+<main>
+
+<div class="top">
+  <a class="back" href="index.html">‹ 回农场</a>
+  <div class="who">许绮璇 · 美术 · 航瑞中学</div>
+</div>
+
+<h1>教研 · 命题 · 评卷<br>一张表怎么把它填满</h1>
+<p class="sub">科研处那张表里，<b>“承担区级及以上教研活动”</b>是你唯一还空着、又<b>完全不用花钱、不用等一年</b>的栏。它不难，难在没人告诉你顺序：<b>先在校内上一节，再拿这节去区里晒，晒完就有资格做讲座。</b>这一页把每一步的入口、材料、话术写死。</p>
+
+<div class="card" style="border-color:#a8381f;background:#fff8f2">
+  <h2 style="color:#a8381f">先看这三句，别急着往下翻</h2>
+  <div class="rowline"><span class="g1">1</span><span class="gn"><b>教研活动不是“被选中”，是“被看见”。</b>区教研员每学期要排几十场活动，他手里缺的是“能上、能讲、材料齐”的人，不是缺名额。</span></div>
+  <div class="rowline"><span class="g1">2</span><span class="gn"><b>你已经有入场券。</b>两次区课程育人能力大赛命题二等奖（第二届团体、第三届个人）——在区美术教研的名单里，你是“命题能拿奖的人”，这比“骨干教师”更好用。</span></div>
+  <div class="rowline"><span class="g1">3</span><span class="gn"><b>命题和评卷是同一条线。</b>会命题的人才会评卷，会评卷的人才写得出质量分析——而质量分析，正好是一场区级讲座的内容。</span></div>
+</div>
+
+<!-- 1 四级阶梯 -->
+<div class="card" id="s1">
+  <h2><span class="no">1</span>四级阶梯：从校内到市级，每一级怎么进</h2>
+  <p class="hint">表格只认“区级及以上”，但区级不会凭空给你。真实路径是这四级，<b>你现在在第 1 级和第 2 级之间</b>。</p>
+
+  <div class="step on">
+    <span class="dot">1</span>
+    <p class="sh">校内公开课 / 科组示范课 <span class="tag t-mid">不算区级，但是唯一跳板</span></p>
+    <p class="sd">科组每学期都有公开课任务，几乎是“轮到谁谁上”。<b>主动认领，别等安排。</b>上完一定要做三件事：录完整视频、留教学设计、请科组长写一句评价。</p>
+    <div class="meta"><span>谁安排：科组长</span><span>时间：每学期 1 次</span><span>填表：不填（存材料）</span></div>
+  </div>
+
+  <div class="step on">
+    <span class="dot">2</span>
+    <p class="sh">宝安区“万名教师晒好课” <span class="tag t-ok">区级 · 能填表</span></p>
+    <p class="sd">这是宝安区教科院的品牌教研活动，<b>每学期一轮</b>，面向全区教师开放申报。学校表里 21 条区级教研活动，有 6 条就是这个——地理、英语、语文、生物、物理、心理都上过，<b>美术不是没机会，是没人报</b>。</p>
+    <p class="sd" style="margin-top:5px">三种形态，按难度排：<b>课堂教学展示课</b>（最容易被接受）→ <b>观点报告</b>（15—20 分钟，讲做法）→ <b>专题讲座</b>（40 分钟，要有体系）。第一次报，选展示课。</p>
+    <div class="meta"><span>谁安排：区美术教研员（张昆 / 陈小武）</span><span>时间：每学期开学后 1—2 个月</span><span>填表：教研活动名称+内容+时间+地点+教科院</span></div>
+    <div class="judge ok"><b>你的优势：</b>你有版画社团、AIGC 跨学科课、区命题二等奖——这三样都能直接变成一节展示课。选题就报“<b>项目式版画单元的一节</b>”，别报“美术课一节”这种没法排的题目。</div>
+  </div>
+
+  <div class="step">
+    <span class="dot">3</span>
+    <p class="sh">区教研工作会议 · 专题讲座 <span class="tag t-ok">区级 · 含金量更高</span></p>
+    <p class="sd">每学期开学，区里开学科教研工作会议，会有 1—2 个专题讲座名额，主讲人通常是<b>上过晒好课、且材料做得好</b>的老师。学校表里英语、心理老师都是走这条路：先在晒好课露脸，再被安排到工作会议做讲座。</p>
+    <div class="meta"><span>谁安排：区教研员直接点名</span><span>时间：每学期开学前 2 周</span><span>填表：同上，内容写“专题讲座”</span></div>
+  </div>
+
+  <div class="step">
+    <span class="dot">4</span>
+    <p class="sh">市级 / 省级展示 <span class="tag t-b">市级 · 锦上添花</span></p>
+    <p class="sd">市教科院的美术教研活动、省教研院的“南方教研大讲堂”、省级名师工作室跟岗，一般由区里推荐。<b>这一级不用现在想</b>，先把第 2 级做出来，推荐是自然发生的。</p>
+    <div class="meta"><span>谁安排：市/省教研员，区里推荐</span><span>时间：不定期</span><span>填表：市级活动单独一栏</span></div>
+  </div>
+</div>
+
+<!-- 2 晒好课 -->
+<div class="card" id="s2">
+  <h2><span class="no">2</span>“万名教师晒好课”具体怎么报</h2>
+  <p class="hint">这不是一个网站报名入口，是<b>区教研员每学期排的一张表</b>。所以动作不是“等通知”，是“提前递话”。</p>
+
+  <div class="rowline"><span class="g1">①</span><span class="gn"><b>盯时间：</b>每学期开学第 2—4 周，区美术教研群会发“本学期教研活动申报/安排表”。<b>这张表出来 3 天内回话</b>，晚了排满就没了。</span></div>
+  <div class="rowline"><span class="g1">②</span><span class="gn"><b>报什么：</b>不要报“我想上一节公开课”，要报<b>一个有名字的课</b>。例：《传统器物再创造——版画单元第 3 课时》。有课题支撑更好，你校陈栩欣的校级课题就是“项目式版画”，可以借这个名义。</span></div>
+  <div class="rowline"><span class="g1">③</span><span class="gn"><b>给什么：</b>申报时一次给齐 4 样——课题名、课时、开课时间、<b>一句“能提供给全区的是什么”</b>（例：一套可复制的版画单元任务单）。教研员最怕的是“来了听一节普通课”。</span></div>
+  <div class="rowline"><span class="g1">④</span><span class="gn"><b>上完当天：</b>要三样东西——<b>活动通知/安排表截图</b>、<b>现场照片</b>、<b>教科院发的证书或证明</b>。少一样，科研处都可能不认。</span></div>
+
+  <div class="say">
+    <b>给教研员的第一句话（微信，别打电话）：</b><br>
+    <q>张老师，我是航瑞中学许绮璇。这学期想报一次晒好课，课题是《传统器物再创造——版画单元第 3 课时》，能带一套单元任务单给全区老师用。时间您看排在哪一周合适，我配合。</q><br>
+    <span style="font-size:11px;color:#6b5b7d">——三句话里包含：身份、内容、能给别人的东西、服从安排。不要问“有没有名额”，问“排哪周”。</span>
+  </div>
+
+  <div class="judge no"><b>常见被拒原因（提前避开）：</b>① 只说要上课，没有具体课题；② 时间说“我都行”，教研员没法排；③ 要教研员帮你借场地/调课——这些是自己先跟学校协调好，再报。</div>
+</div>
+
+<!-- 3 命题 -->
+<div class="card" id="s3">
+  <h2><span class="no">3</span>命题：你已经证明过的那条线</h2>
+  <p class="hint">这是你被低估的强项。区表里两次命题二等奖，说明你懂“怎么把素养目标变成一道题”。这条线往上走有三站。</p>
+
+  <table>
+    <tr><th style="width:70px">层级</th><th>赛事 / 入口</th><th style="width:66px">时间</th><th style="width:52px">你的把握</th></tr>
+    <tr><td><b>区级</b></td><td>宝安区课程育人能力大赛 · <b>艺术学科命题比赛</b>（个人/团体）</td><td>每年 3—5 月</td><td><span class="tag t-ok">已两次获奖</span></td></tr>
+    <tr><td><b>区级</b></td><td>区期末质量监测 / 艺术素质测评<b>命题库</b>（教研员邀请制）</td><td>每学期末</td><td><span class="tag t-mid">要主动递话</span></td></tr>
+    <tr><td><b>市级</b></td><td>深圳市义务教育阶段<b>学科命题比赛</b>（分学科，美术随艺术学科）</td><td>往年 11—次年 1 月</td><td><span class="tag t-mid">可冲</span></td></tr>
+  </table>
+
+  <div class="judge blue"><b>为什么命题对你特别值：</b>① 不用录课、不用借班、不用场地，<b>一张卷子/一道题就能交</b>；② 评委看的是“素养立意”，不是“课堂表演”，你擅长；③ 命题获奖可以直接写进“个人专业赛事获奖”，也可以变成论文（命题思路就是论文）。</div>
+
+  <div class="judge"><b>怎么从“参赛”进“命题库”：</b>拿奖后，把那张卷子的<b>双向细目表 + 命题说明</b>整理成一页 A4，微信发给教研员，说一句：<q>这是上次命题赛的细目表和说明，如果区里做质量监测需要人，我可以参与。</q>——区级命题库常年缺人，尤其缺美术。</div>
+</div>
+
+<!-- 4 评卷 -->
+<div class="card" id="s4">
+  <h2><span class="no">4</span>评卷：美术没有“中考阅卷”，但有这三个口子</h2>
+  <p class="hint">先把误会说清：深圳初中艺术科目学业水平考试是<b>全市统一命题、各区组织、计算机考试、合格/待合格、不计入总分</b>。所以没有传统意义上“全市集中阅卷”。但正因为是“各区组织”，区里就需要人。</p>
+
+  <div class="rowline"><span class="g1">①</span><span class="gn"><b>艺术素质测评 / 学业水平考试的组织与评阅。</b>机考客观题系统自动判，但<b>过程性评价（作品、课堂表现）</b>要学校自己评。你是美术任课教师，这部分天然是你的——<b>把它做成“评价方案 + 评分量规”</b>，就不只是打分，而是成果。</span></div>
+  <div class="rowline"><span class="g1">②</span><span class="gn"><b>区质量监测的阅卷 + 质量分析。</b>学校表里生物老师做过《八年级生物学学情调研阅卷分析》讲座——<b>美术完全可以复制</b>：区里抽测美术，你参与阅卷，然后把“失分点→教学建议”做成 20 分钟报告。这就是一条区级教研活动。</span></div>
+  <div class="rowline"><span class="g1">③</span><span class="gn"><b>各类展演/比赛的评审。</b>区艺术展演、区美术作品征集、校际联展，都需要评委。评委不算“教研活动”，但算<b>专业影响力</b>，也是被教研员记住的最快方式。</span></div>
+
+  <div class="judge ok"><b>最低成本的第一步：</b>这学期期末，主动跟教研员要一份“区美术期末抽测/测评”的阅卷或数据整理活。哪怕只是录入分数，你就能拿到<b>全区数据</b>——有全区数据，才写得出质量分析；有质量分析，才有讲座。</div>
+
+  <div class="say">
+    <b>要数据的说法：</b><br>
+    <q>张老师，期末美术测评如果需要在区里汇总数据，我可以帮忙做统计和失分分析。</q><br>
+    <span style="font-size:11px;color:#6b5b7d">——别说“我想做讲座”，说“我可以帮忙统计”。数据经你手，分析自然是你写。</span>
+  </div>
+</div>
+
+<!-- 5 一年节奏 -->
+<div class="card" id="s5">
+  <h2><span class="no">5</span>一年节奏：什么时候做什么</h2>
+  <table>
+    <tr><th style="width:64px">月份</th><th>动作</th><th style="width:70px">产出</th></tr>
+    <tr><td><b>9 月</b></td><td>开学第 2 周，向教研员报本学期晒好课；同时报校内公开课</td><td>排期确认</td></tr>
+    <tr><td><b>10—11 月</b></td><td>上校内公开课（录像）→ 上区晒好课</td><td>区级教研 1 条</td></tr>
+    <tr><td><b>12 月</b></td><td>期末测评，主动接区数据统计/阅卷</td><td>全区数据</td></tr>
+    <tr><td><b>1—2 月</b></td><td>把数据写成质量分析；寒假整理成论文初稿</td><td>讲座底稿 + 论文</td></tr>
+    <tr><td><b>3 月</b></td><td>区课程育人能力大赛<b>现场写生</b>（3 月下旬）</td><td>个人获奖</td></tr>
+    <tr><td><b>4 月</b></td><td>区<b>青年教师教学能力大赛（美术）</b>：白描/速写/四格漫画/粉笔字/纸雕</td><td>个人获奖</td></tr>
+    <tr><td><b>5 月</b></td><td>区<b>命题比赛</b>；把质量分析申报成区教研讲座</td><td>区级教研 2 条</td></tr>
+    <tr><td><b>6 月</b></td><td>学期总结，材料归档（通知+照片+证书）</td><td>填表齐全</td></tr>
+  </table>
+  <div class="judge"><b>关键：3—5 月是硬碰硬的三连撞。</b>写生、青年教师赛、命题赛几乎挨着，<b>不要三个都报</b>。你命题已经两次二等奖，边际收益最低；<b>优先现场写生</b>（一次就出结果、不占备课时间），其次青年教师赛（含白描/速写，是你的专业底子）。</div>
+</div>
+
+<!-- 6 材料与话术 -->
+<div class="card" id="s6">
+  <h2><span class="no">6</span>交材料清单 + 三句通用话术</h2>
+  <p class="hint">科研处只认“能证明你确实承担过”的东西。每参加一次，当天就把这四样存进一个文件夹（命名：日期_活动名）。</p>
+  <div class="rowline"><span class="g1">1</span><span class="gn"><b>活动通知或安排表</b>（截图/PDF，要有你的名字和活动名称）</span></div>
+  <div class="rowline"><span class="g1">2</span><span class="gn"><b>现场照片 2—3 张</b>（含横幅/屏幕标题，能看出是这场活动）</span></div>
+  <div class="rowline"><span class="g1">3</span><span class="gn"><b>证书/证明/聘书</b>（教科院盖章的最硬；没有就找教研员要一张证明）</span></div>
+  <div class="rowline"><span class="g1">4</span><span class="gn"><b>你讲的材料</b>（PPT/教学设计/讲稿，证明内容是你能拿得出手的）</span></div>
+
+  <div class="say">
+    <b>① 第一次开口：</b><q>X 老师，这学期区里美术教研如果缺展示课/讲座，我可以上一个，题目和材料我先备好给您看。</q><br>
+    <b>② 被安排后确认：</b><q>收到。时间地点我记下了，材料提前一周发您审。需要我准备签到表/简报吗？</q><br>
+    <b>③ 活动结束后：</b><q>X 老师，今天活动照片和课件我整理好了，发您存档。下次有需要随时叫我。</q>
+  </div>
+
+  <div class="judge no"><b>三个别做：</b>① 别在群里公开问“谁能带我”，私聊教研员；② 别只交 PPT 不留痕，没照片等于没发生；③ 别等活动结束才要证书，当场要最顺。</div>
+</div>
+
+<div class="card" style="border-color:#2f7d4f;background:#f6fbf0">
+  <h2 style="color:#2f6b3f">这一页怎么用</h2>
+  <div class="rowline"><span class="g1">→</span><span class="gn">本周：给区美术教研员发第 ① 句话，报本学期晒好课。</span></div>
+  <div class="rowline"><span class="g1">→</span><span class="gn">本月：把版画单元整理成 1 节课 + 1 套任务单，作为申报材料。</span></div>
+  <div class="rowline"><span class="g1">→</span><span class="gn">期末：接区测评数据统计，寒假写质量分析。</span></div>
+  <div class="rowline"><span class="g1">→</span><span class="gn">填表时：这一栏至少能有 2 条（晒好课 1 条 + 讲座/质量分析 1 条）。</span></div>
+  <a class="go g" href="mybase.html">回填表对照 ›</a>
+  <a class="go b" href="pingke.html">配评课话术 ›</a>
+  <a class="go" href="match.html">看赛事日历 ›</a>
+</div>
+
+<p class="foot">依据：科研处钉钉原表 21 条区级教研活动逐条归纳 · 宝安区教科院美术教研公开活动（2026 第三届课程育人能力大赛）· 深圳市中考改革文件（艺术科目机考、各区组织）<br>具体排期以区教研员当学期安排为准 · 农场内部页，随通知更新</p>
+
+</main>
+</body>
+</html>

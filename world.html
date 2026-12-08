@@ -89,11 +89,45 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))!important}
 <header>
  <a class="back" href="papers.html">‹ 返回论文与课题库</a>
  <h1>国际艺术教育权威库</h1>
- <p class="sub">按<b>你要拿它干什么</b>分三组——写论文直接引 / 投稿期刊 / 找文献入口。 <b id="total"></b> 条，删掉了纯机构介绍与重复项，每条都带真实链接和用途说明。</p>
+ <p class="sub">按<b>你要拿它干什么</b>分三组——写论文直接引 / 投稿期刊 / 找文献入口。 <b id="total"></b> 条，删掉了纯机构介绍与重复项，每条都带真实链接和用途说明。<br><b style="color:#a8381f">第一次来：先点开下面第一块，看清哪 3 类对你有用，其余直接跳过。</b></p>
  <input id="q" placeholder="搜主题 / 期刊 / 关键词，如 AI、创造力、iJADE、 UNESCO…">
  <div class="kchip" id="kinds"></div>
 </header>
 <main>
+ <details id="plain" open style="margin:0 0 14px;background:#fffdf6;border:2.5px solid #4a2f18;border-radius:14px;box-shadow:4px 4px 0 rgba(74,47,24,.14);padding:12px 13px">
+  <summary style="cursor:pointer;font-size:14.5px;font-weight:900;list-style:none;display:flex;align-items:center;gap:7px">
+   <span style="display:inline-flex;width:20px;height:20px;border-radius:6px;background:#a8381f;color:#fff;font-size:11px;align-items:center;justify-content:center;flex:0 0 20px">!</span>
+   看不懂就先看这一块：133 条里你只用得上 3 类
+   
+  </summary>
+
+  <p style="font-size:12.5px;line-height:1.75;color:#6b5638;margin:10px 0 8px">这一页不是“让你都看”，是<b style="color:#3a2a18">让你知道哪些不用看</b>。按用途只有三种，其余全是备查。</p>
+
+  <div style="border-top:1px dashed rgba(74,47,24,.22);padding:9px 0 2px">
+   <div style="font-size:13px;font-weight:900;margin-bottom:3px">① 写论文时引一句 <span style="font-size:10.5px;font-weight:900;color:#2f6b3f;background:#dcecc6;border:1.5px solid #8fbf62;border-radius:999px;padding:1px 7px">唯一真有用</span></div>
+   <div style="font-size:12px;line-height:1.75;color:#6b5638">只取 <b>6 条</b>：UNESCO 2024 文化与艺术教育框架、英国 NSEAD 立场、英格兰/澳洲/日本课标、InSEA 研究议题。用法：在“国际比较”“政策背景”里<b>引 1—2 条就够</b>，引多了像凑字数。<b>别整段翻译，引用一句 + 一句自己的判断。</b></div>
+  </div>
+
+  <div style="border-top:1px dashed rgba(74,47,24,.22);padding:9px 0 2px">
+   <div style="font-size:13px;font-weight:900;margin-bottom:3px">② 学生国际比赛 <span style="font-size:10.5px;font-weight:900;color:#96601a;background:#fbe6cb;border:1.5px solid #e0b874;border-radius:999px;padding:1px 7px">只认 2 个</span></div>
+   <div style="font-size:12px;line-height:1.75;color:#6b5638"><b>世界儿童画展（日本 ICAE，已办 51 届）</b>、<b>捷克利迪策国际儿童美术展</b>——这两个是几十年历史、有国际公信力的。<br>
+   <b style="color:#a8381f">但要说实话：</b>学生国际奖在科研处表里<b>只认教育行政部门落款</b>，这两个都不算绩效，只能写进学生履历和你的“指导成果”叙述。<b>别为它花一分钱。</b></div>
+  </div>
+
+  <div style="border-top:1px dashed rgba(74,47,24,.22);padding:9px 0 2px">
+   <div style="font-size:13px;font-weight:900;margin-bottom:3px">③ 投稿国际期刊 <span style="font-size:10.5px;font-weight:900;color:#a8381f;background:#fbdcd4;border:1.5px solid #e6a08c;border-radius:999px;padding:1px 7px">这轮直接跳过</span></div>
+   <div style="font-size:12px;line-height:1.75;color:#6b5638">35 条国际刊，对你几乎全是“看得见、投不进”：SSCI 要英文写作 + 理论框架 + 实证数据，审稿 6—18 个月，<b>评职称还不算有效篇数</b>。这一栏留到 2029 年以后再说。</div>
+  </div>
+
+  <div style="margin-top:10px;background:#fff8ec;border:1.5px solid #d8b98a;border-radius:9px;padding:9px 10px;font-size:12px;line-height:1.75;color:#6b5638">
+   <b style="color:#3a2a18">5 分钟动作：</b>打开你正在写的那篇论文，在“国际比较”或“问题提出”里加一句——<b>“联合国教科文组织 2024 年《文化与艺术教育框架》将教师发展列为五条政策线之一”</b>，后面接你自己的判断。链接在下面第一组（cite）里，点开核对原文，就结束了。<b>不用再看别的。</b>
+  </div>
+
+  <div style="margin-top:9px;background:#fff3f0;border:1.5px solid #e0a08c;border-radius:9px;padding:9px 10px;font-size:12px;line-height:1.75;color:#8a2f18">
+   <b>三类别碰：</b>① 交报名费/版面费换奖的“国际少儿书画大赛”（80—100 元/幅、AI 初筛发奖）；② 承诺“包发表”的 OA 国际刊；③ 纯机构介绍页（会员、资助项目）——除非你在写“学科地位”，否则没用。
+  </div>
+ </details>
+
  <div class="meta-bar" id="metabar"></div>
  <div id="root"></div>
  <div class="foot">只收权威可核对来源：官方政策原文 / DOI 论文 / SSCI-AHCI 期刊官网。<b>「检索入口」组点开是检索结果页，不是论文原文</b>，按题名二次检索后再引用。评职称以国内核心与三大网可查为准，国际刊是加分项不是硬通货。<br>版本 v190 · 2026-12-06</div>

@@ -61,7 +61,16 @@ h1{font-size:23px;line-height:1.3;margin:6px 0 6px;letter-spacing:.01em}
 .qa .a{font-size:12.5px;line-height:1.75;color:var(--ink2)}
 .qa .a b{color:#8a2f18}
 .foot{margin-top:16px;font-size:11px;color:var(--ink3);line-height:1.7;text-align:center}
-@media(max-width:420px){h1{font-size:20px}.stats{grid-template-columns:repeat(2,1fr)}}
+.tb{width:100%;border-collapse:collapse;font-size:11.5px;margin:8px 0 2px}
+.tb th,.tb td{border:1.5px solid #cfe0ee;padding:5px 6px;text-align:left;line-height:1.55;vertical-align:top}
+.tb th{background:#e6f0f9;font-weight:900;white-space:nowrap;font-size:11px}
+.tb .c{text-align:center}
+.tb .lvt{font-weight:900;white-space:nowrap;font-size:11px}
+.tbr th,.tbr td{border:1.5px solid #eccfc2}
+.tbr th{background:#fbe6dc}
+.tbr td{vertical-align:top}
+@media(max-width:420px){h1{font-size:20px}.stats{grid-template-columns:repeat(2,1fr)}
+ .tb{font-size:11px}.tb th,.tb td{padding:4px 5px}}
 </style>
 </head>
 <body>
@@ -80,6 +89,22 @@ h1{font-size:23px;line-height:1.3;margin:6px 0 6px;letter-spacing:.01em}
   <div class="st ok"><div class="n">4</div><div class="l">个人获奖</div></div>
   <div class="st ok"><div class="n">10</div><div class="l">指导学生</div></div>
   <div class="st no"><div class="n">4</div><div class="l">空栏目</div></div>
+</div>
+
+<!-- 六表总览 -->
+<div class="card" style="border-color:#2a5f96;background:#f5f9fd" id="ov">
+  <h2 style="color:#1b4a75">六张表 · 你现在几条、这轮能补到几条</h2>
+  <p class="hint" style="color:#3d5f80">按<b>补的难度</b>排，不按重要排——先把低难度的填满，再攻高难度的。</p>
+  <table class="tb">
+    <tr><th style="width:78px">表</th><th class="c" style="width:58px">现在→能到</th><th>最快的一个动作</th><th class="c" style="width:40px">难度</th></tr>
+    <tr><td><b>个人赛事</b></td><td class="c" style="white-space:nowrap">4 → 7–9</td><td>3 月现场写生；3/31 学科美育微课</td><td class="c lvt" style="color:#2f7d4f">低</td></tr>
+    <tr><td><b>指导学生</b></td><td class="c" style="white-space:nowrap">10 → 12–15</td><td>区美术成果征集；网络夏令营数字绘画</td><td class="c lvt" style="color:#2f7d4f">低</td></tr>
+    <tr><td><b>区级教研</b></td><td class="c" style="white-space:nowrap">0 → 2</td><td>报一次“万名教师晒好课”</td><td class="c lvt" style="color:#96601a">中</td></tr>
+    <tr><td><b>课题</b></td><td class="c" style="white-space:nowrap">0 → 1</td><td>先报校级：陈栩欣版画课题已结题，可复制</td><td class="c lvt" style="color:#96601a">中</td></tr>
+    <tr><td><b>论文发表</b></td><td class="c" style="white-space:nowrap">0 → 1</td><td>投免费美术刊；见刊 3–6 个月，越早越好</td><td class="c lvt" style="color:#a8381f">高</td></tr>
+    <tr><td><b>著作</b></td><td class="c" style="white-space:nowrap">0 → 0</td><td>这轮放弃，不划算</td><td class="c lvt" style="color:#a8381f">极高</td></tr>
+  </table>
+  <div style="margin-top:8px;font-size:11.5px;line-height:1.7;color:#3d5f80">“能到”指这轮（2027 上半年申报）<b>能填进表的量</b>，不是理论上限。论文标红是因为<b>见刊周期不可控</b>，不是难度本身。</div>
 </div>
 
 <!-- 已有 -->
@@ -127,6 +152,16 @@ h1{font-size:23px;line-height:1.3;margin:6px 0 6px;letter-spacing:.01em}
   <h2>④ 论文发表 <span class="tag t-no">空</span> <span class="tag t-ok">个人能补</span></h2>
   <div class="judge"><b>你的现状：</b>那篇 AIGC 跨学科论文是<b>获奖</b>，不是<b>发表</b>——填表这一栏要的是"正式发表 + 三大网检索凭证"。<b>怎么补：</b>把它改成正式投稿，投免费的对口刊（广东教育、美育、美术大观、中国艺术），见刊后截图知网/万方/维普凭证即可填。<b>这是你最顺的一条</b>——论文底子已经有了。</div>
 
+  <div style="margin:10px 0 4px;font-size:12.5px;font-weight:900">论文其实有四条路，按“花不花钱”排：</div>
+  <table style="width:100%;border-collapse:collapse;font-size:11.5px">
+    <tr><th style="width:82px;border:1.5px solid #d3bb95;background:#f6e6c9;padding:5px 6px;text-align:left">路</th><th style="border:1.5px solid #d3bb95;background:#f6e6c9;padding:5px 6px;text-align:left">怎么走</th><th style="width:46px;border:1.5px solid #d3bb95;background:#f6e6c9;padding:5px 6px">花钱</th></tr>
+    <tr><td style="border:1.5px solid #dfc9a6;padding:5px 6px"><b>① 区论文评选</b></td><td style="border:1.5px solid #dfc9a6;padding:5px 6px">区教科院每年组织，你已有 1 次二等奖（AIGC 那篇）→ <b>能填“个人赛事”栏，不算“发表”</b>。零成本，先拿它练手。</td><td style="border:1.5px solid #dfc9a6;padding:5px 6px;text-align:center;color:#2f7d4f;font-weight:900">0</td></tr>
+    <tr><td style="border:1.5px solid #dfc9a6;padding:5px 6px"><b>② 市教育学会<br>主题征文</b></td><td style="border:1.5px solid #dfc9a6;padding:5px 6px">每年一次，主题限定、查重 ≤20%，市级奖。<b>你今年那篇初小衔接已备好</b>（见“急投成稿”）。</td><td style="border:1.5px solid #dfc9a6;padding:5px 6px;text-align:center;color:#2f7d4f;font-weight:900">0</td></tr>
+    <tr><td style="border:1.5px solid #dfc9a6;padding:5px 6px"><b>③ 免费期刊<br>投稿</b></td><td style="border:1.5px solid #dfc9a6;padding:5px 6px"><b>唯一能填“发表”栏的路</b>：中国美术、中国艺术、美术大观、美术界、美育（均不收版面费）。见刊 3—6 个月，<b>现在就要投</b>。</td><td style="border:1.5px solid #dfc9a6;padding:5px 6px;text-align:center;color:#2f7d4f;font-weight:900">0</td></tr>
+    <tr><td style="border:1.5px solid #dfc9a6;padding:5px 6px"><b>④ 省教育学会<br>征文</b></td><td style="border:1.5px solid #dfc9a6;padding:5px 6px">9 月截稿，评奖比例 10/15/25%，优秀推荐《广东教育》。但<b>要交评审费 100（会员）/120（非会员）</b>——你说不花钱，<b>这条跳过</b>。</td><td style="border:1.5px solid #dfc9a6;padding:5px 6px;text-align:center;color:#a8381f;font-weight:900">100+</td></tr>
+  </table>
+  <div class="judge ok" style="margin-top:8px"><b>结论：</b>①②负责“有奖”，③负责“有发表”，④不做。<b>①和②同一篇可以分别投</b>（评选不要求未发表），但③一旦见刊，就不能再投评选。</div>
+
   <div class="judge" style="border-color:#a8381f;background:#fff8f2">
     <b style="color:#a8381f">《中国德育》要不要多投？——不要，两篇就够。</b><br>
     ① <b>硬条件只要 2 篇</b>：省标七选二里的论文项是"独立完成本学科相关教育教学论文 2 篇，其中 1 篇育人方面，至少 1 篇在正式刊物发表或在县级以上学术会议宣读"。<b>2 篇就达标，多投不加分。</b><br>
@@ -152,10 +187,57 @@ h1{font-size:23px;line-height:1.3;margin:6px 0 6px;letter-spacing:.01em}
 </div>
 
 <div class="card">
-  <h2>⑦ 承担区级及以上教研活动 <span class="tag t-no">空</span> <span class="tag t-mid">多数靠安排，晒好课能主动争取</span></h2>
-  <div class="judge"><b>直接回答你的问题——不是完全没办法：</b><br>表里 21 条样例全是"主题讲座、观点报告、晒好课分享"这类，主办都是宝安区教科院，<b>确实主要靠教研员/学校推荐承担</b>，个人直接报名机会少。<br>但"<b>万名教师晒好课</b>"是面向全体教师公开的——你盯钉钉里每周的公开课表，主动认领一次，上完就能填进这一栏。<br><b>最现实的做法：</b>先在校内/区级公开课上一次，请教研员给你承担区级活动的机会；评课手册可以先备着。</div>
-  <a class="go" href="pingke.html">去评课手册 ›</a>
-  <a class="go b" href="awards.html">记一次活动 ›</a>
+  <h2>⑦ 承担区级及以上教研活动 <span class="tag t-no">空</span> <span class="tag t-ok">个人能争取</span></h2>
+  <p class="hint">把表里 21 条样例拆开看，只有四种形态——你就照着这四种去要机会。</p>
+  <div class="rowline"><span class="g1">1</span><span class="gn"><b>“万名教师晒好课”</b>（6 条）· 展示课 / 观点报告 / 讲座，每学期一轮，<b>唯一对全体教师开放申报的入口</b></span></div>
+  <div class="rowline"><span class="g1">2</span><span class="gn"><b>区学科教研工作会议专题讲座</b>（5 条）· 开学初，教研员点名，通常给“上过晒好课”的人</span></div>
+  <div class="rowline"><span class="g1">3</span><span class="gn"><b>区项目化/主题教研研讨</b>（3 条）· 如化学“全运会火炬方案竞标会”，要有一个能拿出手的项目</span></div>
+  <div class="rowline"><span class="g1">4</span><span class="gn"><b>省/国家级研修班发言</b>（2 条）· 数字素养领航教师、区域班主任论坛，靠前三级积累后被推荐</span></div>
+  <div class="judge ok"><b>你的现实路径：</b>今年先上 1 次晒好课（区级第 1 条）→ 期末接区测评数据、写质量分析（第 2 条）→ 明年自然有人找你做讲座。<b>不用等“被安排”，第一句微信就能启动。</b></div>
+  <a class="go g" href="jiaoyan.html">教研·命题·评卷作战台 ›</a>
+  <a class="go" href="pingke.html">评课话术 ›</a>
+</div>
+
+<div class="card">
+  <h2>⑧ 命题与评卷 <span class="tag t-no">表里没单列</span> <span class="tag t-ok">但这是你最强的一条</span></h2>
+  <p class="hint">科研处表里没有“命题”“评卷”两栏，所以它们不直接填表——但它们能变成<b>个人赛事获奖</b>和<b>区级教研活动</b>两条，等于一鱼两吃。</p>
+  <div class="rowline"><span class="g1">→</span><span class="gn"><b>命题</b>：区课程育人能力大赛艺术学科命题赛（你已两次二等奖）→ 拿一次一等 → 进区命题库 → 参与区质量监测命题</span></div>
+  <div class="rowline"><span class="g1">→</span><span class="gn"><b>评卷</b>：接区艺术素质测评/抽测的数据统计与阅卷 → 写《全区失分点与教学建议》→ 申报成区级讲座</span></div>
+  <div class="rowline"><span class="g1">→</span><span class="gn"><b>评委</b>：区艺术展演、区作品征集、校际联展的评审——不算教研活动，但能让教研员记住你</span></div>
+  <div class="judge"><b>为什么这条对你特别值：</b>不用录课、不用借班、不用场地；评委看的是“素养立意”而不是“课堂表演”，正好是你的强项。而且<b>命题思路本身就是一篇论文</b>。</div>
+  <a class="go g" href="jiaoyan.html#s3">看命题三站 ›</a>
+  <a class="go b" href="jiaoyan.html#s4">看评卷三个口子 ›</a>
+</div>
+
+<div class="card">
+  <h2>⑨ 公开课 / 校本课程 / 社团 <span class="tag t-mid">不在六表里，但评审看</span></h2>
+  <p class="hint">这三样科研处不单独统计，却是职称材料里“教育教学业绩”的实体证据，也是把上面几条串起来的原料。</p>
+  <div class="rowline"><span class="g1">1</span><span class="gn"><b>校级公开课</b>：每学期 1 次，科组轮值。<b>主动认领 + 录像</b>，这是区晒好课的跳板，也是“每学年公开课”硬条件的证据。</span></div>
+  <div class="rowline"><span class="g1">2</span><span class="gn"><b>校本课程 / 美术社团</b>：你有版画社团，把它做成<b>有课程纲要、有课时、有作品、有展</b>的四件套，就能同时喂给“校本课程开发”“指导学生获奖”“论文案例”三处。</span></div>
+  <div class="rowline"><span class="g1">3</span><span class="gn"><b>校园展览 / 艺术节</b>：每办一次展，留<b>海报 + 展签 + 现场照 + 学生作品清单</b>。这是“教育教学业绩”里最直观的一页。</span></div>
+  <div class="judge"><b>一句话：</b>你缺的不是“再拿一个奖”，是<b>把已经在做的事留下证据</b>。版画社团你已经在带，差的只是那四件套。</div>
+  <a class="go b" href="awards.html">记进获奖台账 ›</a>
+</div>
+
+<div class="card" style="border-color:#a8381f;background:#fff8f2" id="plan">
+  <h2 style="color:#a8381f">这轮就做这 12 件 · 按月份排好了</h2>
+  <p class="hint" style="color:#8a2f18">不用全做。<b>带★的四件必须做</b>，其余顺手。每件都标了填哪栏，做完直接在表里加一行。</p>
+  <table class="tb tbr">
+    <tr><th style="width:44px">月份</th><th>做什么</th><th class="c" style="width:56px">填哪栏</th></tr>
+    <tr><td><b>12 月</b></td><td>★ 开始录“学科美育微课”（3/31 截止，别拖到 3 月）</td><td class="c">赛事</td></tr>
+    <tr><td></td><td>学生作品交区美术教育成果征集（12/10 前后）</td><td class="c">学生</td></tr>
+    <tr><td></td><td>主动接区艺术素质测评的数据统计 / 阅卷</td><td class="c">教研</td></tr>
+    <tr><td><b>1–2 月</b></td><td>★ 把测评数据写成《失分点与教学建议》</td><td class="c">教研</td></tr>
+    <tr><td></td><td>★ AIGC 论文定稿，投免费美术刊（见刊要 3–6 个月）</td><td class="c">论文</td></tr>
+    <tr><td></td><td>写校级课题本子（3–4 月区课题申报，提前备）</td><td class="c">课题</td></tr>
+    <tr><td><b>3 月</b></td><td>★ 区课程育人能力大赛 · 现场写生（3 月下旬）</td><td class="c">赛事</td></tr>
+    <tr><td></td><td>3/31 前交学科美育微课；学生报网络夏令营数字绘画（2/23）</td><td class="c">赛事/学生</td></tr>
+    <tr><td><b>4 月</b></td><td>区青年教师教学能力大赛（美术）：白描/速写/四格漫画/粉笔字/纸雕</td><td class="c">赛事</td></tr>
+    <tr><td></td><td>省数字素养实践大赛（4–5 月，国家平台应用课例）</td><td class="c">赛事</td></tr>
+    <tr><td><b>5 月</b></td><td>区命题比赛（冲一等，进区命题库）；申报一次晒好课</td><td class="c">赛事/教研</td></tr>
+    <tr><td><b>6 月</b></td><td>材料归档：通知 + 照片 + 证书 + 讲稿，四样一套</td><td class="c">全部</td></tr>
+  </table>
+  <div style="margin-top:8px;font-size:11.5px;line-height:1.7;color:#8a2f18"><b>为什么这么排：</b>12 月–2 月是“只有你能做、别人替不了”的窗口（微课、论文、数据）；3–5 月是“大家都在抢”的窗口，所以只选两项，不贪多。</div>
 </div>
 
 <div class="qa">
