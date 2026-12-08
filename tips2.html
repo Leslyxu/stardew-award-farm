@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>公众号干货 · 第二辑</title>
+<style>
+:root{
+ --ink:#3a2a18; --ink2:#6b5638; --ink3:#a08c6c;
+ --line:#4a2f18; --paper:#fdf6e5; --card:#fffdf6;
+ --yellow:#ffd964; --green:#cdeaa5; --blue:#c3e2f7; --red:#e05a3a;
+ --g:#2f7d4f; --p:#8a5ab5;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);
+ font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+ padding:14px 0 40px;-webkit-font-smoothing:antialiased;
+ background-image:radial-gradient(rgba(74,47,24,.045) 1px,transparent 1%);background-size:14px 14px}
+main{max-width:600px;margin:0 auto;padding:0 16px}
+a{color:#8a5a2b}
+.top{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 10px}
+.back{font-size:12.5px;color:var(--ink3);text-decoration:none;font-weight:700}
+.who{font-size:12.5px;color:var(--ink3)}
+h1{font-size:23px;line-height:1.3;margin:6px 0 6px;letter-spacing:.01em}
+.sub{font-size:13px;line-height:1.65;color:var(--ink2);margin:0 0 14px}
+.sub b{color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:0 0 12px}
+.st{background:var(--card);border:2.5px solid var(--line);border-radius:12px;padding:9px 8px 8px;
+ box-shadow:3px 3px 0 rgba(74,47,24,.14);text-align:center}
+.st .n{font-size:21px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
+.st .l{font-size:10.5px;color:var(--ink3);margin-top:2px;letter-spacing:.02em;white-space:nowrap}
+.st.ok .n{color:var(--g)} .st.no .n{color:var(--red)}
+.card{background:var(--card);border:2.5px solid var(--line);border-radius:14px;
+ box-shadow:4px 4px 0 rgba(74,47,24,.14);padding:14px;margin:0 0 12px}
+.card h2{margin:0 0 3px;font-size:15px;font-weight:900;letter-spacing:.02em;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.card .hint{margin:0 0 10px;font-size:11.5px;color:var(--ink3);line-height:1.6}
+.tag{display:inline-block;font-size:10.5px;font-weight:900;padding:2px 8px;border-radius:999px;line-height:1.7;white-space:nowrap}
+.t-ok{background:#dcecc6;color:#3a6b1e;border:1.5px solid #8fbf62}
+.t-no{background:#fbdcd4;color:#a8381f;border:1.5px solid #e6a08c}
+.t-mid{background:#fbe6cb;color:#96601a;border:1.5px solid #e0b874}
+.rowline{display:flex;gap:7px;align-items:flex-start;padding:7px 0;border-top:1px dashed rgba(74,47,24,.2);font-size:12.5px;line-height:1.6}
+.rowline:first-of-type{border-top:0}
+.rowline .g1{flex:0 0 20px;font-weight:900;color:var(--ink3)}
+.rowline .gn{flex:1}
+.rowline .gn b{color:var(--ink)}
+.rowline .lv{font-size:10.5px;font-weight:900;padding:1px 6px;border-radius:6px;white-space:nowrap}
+.lv-ok{background:#e0eecb;color:#3f6b25} .lv-no{background:#fbdcd4;color:#a8381f}
+.judge{margin-top:9px;background:#fff8ec;border:1.5px solid #d8b98a;border-radius:9px;padding:9px 10px;font-size:12px;line-height:1.7;color:var(--ink2)}
+.judge b{color:var(--ink)}
+.judge.no{background:#fff3f0;border-color:#e0a08c}
+.judge.ok{background:#f4faec;border-color:#a8cf82}
+.go{display:inline-flex;align-items:center;font:inherit;font-size:12px;font-weight:900;color:#fff;
+ background:#8a5ab5;border:2px solid #5e3a85;border-radius:9px;padding:5px 10px;text-decoration:none;margin-top:8px}
+.go.g{background:#2f7d4f;border-color:#1f5533}
+.go.b{background:#2a5f96;border-color:#1b3f66}
+.qa{background:#fff6f2;border:2.5px solid #a8381f;border-radius:14px;padding:14px;margin:0 0 12px;box-shadow:4px 4px 0 rgba(74,47,24,.14)}
+.qa h2{margin:0 0 8px;font-size:15px;font-weight:900;color:#a8381f}
+.qa .q{font-size:12.5px;font-weight:900;color:#8a2f18;margin:10px 0 3px}
+.qa .a{font-size:12.5px;line-height:1.75;color:var(--ink2)}
+.qa .a b{color:#8a2f18}
+.foot{margin-top:16px;font-size:11px;color:var(--ink3);line-height:1.7;text-align:center}
+@media(max-width:420px){h1{font-size:20px}.stats{grid-template-columns:repeat(2,1fr)}}
+</style><style>
+details{border:1.5px dashed rgba(74,47,24,.3);border-radius:9px;margin:8px 0;background:rgba(255,255,255,.55)}
+details summary{cursor:pointer;padding:8px 10px;font-weight:800;font-size:12.5px;color:var(--ink);list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸ ";color:var(--red);font-weight:900}
+details[open] summary::before{content:"▾ "}
+details .dbody{padding:0 11px 10px;font-size:12px;line-height:1.7;color:var(--ink2)}
+details .dbody b{color:var(--ink)}
+.mini{font-size:11px;color:var(--ink3);line-height:1.6}
+.chk{list-style:none;margin:0;padding:0}
+.chk li{padding:5px 0 5px 22px;position:relative;font-size:12.5px;line-height:1.6;border-top:1px dashed rgba(74,47,24,.15)}
+.chk li:first-child{border-top:0}
+.chk li::before{content:"□";position:absolute;left:2px;top:5px;color:var(--red);font-weight:900}
+.chk li.done::before{content:"✓";color:var(--g)}
+.chk li.done{color:var(--ink3)}
+</style>
+
+
+<body>
+<main>
+
+<div class="top">
+  <a class="back" href="index.html">‹ 回农场</a>
+  <div class="who"><a href="tips.html" style="color:#8a5ab5;font-weight:800">第一辑›</a> · 许绮璇 · 航瑞中学</div>
+</div>
+
+<h1>公众号干货 · 第二辑</h1>
+<p class="sub">接着第一辑继续翻的，这批全是<b>第一辑没写过的角度</b>：美术论文怎么写（图像论证是美术独有）、美术说课逐字稿与专业答辩题、材料归档命名法、网报系统填报坑、课题选题方向、教态礼仪。仍旧<b>只留能用得上的、剔除外地与中介引流</b>，免费的标绿。</p>
+
+<div class="stats">
+  <div class="st ok"><div class="n">8</div><div class="l">新增专题</div></div>
+  <div class="st ok"><div class="n">100</div><div class="l">课题选题</div></div>
+  <div class="st no"><div class="n">6</div><div class="l">网报坑</div></div>
+  <div class="st ok"><div class="n">0</div><div class="l">要花钱</div></div>
+</div>
+
+<!-- 1 美术论文 -->
+<div class="card">
+  <h2>① 美术论文怎么写 <span class="tag t-ok">美术独有</span></h2>
+  <p class="hint">多篇美术投稿指南交叉：美术论文和文科最大区别是<b>"图像论证"为核心</b>——不是空谈理论，而是靠作品说话。这是你写 AIGC 那篇时最该用上的。</p>
+  <div class="rowline"><div class="g1">1</div><div class="gn"><b>三类选题最容易中</b>：美术史个案（古代绘画/石窟/近现代画家）、当代艺术批评（展览/数字美术/公共艺术）、<b>美术教育/非遗/跨媒介</b>。避开空泛大题目（"论中国绘画美学"）——没作品案例很难中。</div></div>
+  <div class="rowline"><div class="g1">2</div><div class="gn"><b>标准结构</b>：标题→作者简介→摘要 200—300 字→关键词 3—6 个→引言→正文（理论+作品图像分析）→结语→注释+参考文献（GB/T 7714）→<b>图注</b>。</div></div>
+  <div class="rowline"><div class="g1">3</div><div class="gn"><b>美术独有硬格式</b>（投稿必卡）：图片 <b>300dpi 以上</b>、单独打包；图注写清"作者《作品名》画种、尺寸、年份、收藏机构"；作品/画论/展览画册<b>必须脚注</b>不能只放参考文献。普刊 4000—6000 字，核心 8000—12000 字。</div></div>
+  <div class="rowline"><div class="g1">4</div><div class="gn"><b>查重</b>：核心 ≤10%，普刊 ≤15%；<b>整段引用图像说明也算重复</b>，要改写。引用图片注意版权，公开展览/馆藏作品可正常配图。</div></div>
+  <div class="rowline"><div class="g1">5</div><div class="gn"><b>小切口比宏大理论更容易过外审</b>：单幅作品、地方美术、小众艺术家；带教学案例、作品研究、创新实践的通过率更高。拒绝只写"上课流程"的流水账。</div></div>
+  <div class="judge ok"><b>投稿渠道（免费）</b>：优先官网在线投稿系统或官方邮箱，匿名稿（删姓名单位）+ 图片包 + 投稿信（300 字讲创新点）；投稿信写三点即可：研究创新、匹配本刊栏目、无一稿多投。保存稿件编号查进度。<b>收到录用通知前绝不付费</b>；出刊后留纸质样刊+录用通知+三大网检索截图。</div>
+  <div class="judge no"><b>避坑</b>：假刊套刊（先查国家新闻出版署 CN 号）、中介预收定金/高额保录、"一周见刊"、一稿多投（多数期刊拉黑，3 个月无回复才可转投）。作品赏析≠学术论文——核心百分百拒收，必须带教学/研究/创新观点。</div>
+</div>
+
+<!-- 2 美术说课 -->
+<div class="card">
+  <h2>② 美术说课 & 答辩专业题 <span class="tag t-ok">对着你的学科</span></h2>
+  <p class="hint">从初中美术职称讲课逐字稿和美术答辩题库里提的要点——这些是通用答辩之外的<b>美术专业专属题</b>，提前备好能直接用。</p>
+  <div class="rowline"><div class="g1">1</div><div class="gn"><b>美术核心素养</b>（审美感知、艺术表现、创意实践、文化理解）——答辩别只报四个名词，评委追问"然后呢"要能立刻给课例。<b>提前备 2 个可展开课例</b>（一个造型·表现类、一个欣赏·评述类），足以应对大多数变式提问。</div></div>
+  <div class="rowline"><div class="g1">2</div><div class="gn"><b>答题结构"一句定义+一课例+一条证据"</b>：比如讲文化理解，用齐白石《虾》讨论"留白为什么不画水却让人感到水"，把作品放回中国画"以虚写实"传统——比纯理论有说服力。</div></div>
+  <div class="rowline"><div class="g1">3</div><div class="gn"><b>跨学科要有边界意识</b>：答"跨学科与美术本体"时，框架是"跨学科是枝、美术本体是根"——素养锚定、真实问题驱动、<b>美术表现作为最终落点</b>，别为跨而跨。</div></div>
+  <div class="rowline"><div class="g1">4</div><div class="gn"><b>美术试讲突出实操</b>：10 分钟微型课里，音乐美术这类要<b>现场演示专业技能</b>（如"画人像先定三庭五眼"），让评委直观看到专业功底；无生课堂也要有 2—3 处真实互动和分层任务。</div></div>
+  <div class="rowline"><div class="g1">5</div><div class="gn"><b>高频专业题</b>：技法训练与审美培养怎么平衡｜学生基础差异大如何因材施教｜信息技术如何与美术融合｜资源不足怎么上课｜学生打翻颜料/产生放弃情绪怎么处理｜本课与后续课程怎么衔接。</div></div>
+  <div class="judge"><b>教学反思准备</b>：亮点要具体到某个设计细节（"有学生提出'染'字更有画面感，超出我的预设"）；不足要精准具体+"下次怎么改"；别笼统说"时间没把控好"、别过度自我否定。答辩题大多从你提交的论文、课题、公开课里出，<b>材料核心数据要熟到能脱口</b>。</div>
+</div>
+
+<!-- 3 教态礼仪 -->
+<div class="card">
+  <h2>③ 答辩教态 & 礼仪细节 <span class="tag t-ok">印象分</span></h2>
+  <p class="hint">内容之外，这些细节评委开口前就在打分。中国教师报、多位评委的分享交叉，都是能立刻做的。</p>
+  <div class="rowline"><div class="g1">着装</div><div class="gn">整洁得体、商务休闲最稳；中学教师藏青/灰色沉稳色系，材质透气，配饰少而精；不花哨不暴露，别穿拖鞋短裤。</div></div>
+  <div class="rowline"><div class="g1">站姿</div><div class="gn">双脚与肩同宽、重心稳不晃；身体微前倾 15 度示"积极倾听"；手势自然与肩同宽，不抠手、不捋头发、不摸刘海、不扶讲桌。</div></div>
+  <div class="rowline"><div class="g1">眼神</div><div class="gn">"三点一线"——目光在主评委与其他评委间自然流转，每个停留 1—2 秒，别盯一个人、别游离、别一直看稿。</div></div>
+  <div class="rowline"><div class="g1">问好</div><div class="gn">进门问好、落座前等示意；45° 鞠躬不过猛；<b>答辩试讲不做自我介绍</b>（怕泄露身份被判作弊），问好话术简洁不模板化。</div></div>
+  <div class="rowline"><div class="g1">语速</div><div class="gn">语速适中偏慢、吐字清晰；回答前停顿两秒理思路；不抢话、不打断评委；答完可礼貌问"我的回答是否清楚，需要补充吗"。</div></div>
+  <div class="judge no"><b>三个减分动作</b>：迟到（部分地区按放弃处理）、打断评委、过度紧张声音发抖。<b>提前到场</b>熟悉环境、手机静音、带纸质材料备用。答辩是交流不是审讯——把评委当"特殊学生"，讲真实故事比堆理论有说服力。</div>
+</div>
+
+<!-- 4 材料归档 -->
+<div class="card">
+  <h2>④ 材料归档 · 命名与文件夹法 <span class="tag t-ok">现在就能做</span></h2>
+  <p class="hint">多份"评委一看就过"的整理经验交叉，核心是<b>统一扫描、统一命名、统一分类</b>——填报时能一秒调取，不临时翻。</p>
+  <div class="rowline"><div class="g1">扫描</div><div class="gn">所有纸质证件扫成 PDF，四角完整、字迹清晰、印章颜色鲜明，有折痕先压平；<b>统一底色、统一尺寸</b>，云端+U盘双备份。</div></div>
+  <div class="rowline"><div class="g1">命名</div><div class="gn">统一格式 <b>序号—类别—名称—级别—年份</b>，如"03 教学获奖—市优质课一等奖—市级—2022.pdf"。好处：按文件名排序就自动按"类别→级别→年份"排好，找材料不用翻。</div></div>
+  <div class="rowline"><div class="g1">文件夹</div><div class="gn">一级"姓名—职称评审材料"，二级按 6 类分：<b>01个人证件 / 02获奖证书 / 03培训进修 / 04课题研究 / 05论文著作 / 06其他证明</b>；三级再按获奖类型、级别细分。</div></div>
+  <div class="rowline"><div class="g1">清单</div><div class="gn">建一个 Excel 电子目录：记录每份材料的名称、时间、级别、存储路径、重要性；每周固定时间整理备份，别等截止日前。</div></div>
+  <div class="rowline"><div class="g1">时间</div><div class="gn">四大阶段：收集 3—6 个月 → 初步整理 1 个月 → 补充完善 2 周 → 最终审核 1 周。先做减法：<b>剔除无效材料</b>（超年限、级别不够、与申报无关的），只留评审年限内、官方清单要的。</div></div>
+  <div class="judge ok"><b>三级审核再上交</b>：自己查（真实性/时间连续/佐证充分/格式规范）→ 同事互查补盲区 → 请已通过的前辈或教研组长把关。建"问题清单"逐项销号。<b>纸质按官方目录顺序装订、贴彩色标签；复印件盖章齐全</b>。</div>
+</div>
+
+<!-- 5 网报系统 -->
+<div class="card" style="border-color:#a8381f;background:#fff8f2">
+  <h2 style="color:#a8381f">⑤ 网报系统填报 · 6 个高危坑 <span class="tag t-no">退回重填</span></h2>
+  <p class="hint" style="color:#8a2f18">广东省专业技术人才职称管理系统（ggfw.hrss.gd.gov.cn），也可用"粤省事"小程序。填完≠通过，一个栏位填错就退回、耽误一周。</p>
+  <div class="rowline"><div class="g1">1</div><div class="gn"><b>聘任日期≠评审通过日期</b>：系统要填<b>聘任日期</b>，资历从聘任之日起算。你 6 月通过评审、9 月才聘任，填 9 月——差几个月可能让"满5年"变"4年9个月"，直接不通过。</div></div>
+  <div class="rowline"><div class="g1">2</div><div class="gn"><b>工作经历从参加工作第一天填起</b>，不能只填近5年——漏了早期经历时间线就断档。多个学历/多条信息逐条增加。</div></div>
+  <div class="rowline"><div class="g1">3</div><div class="gn"><b>论文必须传检索截图</b>：上传封面/目录/正文的同时，<b>同步上传知网/万方/维普检索结果截图</b>，没传=材料不完整退回；未被任一网站收录的论文<b>不能作为成果</b>。纸质版检索页要单位审核签名盖章。</div></div>
+  <div class="rowline"><div class="g1">4</div><div class="gn"><b>获奖证书要配红头文件</b>：只传证书不认，要同步传评选通知+获奖名单文件相互印证。特别是优质课/示范课，还要教育行政部门推荐参赛资料。</div></div>
+  <div class="rowline"><div class="g1">5</div><div class="gn"><b>业绩写数据不写形容词</b>："教学效果显著"等于没说；要写"所带X个班X人、及格率从X%提升到X%、公开课X节"。写明本人独立负责/主导模块。</div></div>
+  <div class="rowline"><div class="g1">6</div><div class="gn"><b>附件格式</b>：统一转 PDF/JPG（苹果 HEIC 打不开）；复印件盖学校公章+审核人签名；文件命名"姓名_材料名_年份"。<b>没有某项要点"无"，不能留空白</b>。</div></div>
+  <div class="judge no"><b>三条红线</b>：①社保单位、劳动合同单位、申报盖章单位<b>三者名称必须一致</b>，挂靠社保查实取消资格、3 年禁报；②论文录用通知<b>不能替代见刊原件</b>；③评作业绩材料截止申报年度 12 月 31 日，次年产生的不能算。<br><b>填报三原则</b>：宁慢勿快（检查再提交）、宁细勿粗（对照文件填）、宁早勿晚（留退回修改时间）。</div>
+</div>
+
+<!-- 6 课题选题 -->
+<div class="card">
+  <h2>⑥ 课题选题 · 美术老师对口的 10 个方向 <span class="tag t-ok">对标立项</span></h2>
+  <p class="hint">从 100 个真实立项的美育课题里归纳的方向——不是照搬，是对标别人立项的切口，找你自己的小题。结题报告四条标准：<b>真问题、新体系、实路径、硬证据</b>。</p>
+  <div class="rowline"><div class="g1">1</div><div class="gn"><b>课程与教学实践</b>：大单元整体教学、欣赏·评述深度学习、造型·表现项目化学习、跨学科主题学习、教—学—评一体化。</div></div>
+  <div class="rowline"><div class="g1">2</div><div class="gn"><b>非遗与传统文化</b>：本土非遗融入美术课堂、青花瓷文化融入课程、书法文化传承与审美素养、二十四节气主题单元、中国画鉴赏育人。</div></div>
+  <div class="rowline"><div class="g1">3</div><div class="gn"><b>美育浸润与校本</b>：以美育人策略、"课程·文化·活动"三维一体、课后服务艺术活动设计。低/中/高全学段可做。</div></div>
+  <div class="rowline"><div class="g1">4</div><div class="gn"><b>核心素养培育</b>：审美感知能力、图像识读能力、创意实践素养的课堂培养路径与评价。</div></div>
+  <div class="rowline"><div class="g1">5</div><div class="gn"><b>跨学科融合</b>：美术与语文/科学/地理融合、美术+音乐戏曲主题、五育融合项目化课程。<b>守美术本位，别喧宾夺主</b>。</div></div>
+  <div class="rowline"><div class="g1">6</div><div class="gn"><b>信息技术/AI</b>：AI 赋能美育课堂、数字技术赋能美术资源开发、AI 辅助评价改革——<b>和你 AIGC 那篇正好接上</b>。</div></div>
+  <div class="rowline"><div class="g1">7</div><div class="gn"><b>心理健康/美育疗愈</b>：绘画表达在心理疏导中的作用、艺术疗愈课程开发、美育提升心理韧性。</div></div>
+  <div class="rowline"><div class="g1">8</div><div class="gn"><b>研学与资源利用</b>：博物馆/美术馆资源与美术教学融合、本土资源研学课程、户外写生、社区美育资源。</div></div>
+  <div class="judge ok"><b>切入口诀</b>：从课堂困境和课标转化中长出来的真问题最容易立项；选<b>小切口</b>（一节课、一个单元、一类学生、一项地方资源），别贪大。结题要留全套物化材料：教学实录、论文集、典型教学案例、学生作品集、结题报告——<b>过程证据比一张结题证书重要</b>（详见农场课题页的申报渠道）。</div>
+</div>
+
+<!-- 7 论文投稿避坑补充 -->
+<div class="card">
+  <h2>⑦ 投稿三个"匹配" + 核验清单 <span class="tag t-ok">避废稿</span></h2>
+  <p class="hint">多篇投稿攻略交叉，选刊别瞎投，记住三个匹配 + 投稿前三个核验。</p>
+  <div class="rowline"><div class="g1">匹配1</div><div class="gn"><b>学段匹配</b>：中学教学论文投中小学教研类刊物，别把初中稿投高校学报（根本不收）。</div></div>
+  <div class="rowline"><div class="g1">匹配2</div><div class="gn"><b>主题匹配</b>：投稿前翻两期目标期刊最近发的文章，看它偏理论还是偏实践，别把课堂实操投给全发理论的刊。</div></div>
+  <div class="rowline"><div class="g1">匹配3</div><div class="gn"><b>级别匹配</b>：中级找知网/万方收录的省级教育专刊，副高再冲国家级或核心；新手别上来硬投顶刊。核心提前 1 年、普刊提前 3—6 个月规划。</div></div>
+  <div class="rowline"><div class="g1">核验1</div><div class="gn"><b>国家新闻出版署</b>查 CN 刊号——查不到的全是非法刊。</div></div>
+  <div class="rowline"><div class="g1">核验2</div><div class="gn"><b>三大网</b>查是否正常收录，且<b>在单位人事认可的目录里</b>——别发完不认，钱白花。</div></div>
+  <div class="rowline"><div class="g1">核验3</div><div class="gn"><b>期刊官网</b>核对投稿邮箱和主办单位，别点搜索广告的钓鱼网站。</div></div>
+  <div class="judge no"><b>四类直接绕开</b>：假刊套刊、查重要求特别松的、版面费低得离谱的、"一周就能见刊"的。参考文献选近 3—5 年（占比≥60%），格式按 GB/T 7714；普刊 3000—5000 字、核心 5000—8000 字，图表 300dpi 以上——细节到位初审通过率翻倍。<b>先投校刊/教育公众号练手</b>积累修改经验。</div>
+</div>
+
+<!-- 8 信息甄别补充 -->
+<div class="card" style="border-color:#a8381f;background:#fff8f2">
+  <h2 style="color:#a8381f">⑧ 这批里的中介话术清单 <span class="tag t-no">别付费</span></h2>
+  <p class="hint" style="color:#8a2f18">这一辑又遇到好几篇（贵州职称号、广州辅导号、湖北中教、锐狮、微思咨询等），文末全是扫码加微信。信息可以吸收，<b>渠道一律别信</b>。</p>
+  <div class="rowline"><div class="g1">✗</div><div class="gn">话术模板："包过/通过率82%/绿色通道/全年超低优惠/名额有限/一对一陪跑/先付定金"——<b>全是引流</b>。</div></div>
+  <div class="rowline"><div class="g1">✗</div><div class="gn">凡是让你"加微信发个人资料、付费定制答辩/课题/论文"的，一律绕开。<b>正规投稿、申报、继续教育都在官方系统自己完成</b>。</div></div>
+  <div class="rowline"><div class="g1">✓</div><div class="gn">这批可采信的干货：美术论文图像论证格式（多本投稿指南一致）、答辩题结构（多篇答辩题库一致）、材料归档命名法（多份整理经验一致）、网报 6 大坑（广东系统操作手册+填报指南一致）。<b>共同点：能交叉验证、不卖服务</b>。</div></div>
+  <div class="judge no"><b>记住：</b>免费、官方、能交叉验证的才往农场里放；要钱、要微信、要个人资料的，我把它们挡在这页之外。最终算不算，以本校科研处/评委会审核为准。</div>
+</div>
+
+<p class="foot">来源：多份美术投稿指南 · 初中美术职称讲课逐字稿与答辩题库 · 中国教师报面试指南 · 广东省职称申报系统操作手册与填报指南 · 100 个美育立项课题清单 · 广东继续教育官方规则（交叉核对，已剔除外地细节与中介引流）· 2026-12 核<br>本页只做对照与提醒，不代替填报，也不代写任何材料 · 农场内部条目，随官方新通知更新</p>
+
+</main>
+</body>
+</html>
