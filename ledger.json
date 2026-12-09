@@ -1,12 +1,15 @@
 {
-  "_about": "投稿台账：多设备共享。key 是比赛 id，value 是状态。由 WorkBuddy 根据你发的「回报文本」更新并推送；页面只读展示。",
+  "_about": "参赛台账：多设备共享，key=比赛id，value=状态。详情见 ledger.html。",
   "_status": {
     "want": "想投",
     "done": "已投",
     "win": "已获奖",
     "skip": "不投"
   },
-  "_updated": "2026-12-07 15:30",
+  "_updated": "2026-12-09",
   "_filter_policy": "2026-12-07 用户规则：比赛类只投教育部及直属单位主办；正规期刊（CN刊号+知网收录）单列可投；非教育部未投项一律标 skip。已投历史不回溯。",
-  "items": {}
+  "items": {
+    "ba-bjt-case": "done",
+    "cn-zgdy": "done"
+  }
 }
