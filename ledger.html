@@ -46,7 +46,7 @@ function stat(){
 function draw(t){
   let d,title,hint;
   else if(t==='hui'){d=HUIZHI;title='投稿回执（'+HUIZHI.length+' 条）';hint='每一条都已发出，按回执核对；跟进列可手机补。'}
-  else if(t==='journal'){d=JOURNALS;title='科研处口径·对口刊备投（'+Math.max(0,JOURNALS.length-1)+' 本）';hint='科研处教师表认三大网凭证（知网/万方/维普）。25本官方实锤零收费，其中21本空档可排（4本已有在审稿）；《新美域》《美术教育研究》《中国信息技术教育》《艺术教育》《美术大观》收费剔除，4本待核。现有10篇稿全在审，禁一稿多投，释放前一封不发。'}
+  else if(t==='journal'){d=JOURNALS;title='科研处口径·对口刊备投（'+Math.max(0,JOURNALS.length-1)+' 本）';hint='科研处教师表认三大网凭证（知网/万方/维普）。25本官方实锤零收费，其中20本空档可排（5本已有在审稿：中国中小学美术/中小学数字化教学/美育/中国德育/少儿美术）；收费剔除5本、待核3本。现有10篇稿全在审，禁一稿多投，释放前一封不发。'}
   else if(t==='done'){d=CANJU.filter(r=>r[0]==='已参加'||r[0]==='状态');title='已参加（'+Math.max(0,CANJU.filter(r=>r[0]==='已参加').length)+' 项）';hint='已经投出的比赛和期刊。'}
   else{d=CANJU;title='全部台账（'+CANJU.length+' 行）';hint='已参加 / 还能投 / 蹲下一届 / 没有放弃，四类全表。'}
   $('#ttl').textContent=title;$('#hint').textContent=hint;
